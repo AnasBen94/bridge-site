@@ -3483,3 +3483,9 @@ section.gains[data-moment] .mo-ph__head .lead { padding-bottom: 6px; }
 #secteurs.sec-dark::before { background-image: radial-gradient(55% 45% at 50% 0%, rgba(4, 203, 252, .2), rgba(134, 251, 166, .08) 45%, rgba(255, 255, 255, 0) 75%) !important; background-size: 100% 100% !important; background-repeat: no-repeat !important; }
 .nav.on-dark .nav-links > li > a { color: #FFF; }
 .wall-g span, .mac-bar, .mac-url, .mac-t, .svc-bar span:not(.mac-dots) { color: #000; }
+/* v8.38 : « Agent commercial » dans le menu, sans retour à la ligne */
+.nav-links a, .nav-cta .btn { white-space: nowrap; }
+@media (max-width: 1180px) { .nav-links a { padding-inline: 10px; } }
+@media (max-width: 1080px) { .nav-links a { padding-inline: 7px; font-size: .88rem; } }
+/* v8.38 : les jetons des « moments » ne réintroduisent pas de gris */
+[data-moment] { --ink: #000; --muted: #000; }
