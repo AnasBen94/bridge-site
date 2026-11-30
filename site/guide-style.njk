@@ -1,0 +1,104 @@
+---
+permalink: "guide-style/"
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guide de style Bridge</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/bridge.css?v={{ site.v }}">
+<link rel="stylesheet" href="/assets/css/guide.css?v={{ site.v }}">
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="gIcon" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#04CBFC"/><stop offset="1" stop-color="#86FBA6"/></linearGradient>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.7 4.3 8.4 9 9-4.7.6-8.4 4.3-9 9-.6-4.7-4.3-8.4-9-9 4.7-.6 8.4-4.3 9-9Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14v-4.5l-1.8-4.6A2 2 0 0 0 15.3 6.6H8.7a2 2 0 0 0-1.9 1.3L5 12.5Z"/><path d="M5 12.5h14M6 17v2.5M18 17v2.5M8 15h.01M16 15h.01"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+<main class="wrap g">
+  <header class="g-head">
+    <p class="label">Bridge · système de design v9</p>
+    <h1 class="h2">Guide de style</h1>
+    <p class="lead">Chaque jeton et chaque composant de l’accueil. Source : <code>/assets/css/bridge.css</code>. Page non indexée.</p>
+  </header>
+
+  <section class="g-sec" aria-labelledby="g-c"><h2 class="h3" id="g-c">Couleurs</h2>
+    <ul class="g-sw" role="list">
+      <li><span class="sw sw-ink"></span><b>--ink</b><span class="small">#0A0E12 · tout le texte</span></li>
+      <li><span class="sw sw-bg"></span><b>--bg</b><span class="small">#FFFFFF · fond</span></li>
+      <li><span class="sw sw-bg2"></span><b>--bg-2</b><span class="small">#EEF9F6 · fond secondaire</span></li>
+      <li><span class="sw sw-line"></span><b>--line</b><span class="small">#D5E0DC · filets</span></li>
+      <li><span class="sw sw-grad"></span><b>--grad</b><span class="small">logo, bouton principal, un accent par écran</span></li>
+    </ul>
+    <p class="small">Aucun gris pour le texte. Les trois couleurs des boutons de fenêtre macOS n’apparaissent que dans les démos.</p>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-t"><h2 class="h3" id="g-t">Typographie · Poppins 400 et 600, ratio 1,2</h2>
+    <div class="g-type">
+      <p class="g-57">57 · Titre d’accueil</p><p class="g-48">48 · Titre de section</p><p class="g-40">40 · Titre mobile</p><p class="g-28">28 · Titre mobile de section</p>
+      <p class="g-23">23 · Phrase à compléter, métiers</p><p class="g-19">19 · Texte d’introduction</p><p>16 · Texte courant</p><p class="small">13 · Mentions, étiquettes (minimum)</p>
+    </div>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-s"><h2 class="h3" id="g-s">Espacements, arrondis, ombres, mouvement</h2>
+    <ul class="g-list small" role="list">
+      <li><b>Espacements</b> 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px</li>
+      <li><b>Arrondis</b> 12 px (champs, encarts) · 24 px (cartes, fenêtres) · pilule (boutons)</li>
+      <li><b>Ombres</b> --sh-1 (survol, formulaire) · --sh-2 (fenêtre de démo, Milo) · anneau de focus noir de 2 px</li>
+      <li><b>Mouvement</b> une courbe cubic-bezier(.2, .8, .2, 1) · 160, 280 et 400 ms · transform et opacity uniquement</li>
+    </ul>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-b"><h2 class="h3" id="g-b">Boutons</h2>
+    <div class="g-row">
+      <a class="btn btn-p" href="#g-b">Réserver mon audit offert <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-s" href="#g-b">Secondaire</a>
+      <button class="btn btn-p" type="button" disabled>Désactivé</button>
+      <button class="btn btn-p is-busy" type="button" aria-disabled="true">Envoi en cours…</button>
+      <a class="tlink" href="#g-b">Lien d’action<svg class="ic ic-s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="small">Un seul libellé d’action principale sur tout le site : « Réserver mon audit offert ». Survol : léger soulèvement. Focus : anneau noir. Actif : retour à plat.</p>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-i"><h2 class="h3" id="g-i">Icônes</h2>
+    <div class="g-row"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><svg class="ic ic-g" aria-hidden="true"><use href="#i-shield"/></svg><svg class="ic ic-g" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <p class="small">Trait arrondi de 2 px, sans fond ni cadre. Noires dans l’interface ; en dégradé (<code>.ic-g</code>) seulement pour les engagements. À valider par Anas.</p>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-f"><h2 class="h3" id="g-f">Champs et messages</h2>
+    <form class="form g-form">
+      <div class="field"><label for="g1">Prénom</label><input id="g1" type="text"></div>
+      <div class="field"><label for="g2">E-mail, en erreur</label><input id="g2" type="email" aria-invalid="true" aria-describedby="g2-e" value="anas@"><p class="err" id="g2-e">Indiquez une adresse e-mail valide, par exemple nom@entreprise.fr.</p></div>
+      <p class="status">État neutre : vos coordonnées servent uniquement à vous répondre.</p>
+      <p class="status is-ok">Succès : message envoyé.</p>
+      <p class="status is-err">Erreur : l’envoi direct n’a pas abouti.</p>
+    </form>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-w"><h2 class="h3" id="g-w">Fenêtre de démo</h2>
+    <figure class="win g-win">
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Entreprise fictive (exemple)</span><span class="tag">Exemple · données fictives</span></div>
+      <ol class="steps"><li class="step"><span class="node"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span class="label">Déclencheur</span><b>Titre de l’étape</b><p>Une ligne d’explication.</p></div></li><li class="step"><span class="node"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><span class="label">Résultat</span><b>Titre de l’étape</b><p>Une ligne d’explication.</p></div></li></ol>
+    </figure>
+    <p class="small">Style macOS uniquement, deux fenêtres au plus par page, toujours marquées « Exemple · données fictives ».</p>
+  </section>
+
+  <section class="g-sec" aria-labelledby="g-q"><h2 class="h3" id="g-q">Question</h2>
+    <div class="faq"><details open><summary>Question ouverte&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="a">Réponse courte, en phrases complètes.</p></details><details><summary>Question fermée&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="a">Réponse.</p></details></div>
+  </section>
+</main>
+</body>
+</html>

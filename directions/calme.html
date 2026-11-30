@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction 1 · Calme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="maquette.css">
+<style>
+/* Direction 1 · Calme. Une idée par écran, typographie immense, le produit au centre.
+   Échelle 1,333 : 13 · 16 · 21 · 28 · 38 · 50 · 67 · 89. Graisses 400 · 500 · 600. Arrondis 8 · 16 · 999. */
+:root {
+  --ink: #0A0E12; --bg: #FFFFFF; --bg2: #F4F6F7; --line: #E3E7EA;
+  --grad: linear-gradient(90deg, #04CBFC, #86FBA6);
+  --r1: 8px; --r2: 16px; --r3: 999px;
+  --sh1: 0 1px 2px rgba(10,14,18,.06), 0 8px 24px rgba(10,14,18,.06);
+  --sh2: 0 2px 4px rgba(10,14,18,.06), 0 32px 80px rgba(10,14,18,.12);
+  --ease: cubic-bezier(.2,.8,.2,1); --d1: 160ms; --d2: 280ms; --d3: 400ms;
+  --t0: 13px; --t1: 16px; --t2: 21px; --t3: 28px; --t4: 38px; --t5: 50px; --t6: 67px; --t7: 89px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t1)/1.6 Poppins, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #86FBA6; color: var(--ink); }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; letter-spacing: -0.03em; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+.ic { width: 24px; height: 24px; flex: none; stroke: currentColor; }
+
+
+
+/* Navigation */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; }
+.nav img { height: 40px; width: auto; display: block; }
+.nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-weight: 500; }
+.nav ul a { text-decoration: none; }
+.nav ul a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Bouton principal : le seul dégradé de l'écran */
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: var(--r3); font: 600 var(--t1)/1 Poppins, sans-serif; text-decoration: none; border: 0; cursor: pointer;
+  transition: transform var(--d1) var(--ease), box-shadow var(--d1) var(--ease); }
+.btn-p { background: var(--grad); color: var(--ink); }
+.btn-p:hover { transform: translateY(-1px); box-shadow: var(--sh1); }
+.btn-p:active { transform: translateY(0); }
+.btn:focus-visible, .seg button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.btn-s { background: var(--bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-s:hover { background: var(--bg2); }
+.btn[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+
+/* Écran 1 */
+.hero { text-align: center; padding-block: 64px 0; }
+.hero h1 { font-size: clamp(var(--t4), 7vw, var(--t7)); line-height: 1.02; max-width: 13ch; margin-inline: auto; }
+.anas { display: inline-flex; align-items: center; justify-content: center; vertical-align: -0.08em; width: .9em; height: .9em; border-radius: var(--r3);
+  background: var(--bg2); box-shadow: inset 0 0 0 2px var(--ink); margin-left: .12em; }
+.anas svg { width: .42em; height: .42em; }
+.hero-note { font-size: var(--t0); margin-top: 16px; }
+.seg { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; margin-top: 40px; border-radius: var(--r3); background: var(--bg2); }
+.seg button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--r3); background: transparent; color: var(--ink);
+  font: 500 var(--t1)/1 Poppins, sans-serif; cursor: pointer; transition: background var(--d1) var(--ease), box-shadow var(--d1) var(--ease); }
+.seg button:hover { background: var(--bg); }
+.seg button[aria-selected="true"] { background: var(--bg); box-shadow: var(--sh1); font-weight: 600; }
+.seg .ic { width: 20px; height: 20px; }
+.promise { font-size: var(--t2); line-height: 1.45; max-width: 34ch; margin: 32px auto 0; min-height: 3em; }
+.ctas { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+
+/* Démo : une fenêtre macOS, le produit en héros */
+.stage { margin-top: 64px; padding-bottom: 96px; }
+.win { max-width: 880px; margin-inline: auto; border-radius: var(--r2); background: var(--bg); box-shadow: var(--sh2), 0 0 0 1px var(--line); overflow: hidden; text-align: left; }
+.win-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 44px; padding: 0 16px; background: var(--bg2); border-bottom: 1px solid var(--line); }
+.dots { display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; } .dots i:nth-child(2) { background: #FEBC2E; } .dots i:nth-child(3) { background: #28C840; }
+.win-title { text-align: center; font-size: var(--t0); font-weight: 600; }
+.tag { white-space: nowrap; justify-self: end; font-size: var(--t0); font-weight: 500; padding: 2px 10px; border-radius: var(--r3); box-shadow: inset 0 0 0 1px var(--ink); }
+.win-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 24px 32px 8px; flex-wrap: wrap; }
+.win-head b { font-size: var(--t2); font-weight: 600; letter-spacing: -0.01em; }
+.win-head span { font-size: var(--t0); }
+.rows { list-style: none; margin: 0; padding: 8px 32px 16px; }
+.row { display: grid; grid-template-columns: 24px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row b { display: block; font-weight: 500; }
+.row small { display: block; font-size: var(--t0); }
+.res { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t0); font-weight: 500; }
+.res .ic { width: 20px; height: 20px; stroke: url(#icGrad); }
+
+.win-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 32px 32px; padding: 16px 16px 16px 24px; border-radius: var(--r1); background: var(--bg2); flex-wrap: wrap; }
+.win-foot .btn { min-height: 44px; padding: 0 20px; background: var(--ink); color: var(--bg); }
+.motion .row { animation: rowIn var(--d3) var(--ease) both; }
+.motion .row:nth-child(2) { animation-delay: 90ms; } .motion .row:nth-child(3) { animation-delay: 180ms; } .motion .row:nth-child(4) { animation-delay: 270ms; }
+@keyframes rowIn { from { opacity: 0; transform: translateY(8px); } }
+
+/* Section clé : les offres et leurs prix */
+.offres { background: var(--bg2); padding-block: 128px; }
+.offres h2 { font-size: clamp(var(--t4), 5vw, var(--t6)); line-height: 1.05; max-width: 16ch; }
+.offres .lead { font-size: var(--t2); margin-top: 24px; max-width: 40ch; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-radius: var(--r2); overflow: hidden; margin-top: 64px; box-shadow: 0 0 0 1px var(--line); }
+.grid4 > div { background: var(--bg); padding: 32px; display: grid; gap: 8px; align-content: start; }
+.grid4 h3 { font-size: var(--t1); font-weight: 600; letter-spacing: 0; }
+.price { font-size: var(--t5); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 16px; }
+.unit { font-size: var(--t0); font-weight: 500; }
+.grid4 p { margin-top: 16px; }
+.agent { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 24px; padding: 32px; background: var(--bg); border-radius: var(--r2); box-shadow: 0 0 0 1px var(--line); flex-wrap: wrap; }
+.agent b { font-size: var(--t2); font-weight: 600; }
+.agent .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.foot-note { font-size: var(--t0); margin-top: 24px; }
+
+/* Planche d'ambiance */
+.board { padding-block: 96px; }
+.board h2 { font-size: var(--t4); }
+.board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.card { padding: 32px; border-radius: var(--r2); box-shadow: 0 0 0 1px var(--line); display: grid; gap: 16px; align-content: start; }
+.card h3 { font-size: var(--t0); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.sw { display: flex; gap: 8px; flex-wrap: wrap; } .sw span { width: 56px; height: 56px; border-radius: var(--r1); box-shadow: inset 0 0 0 1px var(--line); }
+.scale p { line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+.icons { display: flex; gap: 16px; flex-wrap: wrap; }
+.principles { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
+@media (max-width: 900px) {
+  .nav ul { display: none; }
+  .grid4 { grid-template-columns: 1fr 1fr; }
+  .board-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .nav .btn { display: none; }
+  .hero { padding-top: 32px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r2); width: 100%; }
+  .seg button { border-radius: 12px; justify-content: center; padding: 0 8px; }
+  .win-bar { grid-template-columns: 56px 1fr; } .win-title { text-align: left; } .tag { grid-column: 1 / -1; justify-self: start; margin-bottom: 8px; }
+  .win-bar { height: auto; padding-top: 12px; row-gap: 8px; }
+  .win-head, .rows { padding-inline: 16px; } .win-foot { margin-inline: 16px; }
+  .row { grid-template-columns: 24px 1fr; } .res { grid-column: 2; }
+  .grid4 { grid-template-columns: 1fr; }
+  .offres { padding-block: 80px; }
+  .ctas .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .motion .row { animation: none; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="mq-bar" aria-label="Maquettes"><a href="./">Sommaire</a><a href="calme.html" aria-current="page">1 · Calme</a><a href="precision.html">2 · Précision</a><a href="dialogue.html">3 · Dialogue</a><a href="references.html">Références</a></nav>
+
+<div class="wrap">
+  <header class="nav">
+    <a href="#" aria-label="Bridge, accueil"><img src="logo.svg" alt="bridge" width="47" height="32"></a>
+    <ul><li><a href="#">Métiers</a></li><li><a href="#">Agent commercial</a></li><li><a href="#offres">Tarifs</a></li><li><a href="#">Anas</a></li></ul>
+    <a class="btn btn-p" href="#">Réserver mon audit offert</a>
+  </header>
+</div>
+
+<main>
+  <section class="hero wrap" aria-labelledby="h1">
+    <h1 id="h1">Un agent IA dans vos outils, installé par Anas<span class="anas" role="img" aria-label="Photo d’Anas (à venir)"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span></h1>
+    <p class="hero-note">Le rond accueillera la photo d’Anas. Il construit et suit lui-même chaque projet.</p>
+
+    <div class="seg" role="tablist" aria-label="Votre métier" id="seg"></div>
+    <p class="promise" id="promise" aria-live="polite"></p>
+    <div class="ctas"><a class="btn btn-p" href="#">Réserver mon audit offert <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+
+    <div class="stage">
+      <div class="win" role="tabpanel" id="panel">
+        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Agent Bridge</span><span class="tag">Exemple · données fictives</span></div>
+        <div class="win-head"><b id="company"></b><span>Ce que l’agent a préparé ce matin</span></div>
+        <ul class="rows" id="rows"></ul>
+        <div class="win-foot"><span>Vous validez avant chaque envoi.</span><span class="btn" aria-hidden="true">Tout valider</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offres" id="offres" aria-labelledby="h2o">
+    <div class="wrap">
+      <h2 id="h2o">Des prix connus avant de commencer</h2>
+      <p class="lead">Chaque projet est chiffré après l’audit. Le montant ne bouge plus sans votre accord.</p>
+      <div class="grid4" id="prix"></div>
+      <div class="agent"><div><b>Agent commercial IA</b><p>Il trouve des entreprises, leur écrit et prépare vos devis.</p></div><p><span class="num">1 900 € HT</span> de mise en place, puis <span class="num">290 € HT</span> par mois</p></div>
+      <p class="foot-note">Prix hors taxes, TVA de 20 % en sus. Assurance RC Pro Hiscox.</p>
+    </div>
+  </section>
+</main>
+
+<p class="mq-sep">Planche d’ambiance</p>
+<section class="board wrap" aria-labelledby="hb">
+  <h2 id="hb">Calme : une idée par écran</h2>
+  <div class="board-grid">
+    <div class="card"><h3>Couleurs</h3><div class="sw"><span style="background:#0A0E12"></span><span style="background:#fff"></span><span style="background:#F4F6F7"></span><span style="background:#E3E7EA"></span><span style="background:linear-gradient(90deg,#04CBFC,#86FBA6)"></span></div><p>Noir, blanc, un seul fond secondaire. Le dégradé est réservé au bouton principal et au logo.</p></div>
+    <div class="card scale"><h3>Typographie · ratio 1,333</h3><p style="font-size:50px">Aa 50</p><p style="font-size:28px">Aa 28</p><p style="font-size:16px;font-weight:400;letter-spacing:0">Texte courant 16, jamais gris.</p></div>
+    <div class="card"><h3>Icônes</h3><div class="icons" id="icons"></div><p>Trait arrondi de 2 px, sans fond. Noir dans l’interface, dégradé pour les validations.</p></div>
+    <div class="card"><h3>Boutons</h3><div class="icons"><a class="btn btn-p" href="#">Principal</a><a class="btn btn-s" href="#">Secondaire</a><span class="btn btn-s" aria-disabled="true">Désactivé</span></div></div>
+    <div class="card"><h3>Signature</h3><p>La photo d’Anas dans le titre, puis le métier choisi qui remplit la fenêtre de l’agent. Rien d’autre ne bouge sur l’écran.</p></div>
+    <div class="card"><h3>Principes</h3><ul class="principles"><li>Un seul point focal par écran.</li><li>Une seule fenêtre simulée sur l’accueil.</li><li>Grandes marges, échelle de 8 px.</li></ul></div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="calme.js"></script>
+</body>
+</html>

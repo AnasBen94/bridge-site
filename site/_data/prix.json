@@ -1,0 +1,10 @@
+{
+  "offres": [
+    { "id": "audit", "nom": "Audit", "montant": "Offert", "unite": "sans engagement", "texte": "Nous repérons ensemble ce qui vaut la peine d’être automatisé.", "min": 0 },
+    { "id": "sur-mesure", "nom": "Projet sur mesure", "montant": "1 500 €", "unite": "HT, à partir de", "texte": "Une automatisation dans vos outils, testée avant la mise en service.", "min": 1500 },
+    { "id": "assistant", "nom": "Assistant IA", "montant": "2 500 €", "unite": "HT, à partir de", "texte": "Il répond à vos clients et agit dans votre messagerie et votre CRM.", "min": 2500 },
+    { "id": "suivi", "nom": "Suivi mensuel", "montant": "190 €", "unite": "HT par mois, à partir de", "texte": "Surveillance, corrections et petits ajustements.", "min": 190, "mensuel": true }
+  ],
+  "agent": { "nom": "Agent commercial IA", "miseEnPlace": "1 900 €", "mensuel": "290 €", "minMiseEnPlace": 1900, "minMensuel": 290 },
+  "note": "Prix hors taxes, TVA de 20 % en sus. Une nouvelle automatisation est chiffrée à part."
+}

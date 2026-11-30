@@ -1,0 +1,74 @@
+---
+layout: base.njk
+permalink: "agent-commercial/"
+title: "Agent commercial IA · Bridge"
+ogTitle: "L’agent commercial IA de Bridge"
+description: "Un agent installé chez vous qui repère des entreprises, leur écrit, les relance, puis prépare comptes rendus, devis et factures. Vous gardez la main sur chaque envoi. À partir de 1 900 € HT, puis 290 € HT par mois."
+ogImage: agent-commercial
+faqItems:
+  - q: "L’agent écrit-il à mes prospects sans mon accord ?"
+    r: "Seulement si vous le décidez. En mode manuel, chaque e-mail attend votre validation. En mode automatique, l’agent respecte vos plafonds et vos horaires, s’arrête dès qu’une entreprise répond et ne répond jamais à votre place."
+  - q: "Prospecter des entreprises par e-mail, est-ce encadré ?"
+    r: "Oui, et l’agent s’y conforme. Il n’écrit qu’à l’adresse de contact d’une entreprise, jamais à une adresse nominative. Chaque message précise qui écrit, d’où vient l’adresse et comment s’y opposer, et un « STOP » bloque l’adresse définitivement. Nous passons ces règles en revue avec vous avant le premier envoi."
+  - q: "Combien de clients vais-je gagner ?"
+    r: "Nous ne le promettons pas. L’agent trouve des entreprises et les contacte à votre place ; le résultat dépend de votre offre, de votre marché et de vos réponses."
+  - q: "Où l’agent trouve-t-il les entreprises ?"
+    r: "Dans l’annuaire officiel des entreprises, selon les secteurs et les communes que vous choisissez. Il cherche ensuite leur site et leur adresse de contact."
+---
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Agent commercial IA",
+  "serviceType": "Prospection B2B et préparation de devis par agent IA",
+  "provider": { "@id": site.url + "/#organization" },
+  "areaServed": "France",
+  "url": site.url + "/agent-commercial",
+  "offers": { "@type": "Offer", "priceSpecification": [
+    { "@type": "PriceSpecification", "minPrice": "1900", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "description": "Mise en place" },
+    { "@type": "UnitPriceSpecification", "minPrice": "290", "priceCurrency": "EUR", "unitText": "mois", "valueAddedTaxIncluded": false }
+  ] }
+} | dump | safe }}</script>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-g">
+    <div>
+      <p class="label">Produit</p>
+      <h1 class="h1" id="h1">L’agent commercial qui suit chaque prospect jusqu’à la facture.</h1>
+      <p class="lead intro">Installé chez vous, il repère des entreprises, leur écrit et les relance. Après le rendez-vous, il prépare le compte rendu, le devis puis la facture. Vous gardez la main sur chaque envoi.</p>
+      <p class="price-inline"><span class="amount num">{{ prix.agent.miseEnPlace | nbsp | safe }}&nbsp;HT</span> de mise en place, puis <span class="nw num">{{ prix.agent.mensuel | nbsp | safe }}&nbsp;HT</span> par&nbsp;mois</p>
+      <div class="hero-cta"><a class="btn btn-p" href="{{ site.audit }}" target="_blank" rel="noopener">{{ site.cta }} <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <figure class="win" aria-labelledby="win-cap2">
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Agent commercial · Morel Rénovation (exemple)</span><span class="tag">Exemple · données fictives</span></div>
+      <figcaption class="sr-only" id="win-cap2">Exemple du parcours d’un prospect, avec des données fictives.</figcaption>
+      <ol class="steps">
+        <li class="step"><span class="node"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><div><span class="label">Repérer</span><b>Syndic Lacombe, Vitry-sur-Seine</b><p>Trouvé dans l’annuaire officiel. Note 82 sur 100, priorité A.</p></div></li>
+        <li class="step"><span class="node"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><span class="label">Écrire</span><b>Premier e-mail prêt à valider</b><p>Adressé à l’adresse de contact de l’entreprise, avec la mention d’opposition.</p></div></li>
+        <li class="step"><span class="node"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><span class="label">Réponse</span><b>« Pouvez-vous passer jeudi ? »</b><p>Les relances s’arrêtent. La réponse vous revient, l’agent ne répond jamais à votre place.</p></div></li>
+        <li class="step"><span class="node"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></span><div><span class="label">Après le rendez-vous</span><b>Compte rendu et devis préparés</b><p>À partir de vos notes et de votre grille de prix.</p></div></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<section class="sec sec-tint" aria-labelledby="h-gf">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="h-gf">Des garde-fous écrits noir sur blanc</h2></div>
+    <ul class="guards" role="list">
+      <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-check"/></svg><div><b>Mode manuel</b><p>Chaque e-mail attend votre validation avant de partir.</p></div></li>
+      <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-sliders"/></svg><div><b>Envois plafonnés</b><p>20 par jour par défaut, en semaine, aux heures de bureau. Vous réglez ces limites.</p></div></li>
+      <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-stop"/></svg><div><b>Un « STOP » suffit</b><p>L’adresse est bloquée définitivement.</p></div></li>
+      <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-mail"/></svg><div><b>Adresses de contact uniquement</b><p>Jamais d’adresse nominative.</p></div></li>
+      <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-receipt"/></svg><div><b>Aucun prix inventé</b><p>Sans votre grille ou vos notes, le devis reste un brouillon.</p></div></li>
+      <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-user"/></svg><div><b>Vous répondez vous-même</b><p>L’agent ne répond jamais à votre place.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-faq">
+  <div class="wrap faq-g">
+    <h2 class="h2" id="h-faq">Vos questions</h2>
+    {% include "faq.njk" %}
+  </div>
+</section>
+
+{% set ctaTitle = "Voyons si l’agent convient à votre marché" %}{% include "cta.njk" %}
