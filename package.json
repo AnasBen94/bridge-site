@@ -1,21 +1,17 @@
 {
   "name": "bridge-site",
-  "version": "9.0.0",
+  "version": "8.30.0",
   "private": true,
   "description": "Site de Bridge, agence d’automatisation IA, et de son assistant Milo.",
   "type": "commonjs",
-  "engines": {
-    "node": ">=18"
-  },
+  "engines": { "node": ">=18" },
   "scripts": {
-    "build": "eleventy",
-    "dev": "eleventy --serve --port=3000",
-    "test": "eleventy --quiet && node --test --test-concurrency=1 tests/*.test.mjs"
+    "dev": "node scripts/serve.mjs 3000",
+    "test": "node --test tests/roi.test.mjs tests/api.test.mjs tests/contact.test.mjs tests/palette.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e.test.mjs",
+    "check": "npm test && npm run test:e2e"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8"
-  },
-  "optionalDependencies": {
     "playwright": "^1.48.0"
   }
 }
