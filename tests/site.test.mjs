@@ -8,9 +8,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = path.join(REPO, '_site'); // construit par « npm test » (eleventy)
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.json': 'application/json' };
-const CSP = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value.replace(' upgrade-insecure-requests', '');
+const CSP = JSON.parse(fs.readFileSync(path.join(REPO, 'vercel.json'), 'utf8')).headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value.replace(' upgrade-insecure-requests', '');
 const PRICES = ['1 500 €', '2 500 €', '190 €', '1 900 €', '290 €'];
 const CTA = 'Réserver mon audit offert';
 let server, browser, base;
@@ -20,6 +21,7 @@ before(async () => {
     let p = decodeURIComponent(req.url.split('?')[0]);
     if (p.endsWith('/')) p += 'index.html';
     let f = path.join(ROOT, p);
+    if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
     if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
     const type = TYPES[path.extname(f)] || 'application/octet-stream';
@@ -29,7 +31,8 @@ before(async () => {
   });
   await new Promise((r) => server.listen(0, r));
   base = `http://localhost:${server.address().port}`;
-  browser = await chromium.launch();
+  // CHROMIUM_PATH : navigateur déjà installé (par exemple /opt/pw-browsers/chromium) si la version de Playwright diffère
+  browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 });
 after(async () => { await browser?.close(); server?.close(); });
 
@@ -87,10 +90,10 @@ test('accueil : longueur et poids', async () => {
     assert.ok(await page.evaluate(() => document.getElementsByTagName('*').length) < 1200);
     await page.close();
   }
-  assert.ok(fs.statSync(path.join(ROOT, 'assets/css/bridge.css')).size <= 50 * 1024, 'CSS ≤ 50 Ko');
-  const js = ['assets/js/home.js', 'assets/js/milo.js'].reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0);
+  assert.ok(fs.statSync(path.join(REPO, 'assets/css/bridge.css')).size <= 50 * 1024, 'CSS ≤ 50 Ko');
+  const js = ['assets/js/home.js', 'assets/js/milo.js'].reduce((n, f) => n + fs.statSync(path.join(REPO, f)).size, 0);
   assert.ok(js <= 50 * 1024, `JS ${js} octets`);
-  assert.equal((fs.readFileSync(path.join(ROOT, 'assets/css/bridge.css'), 'utf8').match(/!important/g) || []).length, 0);
+  assert.equal((fs.readFileSync(path.join(REPO, 'assets/css/bridge.css'), 'utf8').match(/!important/g) || []).length, 0);
 });
 
 test('accueil : système de design respecté', async () => {
@@ -152,15 +155,53 @@ test('formulaire : erreurs puis envoi réussi', async () => {
 test('prix identiques partout', () => {
   const nbsp = (s) => s.replace(/&nbsp;| | /g, ' ');
   const home = nbsp(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'));
-  const chat = nbsp(fs.readFileSync(path.join(ROOT, 'api/chat.js'), 'utf8'));
+  const chat = nbsp(fs.readFileSync(path.join(REPO, 'api/chat.js'), 'utf8'));
   for (const p of PRICES) { assert.ok(home.includes(p), `accueil : ${p}`); assert.ok(chat.includes(p), `api/chat.js : ${p}`); }
   for (const v of ['"1500"', '"2500"', '"190"', '"1900"', '"290"']) assert.ok(home.includes(v), `données structurées : ${v}`);
 });
 
-test('mentions légales et guide : aucune erreur console', async () => {
-  for (const url of ['/mentions-legales', '/guide-style']) {
-    const { page, errors } = await open(url, { width: 1440, height: 900 });
-    assert.deepEqual(errors, [], url);
+const PAGES = ['/', '/metiers/auto-ecoles', '/metiers/agences-immobilieres', '/metiers/artisans-btp', '/metiers/cabinets',
+  '/agent-commercial', '/tarifs', '/anas', '/confidentialite', '/mentions-legales', '/404', '/guide-style'];
+
+test('toutes les pages : console propre, système respecté, aucun débordement', async () => {
+  for (const url of PAGES) for (const vp of [{ width: 1440, height: 900 }, { width: 360, height: 740 }]) {
+    const { page, errors } = await open(url, vp);
+    assert.deepEqual(errors, [], `${url} ${vp.width}`);
+    const inv = await page.evaluate(inventory);
+    assert.deepEqual(inv.small, [], `${url} ${vp.width} : texte sous 13 px`);
+    assert.deepEqual(inv.grey, [], `${url} ${vp.width} : texte gris`);
+    assert.ok(inv.sizes.length <= 8, `${url} ${vp.width} : ${inv.sizes.join(' ')}`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${url} ${vp.width} : débordement`);
     await page.close();
   }
+});
+
+test('référencement : titres et descriptions uniques, données structurées valides, sitemap', async () => {
+  const seenT = new Set(), seenD = new Set();
+  for (const url of PAGES.filter((u) => !['/404', '/guide-style'].includes(u))) {
+    const { page } = await open(url, { width: 1440, height: 900 });
+    const meta = await page.evaluate(() => ({
+      t: document.title, d: document.querySelector('meta[name=description]')?.content, c: document.querySelector('link[rel=canonical]')?.href,
+      og: document.querySelector('meta[property="og:image"]')?.content, h1: document.querySelectorAll('h1').length,
+      ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent)
+    }));
+    assert.ok(meta.t && !seenT.has(meta.t), `titre unique : ${url}`); seenT.add(meta.t);
+    assert.ok(meta.d && !seenD.has(meta.d), `description unique : ${url}`); seenD.add(meta.d);
+    assert.ok(meta.c && meta.c.startsWith('https://bridge-agency.eu/'), `canonique : ${url}`);
+    assert.equal(meta.h1, 1, `un seul h1 : ${url}`);
+    const og = new URL(meta.og).pathname; assert.ok(fs.existsSync(path.join(ROOT, og)), `image de partage ${og}`);
+    for (const j of meta.ld) JSON.parse(j);
+    await page.close();
+  }
+  const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  for (const u of ['/metiers/cabinets<', '/tarifs<', '/confidentialite<']) assert.ok(sm.includes('https://bridge-agency.eu' + u + '/loc>'), `sitemap ${u}`);
+  assert.ok(!sm.includes('guide-style') && !sm.includes('404'), 'sitemap sans pages non indexées');
+});
+
+test('calculateur : compare le gain au coût', async () => {
+  const { page } = await open('/tarifs', { width: 1440, height: 900 });
+  assert.match(await page.locator('#o-net').innerText(), /4\s445\s€/);
+  await page.fill('#c-invest', '20000'); await page.locator('#c-invest').blur();
+  assert.match(await page.locator('#o-net').innerText(), /^−/);
+  await page.close();
 });

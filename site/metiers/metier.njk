@@ -1,0 +1,81 @@
+---
+layout: base.njk
+pagination:
+  data: metiers
+  size: 1
+  alias: only
+permalink: "metiers/{{ only.slug }}/"
+demo: true
+eleventyComputed:
+  title: "Agent IA pour {{ only.label | lower }} · Bridge"
+  ogTitle: "Un agent IA pour {{ only.pour }}, installé par Anas"
+  description: "{{ only.promise }} Bridge installe l’agent dans vos outils. Audit offert, prix connu avant de commencer."
+  ogImage: "{{ only.slug }}"
+---
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Agent IA pour " + (only.label | lower),
+  "serviceType": "Automatisation par agent IA",
+  "description": only.intro,
+  "provider": { "@id": site.url + "/#organization" },
+  "areaServed": ["Île-de-France", "France"],
+  "audience": { "@type": "BusinessAudience", "name": only.label },
+  "url": site.url + "/metiers/" + only.slug,
+  "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "1500", "priceCurrency": "EUR", "valueAddedTaxIncluded": false } }
+} | dump | safe }}</script>
+<section class="hero" id="essai" aria-labelledby="h1">
+  <div class="wrap hero-g">
+    <div>
+      <p class="crumb small"><a href="/#metiers">Métiers</a> / {{ only.label }}</p>
+      <h1 class="h1" id="h1">Un agent IA pour {{ only.pour }}, installé par Anas.</h1>
+      <p class="lead intro">{{ only.intro }}</p>
+      {% include "demo-form.njk" %}
+      <div class="hero-cta">
+        <a class="btn btn-p" href="{{ site.audit }}" target="_blank" rel="noopener">{{ site.cta }} <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    {% include "demo-win.njk" %}
+  </div>
+</section>
+
+<section class="sec sec-tint" aria-labelledby="h-cas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Cas type · exemple</p>
+      <h2 class="h2" id="h-cas">{{ only.company }}, avant et avec l’agent</h2>
+    </div>
+    <div class="compare">
+      <div class="compare-col"><p class="label">Aujourd’hui</p><p class="lead">{{ only.cas.situation }}</p></div>
+      <div class="compare-col is-after"><p class="label">Avec l’agent</p><p class="lead">{{ only.cas.avec }}</p></div>
+    </div>
+    <p class="small note">Entreprise fictive, décrite pour illustrer. Bridge ne publie que de vrais cas clients, avec leur accord.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-taches">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="h-taches">Ce que l’agent prend en charge</h2></div>
+    <ul class="tasks" role="list">
+      {%- for t in only.tasks %}
+      <li><svg class="ic" aria-hidden="true"><use href="#{{ t.icon }}"/></svg><h3 class="h3">{{ t.trigger | nbsp | safe }}</h3><dl><div><dt class="label">L’agent</dt><dd>{{ t.agent }}. {{ t.agentDetail }}</dd></div><div><dt class="label">Résultat</dt><dd>{{ t.result }}. {{ t.resultDetail }}</dd></div></dl></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-tint" aria-labelledby="h-prix">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="h-prix">Des prix connus avant de commencer</h2><p class="lead">Projet sur mesure à partir de <span class="nw">1&nbsp;500&nbsp;€&nbsp;HT</span>, suivi à partir de <span class="nw">190&nbsp;€&nbsp;HT</span> par mois. L’audit est offert.</p></div>
+    <a class="tlink" href="/tarifs">Voir le détail des tarifs<svg class="ic ic-s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-faq">
+  <div class="wrap faq-g">
+    <h2 class="h2" id="h-faq">Vos questions</h2>
+    {% set faqItems = only.faq %}{% include "faq.njk" %}
+  </div>
+</section>
+
+{% set ctaTitle = "Parlons de " + only.pour %}{% include "cta.njk" %}

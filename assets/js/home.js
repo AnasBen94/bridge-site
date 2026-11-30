@@ -9,49 +9,9 @@
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  /* Métiers : chaque tâche = [libellé du choix, icône, déclencheur, source, ce que prépare l'agent, résultat, mise à jour] */
-  var M = {
-    'auto-ecole': {
-      company: 'Auto-école des Lilas',
-      promise: 'Vos demandes d’inscription traitées, vos élèves relancés, votre planning à jour.',
-      tasks: [
-        ['les demandes d’inscription', 'i-mail', 'Demande d’inscription', 'Reçue par le formulaire du site.', 'Prépare la réponse', 'Avec vos tarifs, la liste des pièces et deux créneaux d’inscription.', 'Tarifs et pièces envoyés', 'La fiche de l’élève est créée au même moment.'],
-        ['les leçons annulées', 'l-cal', 'Leçon annulée', 'Un élève prévient par SMS.', 'Cherche un nouveau créneau', 'Dans le planning du même moniteur, sur les jours qui suivent.', 'Nouveau créneau proposé', 'Le planning est mis à jour dès que l’élève accepte.'],
-        ['les dossiers incomplets', 'i-doc', 'Dossier incomplet', 'Une inscription attend une pièce.', 'Repère la pièce manquante', 'Et rédige un message clair pour l’élève.', 'Pièce réclamée à l’élève', 'Une relance est prévue si rien n’arrive.'],
-        ['les questions des élèves', 'i-chat', '« Vous êtes ouverts samedi ? »', 'Un message arrive sur WhatsApp.', 'Rédige la réponse', 'À partir de vos horaires et de vos tarifs.', 'Réponse envoyée', 'La conversation est rangée dans la fiche de l’élève.']
-      ]
-    },
-    'immobilier': {
-      company: 'Agence Marceau Immobilier',
-      promise: 'Vos demandes de visite triées, vos acquéreurs relancés, vos propriétaires informés.',
-      tasks: [
-        ['les demandes de visite', 'i-mail', 'Demande de visite', 'Reçue par un portail d’annonces.', 'Qualifie le contact', 'Il demande le budget et le financement, puis propose des créneaux.', 'Visite proposée', 'Le contact est enregistré dans votre CRM.'],
-        ['les rappels de visite', 'l-cal', 'Visite confirmée', 'Inscrite dans l’agenda du conseiller.', 'Prépare le rappel', 'Avec l’adresse, l’heure et le nom du conseiller.', 'Rappel envoyé la veille', 'Une annulation libère le créneau dans l’agenda.'],
-        ['les comptes rendus aux propriétaires', 'i-doc', 'Visite terminée', 'Le conseiller dicte ses notes.', 'Rédige le compte rendu', 'Clair, poli, sans jargon, à partir des notes.', 'Compte rendu envoyé', 'Le propriétaire le reçoit le jour même.'],
-        ['les nouveaux acquéreurs', 'i-user', 'Nouvel acquéreur', 'Il remplit le formulaire du site.', 'Crée sa fiche de recherche', 'Secteur, surface, budget, à partir de sa demande.', 'Fiche créée dans le CRM', 'Les nouveaux biens correspondants lui sont signalés.']
-      ]
-    },
-    'artisan': {
-      company: 'Morel Rénovation',
-      promise: 'Vos devis préparés, vos relances parties, vos factures prêtes à envoyer.',
-      tasks: [
-        ['les demandes de devis', 'i-mail', 'Demande de devis', 'Reçue par e-mail.', 'Prépare un brouillon de devis', 'Avec votre grille de prix. Il demande des photos s’il en manque.', 'Brouillon prêt à valider', 'Le devis part dès que vous l’approuvez.'],
-        ['les devis sans réponse', 'i-doc', 'Devis sans réponse', 'Envoyé depuis votre logiciel de devis.', 'Rédige une relance', 'Courte et polie, au bon moment.', 'Relance envoyée', 'Une réponse du client arrête les relances.'],
-        ['la facturation des chantiers', 'i-receipt', 'Chantier terminé', 'Marqué comme fini dans le planning.', 'Prépare la facture', 'À partir du devis signé et des acomptes déjà versés.', 'Facture prête à envoyer', 'Elle est classée avec le chantier.'],
-        ['les questions des clients', 'i-chat', '« Vous passez quand ? »', 'Un message arrive sur WhatsApp.', 'Rédige la réponse', 'À partir de votre planning d’interventions.', 'Créneau proposé', 'Le rendez-vous s’inscrit dans votre agenda.']
-      ]
-    },
-    'cabinet': {
-      company: 'Cabinet Varenne',
-      promise: 'Vos pièces réclamées, vos e-mails classés par dossier, vos échéances rappelées.',
-      tasks: [
-        ['les pièces manquantes', 'i-doc', 'Relevés manquants', 'Un dossier client attend ses pièces.', 'Rédige la demande', 'Il liste précisément ce qui manque et la date limite.', 'Pièces réclamées au client', 'Une relance est prévue si rien n’arrive.'],
-        ['le classement des e-mails', 'i-mail', 'E-mail d’un client', 'Arrivé dans la boîte partagée.', 'Identifie le dossier', 'Client, exercice et type de document.', 'E-mail classé', 'La pièce jointe est rangée dans le bon dossier.'],
-        ['les rappels d’échéances', 'l-cal', 'Échéance de TVA', 'Inscrite au calendrier du cabinet.', 'Prépare le rappel', 'Avec la date et la liste des pièces attendues.', 'Rappel envoyé au client', 'Le dossier est marqué comme suivi.'],
-        ['la prise de rendez-vous', 'i-user', 'Demande de rendez-vous', 'Envoyée par le site du cabinet.', 'Propose des créneaux', 'Selon l’agenda de la personne concernée.', 'Rendez-vous confirmé', 'Il s’inscrit dans l’agenda du cabinet.']
-      ]
-    }
-  };
+  /* Métiers et tâches : une seule source, site/_data/metiers.json, insérée dans la page par Eleventy */
+  var M = {};
+  try { JSON.parse(($('#bridge-metiers') || {}).textContent || '[]').forEach(function (m) { M[m.id] = m; }); } catch (e) { M = {}; }
 
   /* ---------- En-tête : filet quand on défile, Milo visible après le premier écran sur mobile ---------- */
   var top = $('#top'), hero = $('.hero');
@@ -64,11 +24,11 @@
 
   /* ---------- La phrase à compléter et le scénario ---------- */
   var selM = $('#b-metier'), selT = $('#b-tache'), steps = $('#steps'), timers = [];
-  if (selM && selT && steps) {
+  if (selM && selT && steps && M[selM.value]) {
     $('#builder').addEventListener('submit', function (e) { e.preventDefault(); });
     var fillTasks = function () {
       var m = M[selM.value];
-      selT.innerHTML = m.tasks.map(function (t, i) { return '<option value="' + i + '">' + esc(t[0]) + '</option>'; }).join('');
+      selT.innerHTML = m.tasks.map(function (t, i) { return '<option value="' + i + '">' + esc(t.label) + '</option>'; }).join('');
     };
     var icon = function (id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>'; };
     var play = function (animate) {
@@ -76,10 +36,10 @@
       $('#promise').textContent = m.promise;
       $('#win-co').textContent = m.company + ' (exemple)';
       var rows = [
-        [t[1], 'Déclencheur', t[2], t[3]],
-        ['i-spark', 'L’agent', t[4], t[5]],
+        [t.icon, 'Déclencheur', t.trigger, t.source],
+        ['i-spark', 'L’agent', t.agent, t.agentDetail],
         ['i-check', 'Vous', 'Validez en un clic', 'Rien ne part sans votre accord, sauf si vous le décidez.'],
-        [t[1] === 'i-chat' ? 'i-chat' : 'i-mail', 'Résultat', t[6], t[7]]
+        [t.icon === 'i-chat' ? 'i-chat' : 'i-mail', 'Résultat', t.result, t.resultDetail]
       ];
       timers.forEach(clearTimeout); timers = [];
       steps.innerHTML = rows.map(function (r) {
@@ -92,7 +52,7 @@
         timers.push(setTimeout(function () { li.classList.add('done'); }, 60 + i * 380 + 240));
       });
     };
-    selM.addEventListener('change', function () { fillTasks(); play(true); });
+    if (selM.tagName === 'SELECT') selM.addEventListener('change', function () { fillTasks(); play(true); });
     selT.addEventListener('change', function () { play(true); });
     $$('[data-metier]').forEach(function (a) {
       a.addEventListener('click', function () { selM.value = a.getAttribute('data-metier'); fillTasks(); play(true); setTimeout(function () { selT.focus({ preventScroll: true }); }, reduce ? 0 : 450); });

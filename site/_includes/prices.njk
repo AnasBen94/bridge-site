@@ -1,0 +1,9 @@
+<div class="prices">
+  {%- for o in prix.offres %}
+  <div class="price"><h3 class="h3">{{ o.nom }}</h3><span class="amount num">{{ o.montant | nbsp | safe }}</span><span class="unit">{{ o.unite }}</span><p>{{ o.texte }}</p></div>
+  {%- endfor %}
+</div>
+<div class="agent-line">
+  <div><h3 class="h3">{{ prix.agent.nom }}</h3><p>Il repère des entreprises, leur écrit, les relance et prépare vos devis.{% if page.url != '/agent-commercial/' %} <a href="/agent-commercial">Découvrir l’agent</a>{% endif %}</p></div>
+  <p class="amount"><span class="nw">{{ prix.agent.miseEnPlace | nbsp | safe }}&nbsp;HT</span> de mise en place, puis <span class="nw">{{ prix.agent.mensuel | nbsp | safe }}&nbsp;HT</span> par&nbsp;mois</p>
+</div>

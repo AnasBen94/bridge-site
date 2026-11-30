@@ -1,0 +1,81 @@
+---
+layout: base.njk
+permalink: "tarifs/"
+title: "Tarifs · Bridge"
+ogTitle: "Les tarifs de Bridge, hors taxes et sans surprise"
+description: "Audit offert, projet sur mesure à partir de 1 500 € HT, assistant IA à partir de 2 500 € HT, suivi à partir de 190 € HT par mois. Ce qui est inclus, ce qui ne l’est pas, et un calculateur."
+ogImage: tarifs
+extraJs: ["roi-core.js", "tarifs.js"]
+faqItems:
+  - q: "Pourquoi des prix « à partir de » ?"
+    r: "Parce que chaque projet dépend de vos outils et du nombre de tâches. Après l’audit, vous recevez un prix ferme, écrit dans le devis, avant tout engagement."
+  - q: "Le suivi mensuel est-il obligatoire ?"
+    r: "Non. Il est conseillé dès que l’automatisation touche vos clients, mais vous pouvez vous en passer après la garantie de mise en service."
+  - q: "Les abonnements aux outils sont-ils compris ?"
+    r: "Non. Certains outils (automatisation, modèle d’IA) ont un abonnement à leur nom ou au vôtre. Leur coût est indiqué dans la proposition, outil par outil."
+---
+<section class="sec page-head" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="sec-head">
+      <h1 class="h1" id="h1">Des prix connus avant de commencer.</h1>
+      <p class="lead">Hors taxes, TVA de 20&nbsp;% en sus. Le montant exact est écrit dans le devis, après l’audit, et ne change pas sans votre accord.</p>
+    </div>
+    <h2 class="sr-only">Les offres</h2>
+    {% include "prices.njk" %}
+  </div>
+</section>
+
+<section class="sec sec-tint" aria-labelledby="h-inclus">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="h-inclus">Ce qui est inclus, et ce qui ne l’est pas</h2></div>
+    <div class="incl">
+      <div><h3 class="h3">Inclus</h3><ul role="list" class="checks">
+        <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-check"/></svg>L’audit, la proposition écrite et le devis</li>
+        <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-check"/></svg>La construction et les tests avec vous</li>
+        <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-check"/></svg>La mise en service et la prise en main</li>
+        <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-check"/></svg>Une garantie après la mise en service</li>
+        <li><svg class="ic ic-g" aria-hidden="true"><use href="#i-check"/></svg>La documentation de chaque accès et traitement</li>
+      </ul></div>
+      <div><h3 class="h3">Non inclus</h3><ul role="list" class="checks">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg>Les abonnements aux outils, indiqués dans la proposition</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg>Une nouvelle automatisation, chiffrée à part</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg>Le suivi mensuel, si vous ne l’avez pas choisi</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="calculateur" aria-labelledby="h-calc">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="h-calc">Votre gain, comparé au coût</h2><p class="lead">Une simulation fondée sur vos hypothèses. Elle ne vaut pas devis.</p></div>
+    <form class="calc" id="calc" aria-describedby="calc-note">
+      <div class="calc-in">
+        <div class="field"><label for="c-people">Personnes concernées</label><input id="c-people" name="people" type="number" inputmode="numeric" min="1" max="50" step="1" value="2"></div>
+        <div class="field"><label for="c-hours">Heures de tâches répétitives par personne et par semaine</label><input id="c-hours" name="hours" type="number" inputmode="numeric" min="1" max="25" step="1" value="5"></div>
+        <div class="field"><label for="c-rate">Coût horaire chargé (€)</label><input id="c-rate" name="rate" type="number" inputmode="numeric" min="15" max="150" step="1" value="35"></div>
+        <div class="field"><label for="c-share">Part automatisable (%)</label><input id="c-share" name="share" type="number" inputmode="numeric" min="10" max="90" step="5" value="50"></div>
+        <div class="field"><label for="c-invest">Mise en place (€ HT)</label><input id="c-invest" name="invest" type="number" inputmode="numeric" min="0" max="50000" step="250" value="1500"></div>
+        <div class="field"><label for="c-tools">Suivi et outils par mois (€ HT)</label><input id="c-tools" name="tools" type="number" inputmode="numeric" min="0" max="1000" step="10" value="190"></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <dl>
+          <div><dt>Temps récupéré par an</dt><dd class="num" id="o-hours">235 h</dd></div>
+          <div><dt>Valeur de ce temps par an</dt><dd class="num" id="o-value">8 225 €</dd></div>
+          <div><dt>Coût la première année</dt><dd class="num" id="o-cost">3 780 €</dd></div>
+          <div class="is-key"><dt>Gain net la première année</dt><dd class="num" id="o-net">4 445 €</dd></div>
+          <div><dt>Mise en place rentabilisée en</dt><dd class="num" id="o-payback">3,0 mois</dd></div>
+        </dl>
+        <p class="small" id="calc-note">Calcul sur 47 semaines travaillées. Les valeurs par défaut reprennent les prix de départ du projet sur mesure et du suivi.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec sec-tint" aria-labelledby="h-faq">
+  <div class="wrap faq-g">
+    <h2 class="h2" id="h-faq">Vos questions</h2>
+    {% include "faq.njk" %}
+  </div>
+</section>
+
+{% include "cta.njk" %}

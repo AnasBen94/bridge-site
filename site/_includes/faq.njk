@@ -1,0 +1,5 @@
+<div class="faq">
+  {%- for f in faqItems %}
+  <details><summary>{{ f.q | nbsp | safe }}<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="a">{{ f.r | nbsp | safe }}</p></details>
+  {%- endfor %}
+</div>

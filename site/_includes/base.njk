@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{%- set canonical = site.url + (page.url | clean) %}
+{% if noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Bridge">
+<meta property="og:title" content="{{ ogTitle or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/og/{{ ogImage or 'accueil' }}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ ogTitle or title }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-b.png">
+<link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/bridge.css?v={{ site.v }}">
+{%- for css in extraCss %}
+<link rel="stylesheet" href="/assets/css/{{ css }}?v={{ site.v }}">
+{%- endfor %}
+{% include "jsonld-org.njk" %}
+{%- set fq = faqItems or (only.faq if only else false) %}
+{%- if fq %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in fq %}{"@type":"Question","name":{{ f.q | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.r | dump | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+{%- endif %}
+{%- if jsonld %}
+<script type="application/ld+json">{{ jsonld | dump | safe }}</script>
+{%- endif %}
+<script src="/assets/js/home.js?v={{ site.v }}" defer></script>
+{%- for js in extraJs %}
+<script src="/assets/js/{{ js }}?v={{ site.v }}" defer></script>
+{%- endfor %}
+{%- if not noMilo %}
+<script src="/assets/js/milo.js?v={{ site.v }}" defer></script>
+{%- endif %}
+</head>
+<body>
+{% include "sprite.njk" %}
+<a class="skip" href="#contenu">Aller au contenu</a>
+{% include "header.njk" %}
+<main id="contenu">
+{{ content | safe }}
+</main>
+{% include "footer.njk" %}
+{%- if demo %}
+<script type="application/json" id="bridge-metiers">{{ metiers | dump | safe }}</script>
+{%- endif %}
+<script type="application/json" id="bridge-data">{"audit": "{{ site.audit }}"}</script>
+</body>
+</html>
