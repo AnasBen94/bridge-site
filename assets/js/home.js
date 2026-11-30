@@ -32,9 +32,13 @@
   if (!reduce && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
   } else { items.forEach(function (el) { el.classList.add('in'); }); }
+  /* Filet de sécurité : rien ne reste invisible, même si l'observateur ne se déclenche pas */
+  function showAll() { items.forEach(function (el) { el.classList.add('in'); }); }
+  setTimeout(showAll, 2500);
+  window.addEventListener('scroll', function once() { setTimeout(showAll, 900); window.removeEventListener('scroll', once); }, { passive: true });
 
   /* Bandeau de logos : contenu doublé pour une boucle continue */
   var row = d.querySelector('.lg-row');
