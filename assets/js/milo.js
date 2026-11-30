@@ -159,22 +159,48 @@
     var blink = function () { if (!motion) return; svg.classList.remove('blink'); void svg.getBoundingClientRect(); svg.classList.add('blink'); };
     svg.addEventListener('animationend', function () { svg.classList.remove('blink'); });
     launch.addEventListener('mouseenter', blink); setTimeout(blink, 600);
-    // Milo vit : il cligne des yeux et regarde autour de lui, sauf quand la souris le guide ou que la conversation est ouverte
+    // Milo vit : il cligne des yeux, regarde sur les côtés et suit la souris du regard (sauf conversation ouverte)
     if (motion) (function idle() {
       var eyes = svg.querySelector('.eyes'), lastPointer = 0;
-      window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') lastPointer = Date.now(); }, { passive: true });
-      var spots = [[-4.5, 0], [4.5, 0], [-3.5, -2.5], [3.5, -2.5], [0, -3], [-4, 2], [4, 2]];
-      function move(x, y) { if (eyes) eyes.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+      var follow = 0;
+      window.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        lastPointer = Date.now();
+        if (follow || root.classList.contains('is-open')) return;
+        follow = requestAnimationFrame(function () {
+          follow = 0;
+          // Milo suit la souris du regard
+          var r = launch.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          var dist = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, dist / 260);
+          move(Math.round(dx / dist * 13 * k), Math.round(dy / dist * 5 * k));
+        });
+      }, { passive: true });
+      // Regards marqués, façon « robot curieux » : les yeux filent sur le côté, s’y arrêtent, puis reviennent
+      var spots = [[-13, 0], [13, 0], [-11, -4], [11, -4], [0, -5], [-12, 3], [12, 3]];
+      function move(x, y) {
+        if (eyes) eyes.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        svg.style.transform = root.classList.contains('is-open') ? '' : 'rotate(' + (x * 0.3).toFixed(1) + 'deg)';
+      }
+      var t = function (f, ms) { setTimeout(f, ms); };
+      function free() { return Date.now() - lastPointer > 2500 && !root.classList.contains('is-open'); }
+      setInterval(function () { if (lastPointer && Date.now() - lastPointer > 2500 && Date.now() - lastPointer < 3100) move(0, 0); }, 500);
       function step() {
-        var wait = 1400 + Math.random() * 2000;
-        var busy = root.classList.contains('is-open') || document.hidden || Date.now() - lastPointer < 2500;
+        var wait = 1600 + Math.random() * 1800;
+        var busy = root.classList.contains('is-open') || document.hidden || !free();
         if (!busy) {
           var r = Math.random();
-          if (r < 0.25) { blink(); if (Math.random() < 0.3) setTimeout(blink, 420); }
-          else {
+          if (r < 0.15) { blink(); if (Math.random() < 0.3) t(blink, 420); }
+          else if (r < 0.55) {
+            // gauche, droite, puis retour au centre
+            var s1 = Math.random() < 0.5 ? -1 : 1;
+            move(13 * s1, 0);
+            t(function () { if (free()) move(-13 * s1, 0); }, 750);
+            t(function () { if (free()) { move(0, 0); if (Math.random() < 0.5) blink(); } }, 1550);
+            wait += 1600;
+          } else {
             var a = spots[Math.floor(Math.random() * spots.length)]; move(a[0], a[1]);
-            if (Math.random() < 0.4) setTimeout(blink, 500);
-            setTimeout(function () { if (Date.now() - lastPointer > 2500) move(0, 0); }, 900 + Math.random() * 900);
+            if (Math.random() < 0.35) t(blink, 500);
+            t(function () { if (free()) move(0, 0); }, 1000 + Math.random() * 900);
           }
         }
         setTimeout(step, wait);
