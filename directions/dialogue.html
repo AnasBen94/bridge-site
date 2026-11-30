@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction 3 · Dialogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="maquette.css">
+<style>
+/* Direction 3 · Dialogue. Une phrase à compléter, une réponse qui s'écrit, Anas qui parle en « je ».
+   Échelle 1,2 : 13 · 16 · 19 · 23 · 28 · 40 · 48 · 57. Graisses 400 · 500 · 600. Arrondis 12 · 24 · 999. */
+:root {
+  --ink: #0A0E12; --bg: #FFFFFF; --bg2: #EEF9F6; --line: #DCE5E2;
+  --grad: linear-gradient(90deg, #04CBFC, #86FBA6);
+  --r1: 12px; --r2: 24px; --r3: 999px;
+  --sh1: 0 1px 2px rgba(10,14,18,.06), 0 6px 16px rgba(10,14,18,.06);
+  --sh2: 0 2px 6px rgba(10,14,18,.06), 0 40px 80px rgba(10,14,18,.12);
+  --ease: cubic-bezier(.2,.8,.2,1); --d1: 160ms; --d2: 280ms; --d3: 400ms;
+  --t0: 13px; --t1: 16px; --t2: 19px; --t3: 23px; --t4: 28px; --t5: 40px; --t6: 48px; --t7: 57px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t1)/1.6 Poppins, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #86FBA6; }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; letter-spacing: -0.025em; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+.ic { width: 22px; height: 22px; flex: none; stroke: currentColor; }
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; gap: 24px; }
+.nav img { height: 40px; width: auto; display: block; }
+.nav ul { display: flex; gap: 32px; list-style: none; padding: 0; margin: 0; font-weight: 500; }
+.nav ul a { text-decoration: none; } .nav ul a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 28px; border-radius: var(--r3); border: 0; font: 600 var(--t1)/1 Poppins, sans-serif; text-decoration: none; cursor: pointer;
+  transition: transform var(--d1) var(--ease), box-shadow var(--d1) var(--ease), background var(--d1) var(--ease); }
+.btn-p { background: var(--grad); color: var(--ink); }
+.btn-p:hover { transform: translateY(-2px); box-shadow: var(--sh1); } .btn-p:active { transform: none; }
+.btn-s { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); min-height: 44px; padding: 0 20px; }
+.btn-s:hover { background: var(--bg2); }
+.btn-ink { background: var(--ink); color: var(--bg); min-height: 40px; padding: 0 18px; font-size: var(--t0); }
+.btn[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+
+/* Écran 1 */
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; padding-block: 56px 96px; }
+.hero h1 { font-size: clamp(var(--t5), 5vw, var(--t7)); line-height: 1.06; }
+.builder { margin-top: 40px; font-size: var(--t3); line-height: 1.9; font-weight: 500; }
+.pickwrap { position: relative; display: inline-block; }
+.builder select { appearance: none; -webkit-appearance: none; font: 600 var(--t3)/1.3 Poppins, sans-serif; color: var(--ink); background: var(--bg2);
+  border: 0; border-radius: var(--r1); padding: 4px 44px 4px 14px; box-shadow: inset 0 -2px 0 var(--ink); cursor: pointer; max-width: 100%; min-height: 44px; transition: background var(--d1) var(--ease); }
+.builder select:hover { background: #E0F4EE; }
+.pickwrap .ic { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; width: 20px; height: 20px; }
+.hero-cta { display: flex; gap: 24px; align-items: center; margin-top: 40px; flex-wrap: wrap; }
+.hero-cta p { font-size: var(--t0); }
+
+/* La conversation : une fenêtre macOS de messagerie */
+.win { border-radius: var(--r2); background: var(--bg); box-shadow: var(--sh2), 0 0 0 1px var(--line); overflow: hidden; }
+/* barre : titre tronqué si besoin, jamais sous l'étiquette */
+.win-bar { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: center; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.dots { display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; } .dots i:nth-child(2) { background: #FEBC2E; } .dots i:nth-child(3) { background: #28C840; }
+.win-title { font-size: var(--t0); font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tag { justify-self: end; white-space: nowrap; font-size: var(--t0); font-weight: 500; padding: 2px 10px; border-radius: var(--r3); box-shadow: inset 0 0 0 1px var(--ink); }
+.conv { padding: 24px; display: grid; gap: 16px; min-height: 380px; align-content: start; }
+.who { font-size: var(--t0); font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.msg { max-width: 88%; padding: 14px 18px; border-radius: 20px; font-size: var(--t1); }
+.msg-in { background: #F1F3F4; border-bottom-left-radius: 6px; }
+.msg-out { justify-self: end; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); border-bottom-right-radius: 6px; min-height: 56px; }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: var(--ink); vertical-align: -0.15em; margin-left: 2px; animation: car 1s steps(1) infinite; }
+@keyframes car { 50% { opacity: 0; } }
+.draft { justify-self: end; display: flex; gap: 12px; align-items: center; opacity: 0; transform: translateY(6px); transition: opacity var(--d3) var(--ease), transform var(--d3) var(--ease); }
+.draft.show { opacity: 1; transform: none; }
+.draft span { font-size: var(--t0); font-weight: 500; }
+
+/* Section clé : Anas, en « je », et les engagements vérifiables */
+.anas { background: var(--bg2); padding-block: 120px; }
+.anas-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+.photo { aspect-ratio: 4 / 5; border-radius: var(--r2); background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); display: grid; place-items: center; text-align: center; gap: 8px; align-content: center; }
+.photo .ic { width: 40px; height: 40px; }
+.photo p { font-size: var(--t0); font-weight: 500; }
+.anas h2 { font-size: clamp(var(--t4), 3.6vw, var(--t6)); line-height: 1.1; }
+.anas .say { font-size: var(--t2); margin-top: 24px; max-width: 38ch; }
+.facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.facts li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
+.facts .ic { margin-top: 2px; stroke: url(#icGrad); }
+.facts b { display: block; font-weight: 600; }
+.facts span { font-size: var(--t0); }
+.sign { margin-top: 40px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+.board { padding-block: 96px; }
+.board h2 { font-size: var(--t5); }
+.bgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.bgrid > div { padding: 28px; border-radius: var(--r2); background: var(--bg2); display: grid; gap: 16px; align-content: start; }
+.bgrid h3 { font-size: var(--t0); text-transform: uppercase; letter-spacing: .06em; }
+.sw { display: flex; gap: 8px; } .sw span { width: 48px; height: 48px; border-radius: var(--r1); box-shadow: inset 0 0 0 1px var(--line); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+@media (max-width: 960px) {
+  .nav ul { display: none; }
+  .hero, .anas-grid { grid-template-columns: 1fr; gap: 48px; }
+  .photo { max-width: 360px; }
+  .bgrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .nav .btn { display: none; }
+  .hero { padding-block: 24px 64px; }
+  .builder { font-size: var(--t2); } .builder select { font-size: var(--t2); width: 100%; }
+  .pickwrap { display: block; margin-block: 8px; } .dot { display: none; }
+  .hero-cta .btn { width: 100%; }
+  .facts { grid-template-columns: 1fr; }
+  .anas { padding-block: 72px; }
+  .msg { max-width: 100%; }
+  .win-bar { grid-template-columns: auto 1fr; gap: 12px; } .win-title { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<nav class="mq-bar" aria-label="Maquettes"><a href="./">Sommaire</a><a href="calme.html">1 · Calme</a><a href="precision.html">2 · Précision</a><a href="dialogue.html" aria-current="page">3 · Dialogue</a><a href="references.html">Références</a></nav>
+
+<div class="wrap">
+  <header class="nav">
+    <a href="#" aria-label="Bridge, accueil"><img src="logo.svg" alt="bridge" width="59" height="40"></a>
+    <ul><li><a href="#">Métiers</a></li><li><a href="#">Agent commercial</a></li><li><a href="#">Tarifs</a></li><li><a href="#anas">Anas</a></li></ul>
+    <a class="btn btn-s" href="#">Réserver mon audit offert</a>
+  </header>
+</div>
+
+<main>
+  <section class="wrap hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">Un agent IA dans vos outils, installé par Anas.</h1>
+      <form class="builder" onsubmit="return false">
+        <span>Je dirige </span>
+        <span class="pickwrap"><label class="sr" for="m" hidden>Votre métier</label><select id="m" aria-label="Votre métier"></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></span>
+        <span> et je veux passer moins de temps sur </span>
+        <span class="pickwrap"><select id="t" aria-label="La tâche à confier"></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></span><span class="dot">.</span>
+      </form>
+      <div class="hero-cta"><a class="btn btn-p" href="#">Réserver mon audit offert <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><p id="promise" aria-live="polite"></p></div>
+    </div>
+    <div class="win" aria-live="polite">
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title" id="wt"></span><span class="tag">Exemple · données fictives</span></div>
+      <div class="conv">
+        <span class="who"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span id="from"></span></span>
+        <p class="msg msg-in" id="in"></p>
+        <span class="who" style="justify-self:end"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>L’agent prépare une réponse</span>
+        <p class="msg msg-out" id="out"></p>
+        <div class="draft" id="draft"><span>Brouillon, rien n’est envoyé</span><span class="btn btn-ink" aria-hidden="true">Valider l’envoi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="anas" id="anas" aria-labelledby="h2a">
+    <div class="wrap anas-grid">
+      <div class="photo" role="img" aria-label="Emplacement de la photo d’Anas"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><p>Photo d’Anas<br>lumière naturelle, portrait net</p></div>
+      <div>
+        <h2 id="h2a">Je construis votre agent, et c’est moi que vous appelez s’il cale.</h2>
+        <p class="say">Bridge, c’est moi, Anas. Je fais l’audit, je construis, je teste avec vous, puis je reste joignable. Vous parlez toujours à la personne qui connaît votre système.</p>
+        <ul class="facts">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>Assurance RC Pro</b><span>Hiscox, développement et intégration de logiciels.</span></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><div><b>Bridge SASU</b><span>RCS Créteil 107 183 667, Villejuif.</span></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><div><b>Prix fixé avant de commencer</b><span>Il ne change pas sans votre accord.</span></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg><div><b>Accès que vous contrôlez</b><span>Dédiés au projet, retirables à tout moment.</span></div></li>
+        </ul>
+        <div class="sign"><a class="btn btn-p" href="#">Réserver mon audit offert</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<p class="mq-sep">Planche d’ambiance</p>
+<section class="wrap board" aria-labelledby="hb">
+  <h2 id="hb">Dialogue : on vous parle, on vous montre</h2>
+  <div class="bgrid">
+    <div><h3>Couleurs</h3><div class="sw"><span style="background:#0A0E12"></span><span style="background:#fff"></span><span style="background:#EEF9F6"></span><span style="background:#DCE5E2"></span><span style="background:linear-gradient(90deg,#04CBFC,#86FBA6)"></span></div><p>Le fond secondaire est un blanc légèrement menthe, tiré du logo. Le dégradé reste au bouton et aux icônes d’engagement.</p></div>
+    <div><h3>Typographie · ratio 1,2</h3><p style="font-size:48px;font-weight:600;letter-spacing:-.03em;line-height:1">Aa 48</p><p style="font-size:23px;font-weight:600">Je dirige <span style="background:#EEF9F6;box-shadow:inset 0 -2px 0 #0A0E12;padding:0 8px;border-radius:8px">un cabinet</span></p></div>
+    <div><h3>Composants</h3><div class="row"><a class="btn btn-p" href="#">Principal</a><a class="btn btn-s" href="#">Secondaire</a><span class="btn btn-s" aria-disabled="true">Désactivé</span></div></div>
+    <div><h3>Icônes</h3><div class="row" id="icons"></div></div>
+    <div><h3>Signature</h3><p>La phrase à trous : le visiteur se décrit avec ses mots, et la fenêtre montre aussitôt l’agent en train d’écrire pour son métier.</p></div>
+    <div><h3>Voix</h3><p>« Nous » sur le site, « je » dans le bloc d’Anas. Arrondis généreux, ton direct, aucune équipe imaginaire.</p></div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var M = BRIDGE_METIERS, keys = Object.keys(M), $ = function (id) { return document.getElementById(id); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, typing = 0;
+  var DET = { 'auto-ecole': 'une auto-école', 'immobilier': 'une agence immobilière', 'artisan': 'une entreprise du bâtiment', 'cabinet': 'un cabinet' };
+  var CONV = {
+    'auto-ecole': [
+      ['Bonjour, je voudrais inscrire ma fille au permis B. Il faut quoi ?', 'Bonjour, avec plaisir. Voici nos formules et la liste des pièces à fournir. Je vous propose un rendez-vous d’inscription mardi ou jeudi.'],
+      ['Désolé, je ne pourrai pas venir à ma leçon de demain 10 h.', 'Bonjour Léa, c’est noté. Il reste un créneau jeudi à 14 h avec le même moniteur. Je vous le réserve ?'],
+      ['Voilà mon dossier pour l’inscription.', 'Merci Hugo. Il manque seulement votre justificatif de domicile. Vous pouvez l’envoyer en réponse à ce message.'],
+      ['Vous êtes ouverts samedi ?', 'Bonjour, oui, l’accueil est ouvert le samedi matin. Souhaitez-vous un rendez-vous ?']
+    ],
+    'immobilier': [
+      ['Bonjour, l’appartement rue Marceau est-il encore disponible ? On aimerait le visiter.', 'Bonjour, il est toujours disponible. Pour préparer la visite, quel est votre budget et avez-vous un accord de financement ?'],
+      ['C’est bien demain 18 h pour la visite ?', 'Bonjour, oui, rendez-vous demain à 18 h au 12 rue Marceau. Votre conseiller vous attendra devant l’immeuble.'],
+      ['Comment s’est passée la visite de cet après-midi ?', 'Bonjour Madame Roux, le couple a apprécié la luminosité et s’interroge sur les charges. Voici le compte rendu complet.'],
+      ['Bonjour, nous cherchons un 3 pièces à Vincennes.', 'Bonjour, merci. Je crée votre fiche de recherche et je vous envoie les biens correspondants dès qu’ils arrivent.']
+    ],
+    'artisan': [
+      ['Bonjour, pouvez-vous refaire notre salle de bains de 6 m² ?', 'Bonjour, merci pour votre demande. Pour préparer le devis, pouvez-vous m’envoyer deux photos de la pièce ?'],
+      ['(Devis envoyé il y a deux semaines, sans réponse)', 'Bonjour Monsieur Petit, avez-vous pu regarder notre devis pour la cuisine ? Je reste disponible pour l’ajuster.'],
+      ['(Chantier marqué terminé dans le planning)', 'Bonjour Madame Lefèvre, le chantier est terminé. Vous trouverez ci-joint la facture correspondante.'],
+      ['Vous passez quand pour la fuite ?', 'Bonjour, notre plombier peut passer mercredi entre 8 h et 10 h. Ce créneau vous convient-il ?']
+    ],
+    'cabinet': [
+      ['(Relevés bancaires de mars manquants au dossier)', 'Bonjour Monsieur Garnier, il nous manque vos relevés de mars. Vous pouvez les déposer ici avant le 15.'],
+      ['Bonjour, voici la facture de mon fournisseur pour février.', 'Merci, elle est classée dans votre dossier 2026, rubrique achats.'],
+      ['(Échéance de TVA dans dix jours)', 'Bonjour Madame Bernard, votre déclaration de TVA est due le 24. Merci de nous transmettre vos pièces d’ici là.'],
+      ['Je voudrais un rendez-vous pour parler de ma création de société.', 'Bonjour, avec plaisir. Je vous propose lundi à 10 h ou mercredi à 15 h au cabinet.']
+    ]
+  };
+  $('m').innerHTML = keys.map(function (k) { return '<option value="' + k + '">' + DET[k] + '</option>'; }).join('');
+  function tasks() { var m = M[$('m').value]; $('t').innerHTML = m.tasks.map(function (t, i) { return '<option value="' + i + '">' + t.title.replace(/[«»]/g, '').trim().toLowerCase() + '</option>'; }).join(''); }
+  function play() {
+    var k = $('m').value, m = M[k], n = +$('t').value || 0, c = CONV[k][n], t = m.tasks[n];
+    $('wt').textContent = m.company + ' (exemple)';
+    $('from').textContent = t.from;
+    $('promise').textContent = m.promise;
+    $('in').textContent = c[0];
+    var out = $('out'), d = $('draft'); clearInterval(typing); d.classList.remove('show');
+    if (reduce) { out.textContent = c[1]; d.classList.add('show'); return; }
+    var i = 0; out.innerHTML = '<span class="caret"></span>';
+    typing = setInterval(function () {
+      i += 2; out.innerHTML = ''; out.appendChild(document.createTextNode(c[1].slice(0, i)));
+      if (i >= c[1].length) { clearInterval(typing); d.classList.add('show'); } else out.insertAdjacentHTML('beforeend', '<span class="caret"></span>');
+    }, 24);
+  }
+  $('m').addEventListener('change', function () { tasks(); play(); });
+  $('t').addEventListener('change', play);
+  tasks(); play();
+  $('icons').innerHTML = ['car', 'home', 'wrench', 'briefcase', 'chat', 'shield', 'receipt', 'plug'].map(function (i) { return icon(i); }).join('');
+})();
+</script>
+</body>
+</html>
