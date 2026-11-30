@@ -159,27 +159,38 @@
     var blink = function () { if (!motion) return; svg.classList.remove('blink'); void svg.getBoundingClientRect(); svg.classList.add('blink'); };
     svg.addEventListener('animationend', function () { svg.classList.remove('blink'); });
     launch.addEventListener('mouseenter', blink); setTimeout(blink, 600);
-    // Milo vit : il cligne des yeux et regarde autour de lui, sauf quand la souris le guide ou que la conversation est ouverte
+    // Milo vit : il regarde autour de lui de lui-même, surtout vers les côtés, sans jamais suivre la souris.
+    // Des coups d'œil rapides, une pause, parfois un aller-retour gauche-droite, puis retour au centre.
     if (motion) (function idle() {
-      var eyes = svg.querySelector('.eyes'), lastPointer = 0;
-      window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') lastPointer = Date.now(); }, { passive: true });
-      var spots = [[-4.5, 0], [4.5, 0], [-3.5, -2.5], [3.5, -2.5], [0, -3], [-4, 2], [4, 2]];
-      function move(x, y) { if (eyes) eyes.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+      var eyes = svg.querySelector('.eyes');
+      var LEFT = [[-5, 0], [-5, -1.5], [-4.5, 1.5]], RIGHT = [[5, 0], [5, -1.5], [4.5, 1.5]];
+      var side = Math.random() < 0.5 ? -1 : 1;
+      function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+      function move(p) { if (eyes) eyes.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)'; }
+      function later(fn, ms) { setTimeout(fn, ms); }
       function step() {
-        var wait = 1400 + Math.random() * 2000;
-        var busy = root.classList.contains('is-open') || document.hidden || Date.now() - lastPointer < 2500;
-        if (!busy) {
-          var r = Math.random();
-          if (r < 0.25) { blink(); if (Math.random() < 0.3) setTimeout(blink, 420); }
-          else {
-            var a = spots[Math.floor(Math.random() * spots.length)]; move(a[0], a[1]);
-            if (Math.random() < 0.4) setTimeout(blink, 500);
-            setTimeout(function () { if (Date.now() - lastPointer > 2500) move(0, 0); }, 900 + Math.random() * 900);
-          }
+        var paused = root.classList.contains('is-open') || document.hidden;
+        if (paused) { move([0, 0]); return later(step, 2000); }
+        var r = Math.random();
+        if (r < 0.2) {
+          // simple clignement
+          blink(); if (Math.random() < 0.3) later(blink, 380);
+          return later(step, 1800 + Math.random() * 1800);
         }
-        setTimeout(step, wait);
+        side = -side;
+        move(pick(side < 0 ? LEFT : RIGHT));
+        if (Math.random() < 0.35) later(blink, 300);
+        if (r < 0.5) {
+          // balayage : un côté, puis l'autre, puis le centre
+          later(function () { move(pick(side < 0 ? RIGHT : LEFT)); side = -side; }, 700 + Math.random() * 500);
+          later(function () { move([0, 0]); }, 1700 + Math.random() * 700);
+          return later(step, 3200 + Math.random() * 1800);
+        }
+        // coup d'œil tenu sur un côté, puis retour au centre
+        later(function () { move([0, 0]); }, 1100 + Math.random() * 1200);
+        later(step, 2600 + Math.random() * 2200);
       }
-      setTimeout(step, 1600);
+      later(step, 1400);
     })();
     var seen = false; try { seen = sessionStorage.getItem('milo-nudge') === '1'; } catch (e) { seen = false; }
     if (seen || window.innerWidth < 720) return;
