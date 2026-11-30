@@ -1,8 +1,0 @@
-/* Barre de navigation entre maquettes : ne fait pas partie des directions. */
-.mq-bar { position: sticky; top: 0; z-index: 50; display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap;
-  padding: 8px 16px; background: #0A0E12; color: #fff; font: 500 13px/1.4 Poppins, system-ui, sans-serif; }
-.mq-bar a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 999px; min-height: 32px; display: inline-flex; align-items: center; }
-.mq-bar a[aria-current] { background: #fff; color: #0A0E12; }
-.mq-bar a:focus-visible { outline: 2px solid #04CBFC; outline-offset: 2px; }
-.mq-sep { display: block; padding: 16px; text-align: center; font: 600 13px/1.4 Poppins, sans-serif; letter-spacing: .08em; text-transform: uppercase;
-  border-top: 1px solid #0A0E12; border-bottom: 1px solid #0A0E12; color: #0A0E12; background: #fff; margin: 0; }
