@@ -1,3 +1,7 @@
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/dm-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/dm-sans-latin-700-normal.woff2) format('woff2')}
 /* Bridge — page d'accueil v9 (mise en page inspirée d'Opero, couleurs Bridge) */
 :root{
   --bg:#FAFAFA; --card:#FFFFFF; --soft:#F1F2F3; --soft2:#E9EBEC;
@@ -119,8 +123,8 @@ svg use{--ic-stroke:currentColor}
 .n-val{width:150px;border:1.5px solid var(--cyan);box-shadow:0 0 0 4px rgba(4,203,252,.12)}
 .tags{display:flex;gap:3px;margin-top:6px}
 .tags em{font-style:normal;font-size:8.5px;background:var(--soft);border-radius:4px;padding:1px 5px;color:var(--mut)}
-.flag{position:absolute;left:150px;top:180px;font-size:9.5px;font-weight:600;background:#E9FDF0;color:#0E7A4A;border:1px solid #B6F3CC;border-radius:999px;padding:3px 8px}
-.cursor{position:absolute;left:128px;top:162px;width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;transform:rotate(-120deg)}
+.flag{position:absolute;left:90px;top:196px;font-size:9.5px;font-weight:600;background:#E9FDF0;color:#0E7A4A;border:1px solid #B6F3CC;border-radius:999px;padding:3px 8px}
+.cursor{position:absolute;left:150px;top:160px;width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;transform:rotate(-120deg)}
 .toolbar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:var(--sh)}
 .toolbar>i{width:16px;height:16px;border-radius:4px;background:var(--soft)}
 .tb-on{background:var(--grad);border-radius:6px;padding:4px 9px;font-weight:600;color:#04141A}
@@ -157,8 +161,8 @@ svg use{--ic-stroke:currentColor}
 .fc-wires path{fill:none;stroke:#B5BCC1;stroke-width:1.4}
 .pt{position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .p1{background:var(--cyan)}.p2{background:var(--ink)}.p3{background:var(--mint)}
-.bar{position:absolute;width:90px;height:16px;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.bar::before{content:"";position:absolute;left:-8px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.bar{position:absolute;height:26px;line-height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);font-style:normal;font-size:12px;font-weight:600;padding:0 12px 0 16px;white-space:nowrap;color:var(--ink2)}
+.bar::before{content:"";position:absolute;left:-6px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
 .who{position:absolute;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .w1{left:118px;top:42px;background:var(--grad-d)}.w2{left:70px;top:150px;background:var(--ink);color:#fff}
 .tagc{position:absolute;left:150px;top:118px;background:var(--ink);color:#fff;font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px}
@@ -273,7 +277,7 @@ svg use{--ic-stroke:currentColor}
 .chat{position:relative;display:grid;gap:7px;font-size:11.5px}
 .chat p{max-width:86%;padding:8px 11px;border-radius:14px;line-height:1.35}
 .chat .in{background:#fff;border-bottom-left-radius:4px}
-.chat .out{justify-self:end;background:var(--grad-d);border-bottom-right-radius:4px}
+.chat .out{justify-self:end;background:var(--grad-d);color:#04141A;border-bottom-right-radius:4px}
 .stack{position:relative;display:grid;gap:8px}
 .stack span{display:grid;grid-template-columns:30px 1fr;column-gap:9px;align-items:center;background:#fff;border-radius:11px;padding:9px 10px;font-size:11px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .stack span:nth-child(2){margin-left:16px}.stack span:nth-child(3){margin-left:32px}
@@ -493,6 +497,30 @@ svg use{--ic-stroke:currentColor}
   .core{width:96px;height:96px}
   .card .ill{height:180px}
 }
+
+/* v9.1 : rendus MacBook et corrections d'affichage */
+.cta-mac{position:relative;justify-self:end;width:520px;max-width:none;height:auto;margin:-150px -40px -70px 0;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
+.tr-mac{padding:16px 0 0;display:flex;align-items:flex-end;justify-content:center}
+.tr-mac img{position:relative;width:118%;max-width:none;height:auto;margin:0 -9% -14px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.why-vis .flowcard{min-height:300px}
+@media (max-width:900px){
+  .cta-mac{justify-self:center;width:min(440px,100%);margin:20px 0 -30px}
+  .cta{padding-bottom:0}
+}
+@media (max-width:600px){
+  .app{zoom:.6;width:660px;height:440px}
+  .hero-app{margin-top:28px}
+  .eng-row,.eng-row2{grid-template-columns:1fr;padding:0 16px}
+  .eng .hatch{display:none}
+  .eng-row .q:nth-of-type(2),.eng-row2 .q-cut{display:flex;margin:0}
+  .orbit{height:auto;min-height:0;aspect-ratio:1/1;zoom:.66;overflow:hidden}
+  .orbit .ob,.orbit .core{scale:1}
+  .why-vis{padding:30px 0 0 20px}
+  .fc-body{zoom:.86}
+  .tr-mac img{width:100%;margin:0 0 -10px}
+}
+.tr-shot:not(.tr-mac){height:auto;min-height:190px;padding-bottom:18px}
+@media (max-width:600px){.orbit{zoom:.55;aspect-ratio:auto;height:600px;padding-top:40px}}
 
 /* ---------- Milo (repris de la v8) ---------- */
 #milo{--muted:#8FA3AD;--ring:0 0 0 3px rgba(4,203,252,.35);--line-2:#CDD6DC;--on-accent:#04141A;--surface-2:#EEF2F5;--ease:cubic-bezier(.16,1,.3,1);--cyan:#04CBFC;--mint:#86FBA6;--surface:#EEF2F5;--grad:linear-gradient(90deg,#04CBFC,#86FBA6);--text:var(--font);--btn:#1F2937;--line:#E3E8EC;--spring:cubic-bezier(.34,1.56,.64,1);--display:var(--font);--ink:#E9F1F4;font-family:var(--font)}
