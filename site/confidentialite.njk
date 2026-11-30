@@ -1,0 +1,44 @@
+---
+layout: base.njk
+permalink: "confidentialite/"
+title: "Confidentialité · Bridge"
+description: "Quelles données Bridge traite, pourquoi, chez quels prestataires, combien de temps, et comment exercer vos droits."
+ogImage: accueil
+---
+<article class="sec page-head legal" aria-labelledby="h1">
+  <div class="wrap prose">
+    <h1 class="h2" id="h1">Confidentialité</h1>
+    <p class="small">Dernière mise à jour : 30 novembre 2026</p>
+
+    <h2 class="h3">Qui traite vos données</h2>
+    <p>Bridge SASU, 52 rue Jean-Baptiste Baudin, 94800 Villejuif, RCS Créteil {{ site.rcs | nbsp | safe }}. Contact : <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+    <h2 class="h3">Ce que nous collectons, et pourquoi</h2>
+    <ul>
+      <li><b>Formulaire de contact</b> : prénom, e-mail, besoin et message, pour vous répondre.</li>
+      <li><b>Réservation de l’audit</b> : prénom, nom, e-mail et téléphone, pour organiser le rendez-vous.</li>
+      <li><b>Milo</b> : vos messages, transmis au fournisseur du modèle pour générer une réponse. Bridge ne les enregistre pas : seuls des compteurs techniques servent à limiter les abus. N’y partagez pas de données sensibles.</li>
+    </ul>
+    <p>Base légale : les mesures précontractuelles prises à votre demande, et l’intérêt légitime de Bridge à répondre aux demandes et à suivre sa relation commerciale (article 6 du RGPD).</p>
+
+    <h2 class="h3">Nos prestataires</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Prestataire</th><th scope="col">Rôle</th><th scope="col">Lieu</th></tr></thead>
+      <tbody>
+        {%- for p in prestataires.liste %}{% if p.actif %}
+        <tr><th scope="row"><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.nom }}</a></th><td>{{ p.role }}</td><td>{{ p.lieu }}</td></tr>
+        {%- endif %}{% endfor %}
+      </tbody>
+    </table></div>
+    <p>Les transferts hors de l’Union européenne vers ces prestataires sont encadrés par les clauses contractuelles types de la Commission européenne ou par le cadre de protection des données UE–États-Unis, selon le prestataire. Aucune donnée n’est vendue ni cédée à des fins commerciales.</p>
+
+    <h2 class="h3">Durée de conservation</h2>
+    <p>Les données des prospects sont conservées trois ans au plus après le dernier contact, puis supprimées. Celles des clients le sont pendant la relation contractuelle, puis pendant les durées légales.</p>
+
+    <h2 class="h3">Cookies et stockage</h2>
+    <p>Ce site ne dépose aucun cookie de suivi ni de mesure d’audience. Il garde seulement dans votre navigateur, le temps de la visite, le fait que vous avez fermé la bulle de Milo. La page de réservation, opérée par HubSpot, peut déposer des cookies techniques décrits dans sa politique.</p>
+
+    <h2 class="h3">Vos droits</h2>
+    <p>Vous pouvez accéder à vos données, les rectifier, les effacer, vous opposer à leur traitement, en limiter l’usage ou les récupérer. Écrivez à <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+  </div>
+</article>
