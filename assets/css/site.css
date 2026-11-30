@@ -3489,3 +3489,17 @@ section.gains[data-moment] .mo-ph__head .lead { padding-bottom: 6px; }
 @media (max-width: 1080px) { .nav-links a { padding-inline: 7px; font-size: .88rem; } }
 /* v8.38 : les jetons des « moments » ne réintroduisent pas de gris */
 [data-moment] { --ink: #000; --muted: #000; }
+
+/* v8.40 : prix affichés, assurance RC Pro */
+.off-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 2px 0 14px; color: inherit; font-variant-numeric: tabular-nums; }
+.off-price small { flex-basis: 100%; font-size: .85rem; font-weight: 500; }
+.off-price b { font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.off-price span { font-size: .95rem; font-weight: 500; }
+.off-hi .off-price, .off-hi .off-price small, .off-hi .off-price span { color: #FFF; }
+.off-note { margin-top: 18px; color: #000; font-size: .9rem; }
+.roi-cost { margin: 14px 0 0; color: #FFF; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.agg-price { flex-basis: 100%; margin: 0 0 4px; color: #000; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.agg-price b { font-weight: 600; }
+.ct-verify { margin-top: 22px; color: #000; }
+@media (min-width: 1100px) { .eng { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 861px) and (max-width: 1099px) { .eng { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
