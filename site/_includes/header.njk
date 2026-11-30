@@ -1,0 +1,12 @@
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/" aria-label="Bridge, accueil"><svg viewBox="0 0 2808.31 1907.35" aria-hidden="true"><use href="#bridgeLogo"/></svg></a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a href="/#metiers"{% if page.url.startsWith('/metiers/') %} aria-current="page"{% endif %}>Métiers</a>
+      <a href="/agent-commercial"{% if page.url == '/agent-commercial/' %} aria-current="page"{% endif %}>Agent commercial</a>
+      <a href="/tarifs"{% if page.url == '/tarifs/' %} aria-current="page"{% endif %}>Tarifs</a>
+      <a href="/anas"{% if page.url == '/anas/' %} aria-current="page"{% endif %}>Anas</a>
+    </nav>
+    <a class="btn btn-p" href="{{ site.audit }}" target="_blank" rel="noopener">{{ site.cta }}</a>
+  </div>
+</header>
