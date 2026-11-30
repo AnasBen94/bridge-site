@@ -69,5 +69,52 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/tarifs",
+      "destination": "/#tarifs",
+      "permanent": false
+    },
+    {
+      "source": "/anas",
+      "destination": "/#contact",
+      "permanent": false
+    },
+    {
+      "source": "/agent-commercial",
+      "destination": "/#agent",
+      "permanent": false
+    },
+    {
+      "source": "/confidentialite",
+      "destination": "/mentions-legales",
+      "permanent": false
+    },
+    {
+      "source": "/guide-style",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/metiers",
+      "destination": "/#metiers",
+      "permanent": false
+    },
+    {
+      "source": "/metiers/:slug*",
+      "destination": "/#metiers",
+      "permanent": false
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
