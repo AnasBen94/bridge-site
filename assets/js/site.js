@@ -81,27 +81,7 @@
     m.addEventListener('animationend', function () { m.classList.remove('hop'); });
     $$('rect', m).forEach(function (r) { r.addEventListener('animationend', function () { m.classList.remove('blink'); }); });
   });
-  function look(svg, tx, ty, max) {
-    var g = svg && $('.eyes', svg); if (!g) return;
-    var r = svg.getBoundingClientRect(), dx = tx - (r.left + r.width / 2), dy = ty - (r.top + r.height / 2);
-    var dist = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(dist / 260, 1) * (max || 6);
-    g.style.transform = 'translate(' + (dx / dist * k).toFixed(2) + 'px,' + (dy / dist * k * 0.75).toFixed(2) + 'px)';
-  }
-  var dashMilo = null, dashBusy = false;
-  if (motion && hoverable) {
-    var px = 0, py = 0, tick = false;
-    window.addEventListener('pointermove', function (e) {
-      px = e.clientX; py = e.clientY; if (tick) return; tick = true;
-      requestAnimationFrame(function () {
-        tick = false;
-        $$('[data-look] .milo-big, .t-core .milo-big, .milo-launch svg').forEach(function (svg) {
-          if (svg === dashMilo && dashBusy) return;
-          var r = svg.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
-          look(svg, px, py, 6);
-        });
-      });
-    }, { passive: true });
-  }
+  /* Le regard de Milo ne suit plus la souris : il regarde autour de lui de façon autonome (milo.js). */
 
 
   /* ------------------------------------------------------------ Bandeaux défilants : pause hors écran */
