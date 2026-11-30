@@ -352,7 +352,8 @@ h3 { font-weight: 500; font-size: 1.15rem; line-height: 1.3; letter-spacing: -.0
 .milo { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 90; }
 .milo-launch { position: relative; width: 60px; height: 60px; border-radius: 20px; border: 1px solid rgba(4, 203, 252, .35); background: radial-gradient(circle at 50% 35%, #EEF2F5, #F6F8FA); box-shadow: 0 14px 34px -10px rgba(255, 255, 255, .8), 0 0 0 6px rgba(255, 255, 255, .35); cursor: pointer; display: grid; place-items: center; transition: transform .5s var(--spring), opacity .35s, border-color .3s, border-radius .4s var(--ease); }
 .milo-launch > svg { width: 40px; height: 40px; overflow: visible; transition: transform .4s var(--spring), opacity .2s; }
-.milo-launch .eyes { transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
+.milo-launch .eyes { transition: transform .32s cubic-bezier(.2, .9, .25, 1.15); }
+.milo-launch > svg { transform-origin: 50% 70%; }
 .milo-launch svg.blink rect { animation: blink .36s ease; transform-box: fill-box; transform-origin: center; }
 .milo-launch:hover { border-color: var(--cyan); transform: translateY(-2px); }
 .milo-close-ic { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: rotate(-90deg) scale(.6); transition: opacity .2s, transform .4s var(--spring); color: var(--ink); }
