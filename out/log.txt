@@ -1,0 +1,47 @@
+chrome https://bridge-agency.eu/ 308 https://bridge-agency.eu/
+chrome https://bridge-agency.eu/ console.warning: Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'.
+chrome https://bridge-agency.eu/ -> 200 final https://www.bridge-agency.eu/
+chrome https://bridge-agency.eu/ INFO {"cls":"motion","len":7858,"title":"Bridge · Agence d’automatisation IA pour TPE, PME et indépendants","css":["https://www.bridge-agency.eu/assets/css/home.css?v=920 rules:563"],"hidden":0,"scripts":["","","https://www.bridge-agency.eu/assets/js/home.js?v=920","https://www.bridge-agency.eu/assets/js/milo.js?v=920",""]}
+chrome https://www.bridge-agency.eu/ console.warning: Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'.
+chrome https://www.bridge-agency.eu/ -> 200 final https://www.bridge-agency.eu/
+chrome https://www.bridge-agency.eu/ INFO {"cls":"motion","len":7858,"title":"Bridge · Agence d’automatisation IA pour TPE, PME et indépendants","css":["https://www.bridge-agency.eu/assets/css/home.css?v=920 rules:563"],"hidden":0,"scripts":["","","https://www.bridge-agency.eu/assets/js/home.js?v=920","https://www.bridge-agency.eu/assets/js/milo.js?v=920",""]}
+chrome https://bridge-agency.eu/mentions-legales 308 https://bridge-agency.eu/mentions-legales
+chrome https://bridge-agency.eu/mentions-legales console.warning: Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'.
+chrome https://bridge-agency.eu/mentions-legales -> 200 final https://www.bridge-agency.eu/mentions-legales
+chrome https://bridge-agency.eu/mentions-legales INFO {"cls":"motion ready","len":4495,"title":"Mentions légales · Bridge","css":["https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap ERR","https://www.bridge-agency.eu/assets/css/site.css?v=840 rules:2641"],"hidden":0,"scripts":["","https://www.bridge-agency.eu/assets/js/site.js?v=836"]}
+chrome https://bridge-agency.eu/tarifs 308 https://bridge-agency.eu/tarifs
+chrome https://bridge-agency.eu/tarifs 307 https://www.bridge-agency.eu/tarifs
+chrome https://bridge-agency.eu/tarifs console.warning: Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'.
+chrome https://bridge-agency.eu/tarifs -> 200 final https://www.bridge-agency.eu/#tarifs
+chrome https://bridge-agency.eu/tarifs INFO {"cls":"motion","len":7858,"title":"Bridge · Agence d’automatisation IA pour TPE, PME et indépendants","css":["https://www.bridge-agency.eu/assets/css/home.css?v=920 rules:563"],"hidden":0,"scripts":["","","https://www.bridge-agency.eu/assets/js/home.js?v=920","https://www.bridge-agency.eu/assets/js/milo.js?v=920",""]}
+iphone https://bridge-agency.eu/ 308 https://bridge-agency.eu/
+iphone https://bridge-agency.eu/ -> 200 final https://www.bridge-agency.eu/
+iphone https://bridge-agency.eu/ INFO {"cls":"motion","len":7568,"title":"Bridge · Agence d’automatisation IA pour TPE, PME et indépendants","css":["https://www.bridge-agency.eu/assets/css/home.css?v=920 rules:563"],"hidden":0,"scripts":["","","https://www.bridge-agency.eu/assets/js/home.js?v=920","https://www.bridge-agency.eu/assets/js/milo.js?v=920",""]}
+iphone https://bridge-agency.eu/ ERROR page.screenshot: Cannot take screenshot larger than 32767 pixels on any dimension
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+iphone https://www.bridge-agency.eu/ -> 200 final https://www.bridge-agency.eu/
+iphone https://www.bridge-agency.eu/ INFO {"cls":"motion","len":7568,"title":"Bridge · Agence d’automatisation IA pour TPE, PME et indépendants","css":["https://www.bridge-agency.eu/assets/css/home.css?v=920 rules:563"],"hidden":0,"scripts":["","","https://www.bridge-agency.eu/assets/js/home.js?v=920","https://www.bridge-agency.eu/assets/js/milo.js?v=920",""]}
+iphone https://www.bridge-agency.eu/ ERROR page.screenshot: Cannot take screenshot larger than 32767 pixels on any dimension
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+iphone https://bridge-agency.eu/mentions-legales 308 https://bridge-agency.eu/mentions-legales
+iphone https://bridge-agency.eu/mentions-legales console.info: Successfully preconnected to https://fonts.gstatic.com/
+iphone https://bridge-agency.eu/mentions-legales console.info: Successfully preconnected to https://fonts.googleapis.com/
+iphone https://bridge-agency.eu/mentions-legales -> 200 final https://www.bridge-agency.eu/mentions-legales
+iphone https://bridge-agency.eu/mentions-legales INFO {"cls":"motion ready","len":4411,"title":"Mentions légales · Bridge","css":["https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap ERR","https://www.bridge-agency.eu/assets/css/site.css?v=840 rules:2641"],"hidden":0,"scripts":["","https://www.bridge-agency.eu/assets/js/site.js?v=836"]}
+iphone https://bridge-agency.eu/tarifs 308 https://bridge-agency.eu/tarifs
+iphone https://bridge-agency.eu/tarifs 307 https://www.bridge-agency.eu/tarifs
+iphone https://bridge-agency.eu/tarifs -> 200 final https://www.bridge-agency.eu/#tarifs
+iphone https://bridge-agency.eu/tarifs INFO {"cls":"motion","len":7568,"title":"Bridge · Agence d’automatisation IA pour TPE, PME et indépendants","css":["https://www.bridge-agency.eu/assets/css/home.css?v=920 rules:563"],"hidden":0,"scripts":["","","https://www.bridge-agency.eu/assets/js/home.js?v=920","https://www.bridge-agency.eu/assets/js/milo.js?v=920",""]}
+iphone https://bridge-agency.eu/tarifs ERROR page.screenshot: Cannot take screenshot larger than 32767 pixels on any dimension
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
