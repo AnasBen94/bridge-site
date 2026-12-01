@@ -23,6 +23,7 @@
 <link rel="preload" href="/assets/fonts/dm-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/home.css?v=940">
+<link rel="stylesheet" href="/assets/css/mbx.css?v=1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -172,6 +173,7 @@
 }
 </script>
 <script src="/assets/js/home.js?v=940" defer></script>
+<script src="/assets/js/mbx.js?v=1" defer></script>
 <script src="/assets/js/milo.js?v=940" defer></script>
 </head>
 <body>
@@ -265,6 +267,34 @@
         <span><svg><use href="#i-n8n"/></svg>n8n</span>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ DÉMO AU DÉFILEMENT (MacBook Pro 3D) ============ -->
+<section class="mbx" id="demo" aria-labelledby="mbx-h">
+  <div class="mbx-stick">
+    <div class="mbx-halo" aria-hidden="true"></div>
+    <canvas class="mbx-cv" aria-hidden="true"></canvas>
+    <img class="mbx-fallback" src="/assets/img/macbook-iso.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <div class="mbx-txt">
+      <p class="mbx-k">Exemple · Atelier Durand, artisan</p>
+      <h2 class="mbx-h" id="mbx-h">Une demande arrive. <span>Tout le reste suit.</span></h2>
+      <ol class="mbx-steps">
+        <li data-n="01"><b>Nouvelle demande</b><span>Le formulaire de votre site crée la fiche client dans votre CRM.</span></li>
+        <li data-n="02"><b>Devis envoyé</b><span>L’IA rédige le devis. Vous le validez, il part.</span></li>
+        <li data-n="03"><b>Questions des clients</b><span>Les questions courantes reçoivent une réponse, même le soir.</span></li>
+        <li data-n="04"><b>Rendez-vous calé</b><span>Le créneau est réservé et la confirmation envoyée.</span></li>
+      </ol>
+      <div class="mbx-count"><b data-hours>312</b> heures gagnées par an<small>Exemple : 6 heures par semaine rendues à l’équipe.</small></div>
+      <div class="mbx-pick" role="group" aria-label="Voir l’exemple de votre métier">
+        <p>Et pour votre métier ?</p>
+        <button type="button" data-sector="ecole">Auto-écoles</button>
+        <button type="button" data-sector="immo">Agences immobilières</button>
+        <button type="button" data-sector="btp" class="on">Artisans et BTP</button>
+        <button type="button" data-sector="cabinet">Cabinets</button>
+      </div>
+    </div>
+    <div class="mbx-prog" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
