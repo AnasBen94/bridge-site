@@ -2,11 +2,11 @@ name: diag-live
 on: { push: { branches: [diag-live] } }
 jobs:
   shot:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npm i playwright@1.47 && npx playwright install --with-deps chromium webkit
+      - run: npm i playwright@latest && npx playwright install --with-deps chromium webkit
       - run: |
           cat > s.mjs <<'JS'
           import { chromium, webkit, devices } from 'playwright';
