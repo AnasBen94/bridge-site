@@ -1,0 +1,44 @@
+name: diag-live
+on: { push: { branches: [diag-live] } }
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i playwright@1.47 && npx playwright install --with-deps chromium webkit
+      - run: |
+          cat > s.mjs <<'JS'
+          import { chromium, webkit, devices } from 'playwright';
+          import fs from 'fs';
+          const urls=['https://bridge-agency.eu/','https://www.bridge-agency.eu/','https://bridge-agency.eu/mentions-legales','https://bridge-agency.eu/tarifs'];
+          const log=[];
+          for (const [bn,bt,ctxo] of [['chrome',chromium,{viewport:{width:1440,height:900}}],['iphone',webkit,devices['iPhone 14']]]){
+            const b=await bt.launch(); const c=await b.newContext(ctxo);
+            for (const [i,u] of urls.entries()){
+              const p=await c.newPage();
+              p.on('console',m=>log.push(`${bn} ${u} console.${m.type()}: ${m.text()}`));
+              p.on('pageerror',e=>log.push(`${bn} ${u} PAGEERR ${e.message}`));
+              p.on('response',r=>{ if(r.status()>=300) log.push(`${bn} ${u} ${r.status()} ${r.url()}`)});
+              p.on('requestfailed',r=>log.push(`${bn} ${u} FAILED ${r.url()} ${r.failure()?.errorText}`));
+              try{
+                const res=await p.goto(u,{waitUntil:'load',timeout:45000});
+                log.push(`${bn} ${u} -> ${res&&res.status()} final ${p.url()}`);
+                await p.waitForTimeout(3000);
+                const info=await p.evaluate(()=>({cls:document.documentElement.className,len:document.body.innerText.length,title:document.title,css:[...document.styleSheets].map(s=>{try{return s.href+' rules:'+s.cssRules.length}catch(e){return s.href+' ERR'}}),hidden:[...document.querySelectorAll('.reveal')].filter(e=>getComputedStyle(e).opacity==='0').length,scripts:[...document.scripts].map(s=>s.src)}));
+                log.push(`${bn} ${u} INFO ${JSON.stringify(info)}`);
+                await p.screenshot({path:`out/${bn}-${i}-top.png`});
+                await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight/3)); await p.waitForTimeout(1500);
+                await p.screenshot({path:`out/${bn}-${i}-mid.png`});
+                await p.screenshot({path:`out/${bn}-${i}-full.png`,fullPage:true});
+                const html=await p.content(); fs.writeFileSync(`out/${bn}-${i}.html`,html);
+              }catch(e){log.push(`${bn} ${u} ERROR ${e.message}`)}
+              await p.close();
+            }
+            await b.close();
+          }
+          fs.writeFileSync('out/log.txt',log.join('\n'));
+          JS
+          mkdir -p out && node s.mjs; curl -sI https://bridge-agency.eu/ > out/headers.txt; curl -sI https://bridge-agency.eu/assets/css/home.css?v=920 >> out/headers.txt; curl -s https://bridge-agency.eu/ | head -c 3000 > out/raw.html
+      - uses: actions/upload-artifact@v4
+        with: { name: out, path: out }
