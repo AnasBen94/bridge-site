@@ -15,7 +15,7 @@
   try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
   log('webgl=' + gl + ' reduce=' + reduce + ' dpr=' + devicePixelRatio + ' vw=' + innerWidth);
   if (!gl) { sec.classList.add('mbx-static'); return; }
-  const calm = reduce ? 0 : 1;   // « réduire les animations » : la 3D suit le défilement, sans mouvement autonome
+  const calm = 1; // la 3D suit le défilement de l'utilisateur : on la garde animée même avec « réduire les animations »   // « réduire les animations » : la 3D suit le défilement, sans mouvement autonome
   sec.classList.add('mbx-on');
   const io = new IntersectionObserver((es) => {
     if (es.some((e) => e.isIntersecting)) { io.disconnect(); log('section proche : chargement'); start().catch(fail); }
@@ -375,8 +375,8 @@
       const open = 0.45 + 0.55 * intro - 0.18 * outro;
       hinge.rotation.x = -open * 1.92;
       // rotations
-      const sway = 0.16 * Math.sin(s * Math.PI) + 0.03 * calm * Math.sin(clock * 0.9);
-      mac.rotation.y = -0.45 * (1 - intro) - 0.32 + sway + dir * Math.sin(spin * Math.PI) * 0.62 * (reduce ? 0.3 : 1) + outro * 0.32;
+      const sway = (W0 / H0 < 0.9 ? 0.3 : 0.16) * Math.sin(s * Math.PI * 2) + 0.03 * calm * Math.sin(clock * 0.9);
+      mac.rotation.y = -0.45 * (1 - intro) - 0.32 + sway + dir * Math.sin(spin * Math.PI) * 0.7 + outro * 0.32;
       mac.rotation.x = 0.03 * calm * Math.sin(clock * 0.8) * intro;
       mac.position.y = 0.015 * calm * Math.sin(clock * 1.4);
       mac.rotation.z = 0.012 * calm * Math.sin(clock * 1.1);
