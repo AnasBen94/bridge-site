@@ -5,23 +5,33 @@
 (function () {
   const sec = document.querySelector('.mbx');
   if (!sec) return;
+  // Diagnostic : ajouter ?mbxdebug=1 à l'adresse
+  const DBG = /mbxdebug/.test(location.search);
+  let dbgBox = null;
+  const log = (m) => { if (!DBG) return; if (!dbgBox) { dbgBox = document.createElement('pre'); dbgBox.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;max-height:40vh;overflow:auto;margin:0;padding:10px;border-radius:12px;background:rgba(0,0,0,.85);color:#7CFFB2;font:11px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap'; document.body.appendChild(dbgBox); } dbgBox.textContent += m + '\n'; };
+  if (DBG) { addEventListener('error', (e) => log('ERREUR ' + e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno)); addEventListener('unhandledrejection', (e) => log('PROMESSE ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason))); log('UA ' + navigator.userAgent); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let gl = false;
   try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  log('webgl=' + gl + ' reduce=' + reduce + ' dpr=' + devicePixelRatio + ' vw=' + innerWidth);
   if (!gl) { sec.classList.add('mbx-static'); return; }
   const calm = reduce ? 0 : 1;   // « réduire les animations » : la 3D suit le défilement, sans mouvement autonome
   sec.classList.add('mbx-on');
   const io = new IntersectionObserver((es) => {
-    if (es.some((e) => e.isIntersecting)) { io.disconnect(); start().catch(fail); }
+    if (es.some((e) => e.isIntersecting)) { io.disconnect(); log('section proche : chargement'); start().catch(fail); }
   }, { rootMargin: '800px 0px' });
   io.observe(sec);
-  function fail(err) { console.warn('[mbx]', err); sec.classList.remove('mbx-on'); sec.classList.add('mbx-static'); }
+  function fail(err) { console.warn('[mbx]', err); log('ECHEC ' + (err && (err.stack || err.message) || err)); sec.classList.remove('mbx-on'); sec.classList.add('mbx-static'); }
 
   async function start() {
+    log('import three…');
     const THREE = await import('./vendor/three.module.min.js');
+    log('three ' + THREE.REVISION + ' ok');
     const { RoomEnvironment } = await import('./vendor/RoomEnvironment.js');
     const { RoundedBoxGeometry } = await import('./vendor/RoundedBoxGeometry.js');
-    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+    log('addons ok');
+    if (document.fonts && document.fonts.ready) { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]); } catch (e) {} }
+    log('polices ok');
 
     const cv = sec.querySelector('.mbx-cv');
     const stick = sec.querySelector('.mbx-stick');
@@ -36,6 +46,7 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     const scene = new THREE.Scene();
+    log('renderer ok ' + (renderer.capabilities.isWebGL2 ? 'webgl2' : 'webgl1'));
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
@@ -112,7 +123,8 @@
 
     // Logo Bridge au dos du capot
     const logoImg = new Image(); logoImg.src = '/assets/img/bridge-logo-grad.svg';
-    await new Promise((r) => { logoImg.onload = r; logoImg.onerror = r; });
+    await Promise.race([new Promise((r) => { logoImg.onload = r; logoImg.onerror = r; }), new Promise((r) => setTimeout(r, 2000))]);
+    log('logo ' + (logoImg.naturalWidth ? 'ok' : 'absent'));
     const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 696;
     if (logoImg.naturalWidth) lc.getContext('2d').drawImage(logoImg, 0, 0, 1024, 696);
         // Dos du capot : aluminium lisse, jamais montré (pas de logo)
@@ -407,7 +419,9 @@
     }
     function loop() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
     sec.classList.add('mbx-ready');
+    log('scène prête, rendu lancé');
     loop();
+    let nf = 0; const fc = () => { nf++; if (nf === 60) log('60 images rendues, p=' + pS.toFixed(2) + ' sticky=' + getComputedStyle(stick).position); else requestAnimationFrame(fc); }; if (DBG) requestAnimationFrame(fc);
     // accès pour les tests
     window.__mbx = { renderer, scene, camera };
   }
