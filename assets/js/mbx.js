@@ -8,7 +8,8 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let gl = false;
   try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
-  if (reduce || !gl) { sec.classList.add('mbx-static'); return; }
+  if (!gl) { sec.classList.add('mbx-static'); return; }
+  const calm = reduce ? 0 : 1;   // « réduire les animations » : la 3D suit le défilement, sans mouvement autonome
   sec.classList.add('mbx-on');
   const io = new IntersectionObserver((es) => {
     if (es.some((e) => e.isIntersecting)) { io.disconnect(); start().catch(fail); }
@@ -134,7 +135,11 @@
     const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const ss = (a, b, v) => { const t = cl((v - a) / (b - a)); return t * t * (3 - 2 * t); };
     const ease = (t) => 1 - Math.pow(1 - cl(t), 3);
-    function rr(x, y, w, h, r) { sx.beginPath(); sx.roundRect(x, y, w, h, r); }
+    function rr(x, y, w, h, r) {
+      sx.beginPath();
+      if (sx.roundRect) { sx.roundRect(x, y, w, h, r); return; }
+      r = Math.min(r, w / 2, h / 2); sx.moveTo(x + r, y); sx.arcTo(x + w, y, x + w, y + h, r); sx.arcTo(x + w, y + h, x, y + h, r); sx.arcTo(x, y + h, x, y, r); sx.arcTo(x, y, x + w, y, r); sx.closePath();
+    }
     function grad(x0, y0, x1, y1) { const g = sx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#04CBFC'); g.addColorStop(1, '#86FBA6'); return g; }
     function txt(s, x, y, font, color = INK, align = 'left') { sx.font = font; sx.fillStyle = color; sx.textAlign = align; sx.textBaseline = 'alphabetic'; sx.fillText(s, x, y); }
     function typed(s, t) { return s.slice(0, Math.round(s.length * cl(t))); }
@@ -348,21 +353,21 @@
       alu.roughness = 0.34 - mix * 0.06;
 
       // couleurs des reflets qui tournent
-      const hue = 0.5 + 0.5 * Math.sin(clock * 0.7 + s * 1.6);
+      const hue = 0.5 + 0.5 * Math.sin(clock * 0.7 * calm + s * 1.6);
       rimA.color.copy(CYAN).lerp(MINT, hue); rimB.color.copy(MINT).lerp(CYAN, hue);
       glow.color.copy(rimA.color); glow.intensity = (2 + 4 * spin) * intro;
-      sec.style.setProperty('--mbx-ang', `${(clock * 18 + p * 540) % 360}deg`);
+      sec.style.setProperty('--mbx-ang', `${(clock * 18 * calm + p * 540) % 360}deg`);
       sec.style.setProperty('--mbx-hue', hue.toFixed(3));
 
       // capot
       const open = 0.45 + 0.55 * intro - 0.18 * outro;
       hinge.rotation.x = -open * 1.92;
       // rotations
-      const sway = 0.16 * Math.sin(s * Math.PI) + 0.03 * Math.sin(clock * 0.9);
-      mac.rotation.y = -0.45 * (1 - intro) - 0.32 + sway + dir * Math.sin(spin * Math.PI) * 0.62 + outro * 0.32;
-      mac.rotation.x = 0.03 * Math.sin(clock * 0.8) * intro;
-      mac.position.y = 0.015 * Math.sin(clock * 1.4);
-      mac.rotation.z = 0.012 * Math.sin(clock * 1.1);
+      const sway = 0.16 * Math.sin(s * Math.PI) + 0.03 * calm * Math.sin(clock * 0.9);
+      mac.rotation.y = -0.45 * (1 - intro) - 0.32 + sway + dir * Math.sin(spin * Math.PI) * 0.62 * (reduce ? 0.3 : 1) + outro * 0.32;
+      mac.rotation.x = 0.03 * calm * Math.sin(clock * 0.8) * intro;
+      mac.position.y = 0.015 * calm * Math.sin(clock * 1.4);
+      mac.rotation.z = 0.012 * calm * Math.sin(clock * 1.1);
 
       // cadrage
       const sideX = mobile ? 0 : 1.7;
