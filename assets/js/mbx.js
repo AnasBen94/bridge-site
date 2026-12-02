@@ -114,9 +114,7 @@
     await new Promise((r) => { logoImg.onload = r; logoImg.onerror = r; });
     const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 696;
     if (logoImg.naturalWidth) lc.getContext('2d').drawImage(logoImg, 0, 0, 1024, 696);
-    const logoTex = new THREE.CanvasTexture(lc); logoTex.colorSpace = THREE.SRGBColorSpace; logoTex.anisotropy = 8;
-    const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62 * 696 / 1024), new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, metalness: 0.3, roughness: 0.25, emissive: new THREE.Color('#0b6f86'), emissiveMap: logoTex, emissiveIntensity: 0.35 }));
-    logo.rotation.set(-Math.PI / 2, 0, Math.PI); logo.position.set(0, HL + 0.0012, LD / 2); hinge.add(logo);
+        // Dos du capot : aluminium lisse, jamais montré (pas de logo)
 
     // Ombre de contact
     const shTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 10, 128, 128, 128); g.addColorStop(0, 'rgba(10,20,26,0.55)'); g.addColorStop(0.55, 'rgba(10,20,26,0.18)'); g.addColorStop(1, 'rgba(10,20,26,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
@@ -340,7 +338,8 @@
       const intro = ease(cl(p / 0.14));
       const s = cl((p - 0.14) / 0.7) * 4;            // 0 → 4 : quatre étapes puis la fin
       const idx = Math.min(4, Math.floor(s)); const fr = s - idx;
-      const spin = idx < 4 ? ss(0.8, 1, fr) : 0;      // tour complet entre deux étapes
+      const spin = idx < 4 ? ss(0.8, 1, fr) : 0;      // pivot entre deux étapes (l'écran reste face à nous)
+      const dir = idx % 2 ? -1 : 1;
       const outro = ss(0.86, 1, p);
 
       // couleur du boîtier : gris sidéral ↔ argent à chaque tour
@@ -356,20 +355,20 @@
       sec.style.setProperty('--mbx-hue', hue.toFixed(3));
 
       // capot
-      const open = intro * (1 - 0.22 * outro);
+      const open = 0.45 + 0.55 * intro - 0.18 * outro;
       hinge.rotation.x = -open * 1.92;
       // rotations
       const sway = 0.16 * Math.sin(s * Math.PI) + 0.03 * Math.sin(clock * 0.9);
-      mac.rotation.y = -1.9 * (1 - intro) - 0.32 + sway + spin * Math.PI * 2 + outro * 0.32;
+      mac.rotation.y = -0.45 * (1 - intro) - 0.32 + sway + dir * Math.sin(spin * Math.PI) * 0.62 + outro * 0.32;
       mac.rotation.x = 0.03 * Math.sin(clock * 0.8) * intro;
       mac.position.y = 0.015 * Math.sin(clock * 1.4);
       mac.rotation.z = 0.012 * Math.sin(clock * 1.1);
 
       // cadrage
       const sideX = mobile ? 0 : 1.7;
-      rig.position.set(sideX * (0.35 + 0.65 * intro), 0, 0);
+      rig.position.set(sideX, 0, 0);
       const dist = (mobile ? 18.5 : 9.8) - 0.6 * Math.sin(Math.PI * cl(fr * 1.25)) * (idx < 4 ? 1 : 0) + outro * 0.8;
-      const elev = 0.36 - 0.25 * intro;               // vue plongeante → face
+      const elev = 0.2 - 0.09 * intro;               // vue plongeante → face
       camPos.set(0, Math.sin(elev * Math.PI) * dist * 0.9 + 0.6, Math.cos(elev * Math.PI * 0.5) * dist);
       camera.position.copy(camPos);
       tgt.set(mobile ? 0 : 0.2, (mobile ? 1.55 : 0.8) * intro + (mobile ? 0.9 - outro * 1.6 : 0.25), 0); camera.lookAt(tgt);
