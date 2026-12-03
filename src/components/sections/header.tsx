@@ -40,7 +40,7 @@ export default function Header() {
           "sticky top-0 py-2 transition-colors duration-200",
           menuOpen
             ? "z-[96] border-b border-neutral-100 bg-white"
-            : "z-50 border-b border-white/60 bg-white/50 backdrop-blur-xl"
+            : "z-50 border-b border-white/70 bg-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_8px_24px_-18px_rgba(4,120,160,0.35)] backdrop-blur-2xl backdrop-saturate-[1.8]"
         )}
       >
         <div className="container mx-auto flex items-center justify-between">
