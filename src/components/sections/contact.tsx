@@ -1,0 +1,246 @@
+"use client";
+
+import { GIcon } from "@/components/brand";
+import BlurFade from "@/components/magicui/blur-fade";
+import Section from "@/components/section";
+import { buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { siteConfig } from "@/lib/config";
+import { cn } from "@/lib/utils";
+import { Linkedin, Mail, Phone } from "lucide-react";
+import { FormEvent, useRef, useState } from "react";
+
+/* Même texte que FORM_NOTICE dans src/server/contact.js : il sert de preuve de ce qui a été accepté. */
+const FORM_NOTICE = "Vos coordonnées ne servent qu’à vous répondre.";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+type Status = { text: string; tone: "" | "ok" | "err" };
+
+const fieldClass =
+  "h-12 rounded-xl border-neutral-200 bg-white px-4 text-base shadow-none focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10";
+
+export default function Contact() {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [status, setStatus] = useState<Status>({ text: "", tone: "" });
+  const [sending, setSending] = useState(false);
+  const [invalid, setInvalid] = useState<Record<string, boolean>>({});
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const f = form.elements as unknown as Record<string, HTMLInputElement>;
+    const bad: Record<string, boolean> = {};
+    let first: HTMLElement | null = null;
+    (["name", "email", "need"] as const).forEach((n) => {
+      const v = (f[n].value || "").trim();
+      const isBad = !v || (n === "email" && !EMAIL_RE.test(v));
+      bad[n] = isBad;
+      if (isBad && !first) first = f[n];
+    });
+    setInvalid(bad);
+    if (first) {
+      (first as HTMLElement).focus();
+      setStatus({ text: "Vérifiez les champs en rouge.", tone: "err" });
+      return;
+    }
+
+    const data = {
+      name: f.name.value.trim(),
+      email: f.email.value.trim(),
+      need: f.need.value,
+      message: f.message.value.trim(),
+      website: f.website.value,
+    };
+    setSending(true);
+    setStatus({ text: "Envoi en cours…", tone: "" });
+
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => ctrl?.abort(), 15000);
+
+    const mailto = () => {
+      const body =
+        "Prénom : " + data.name + "\nE-mail : " + data.email + "\nBesoin : " + data.need + (data.message ? "\n\n" + data.message : "");
+      window.location.href =
+        "mailto:" +
+        siteConfig.links.email +
+        "?subject=" +
+        encodeURIComponent("Demande depuis le site : " + data.need) +
+        "&body=" +
+        encodeURIComponent(body);
+      setStatus({ text: "Votre messagerie s’ouvre pour envoyer le message.", tone: "ok" });
+    };
+
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      signal: ctrl?.signal,
+    })
+      .then((r) => {
+        if (r.ok) {
+          form.reset();
+          setStatus({ text: "Merci, votre message est bien parti. Anas vous répond rapidement.", tone: "ok" });
+        } else if (r.status === 501) {
+          mailto();
+        } else if (r.status === 429) {
+          setStatus({ text: "Trop d’envois en peu de temps. Réessayez dans une minute.", tone: "err" });
+        } else {
+          setStatus({ text: "L’envoi n’a pas abouti. Écrivez-nous à " + siteConfig.links.email + ".", tone: "err" });
+        }
+      })
+      .catch(() => mailto())
+      .finally(() => {
+        clearTimeout(timer);
+        setSending(false);
+      });
+  }
+
+  const clear = (name: string) => invalid[name] && setInvalid((s) => ({ ...s, [name]: false }));
+
+  return (
+    <Section id="contact" innerClassName="py-20 md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">Contact</p>
+          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+            Parlons de votre activité
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">
+            Décrivez votre besoin en quelques mots. Anas vous répond personnellement.
+          </p>
+          <ul className="mt-10 space-y-5 text-lg">
+            <li>
+              <a href={`mailto:${siteConfig.links.email}`} className="group inline-flex items-center gap-4">
+                <GIcon icon={Mail} className="size-6" />
+                <span className="underline-offset-4 group-hover:underline">{siteConfig.links.email}</span>
+              </a>
+            </li>
+            <li>
+              <a href={siteConfig.links.phoneHref} className="group inline-flex items-center gap-4">
+                <GIcon icon={Phone} className="size-6" />
+                <span className="underline-offset-4 group-hover:underline">{siteConfig.links.phone}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.links.linkedin}
+                target="_blank"
+                rel="noopener"
+                className="group inline-flex items-center gap-4"
+              >
+                <GIcon icon={Linkedin} className="size-6" />
+                <span className="underline-offset-4 group-hover:underline">LinkedIn</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <BlurFade inView>
+          <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(10,10,10,0.35)] sm:p-8">
+            <div className="mb-6 flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="grid size-11 place-items-center rounded-full bg-neutral-900 text-base font-semibold text-white"
+              >
+                A
+              </span>
+              <p className="text-lg font-semibold">Anas</p>
+            </div>
+            <form ref={formRef} noValidate onSubmit={onSubmit} className="grid gap-5">
+              <div className="grid gap-2">
+                <Label htmlFor="ct-name">Prénom</Label>
+                <Input
+                  id="ct-name"
+                  name="name"
+                  autoComplete="given-name"
+                  maxLength={60}
+                  required
+                  aria-invalid={invalid.name || undefined}
+                  onInput={() => clear("name")}
+                  className={fieldClass}
+                />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="ct-email">E-mail</Label>
+                <Input
+                  id="ct-email"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  maxLength={120}
+                  required
+                  aria-invalid={invalid.email || undefined}
+                  onInput={() => clear("email")}
+                  className={fieldClass}
+                />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="ct-need">Votre besoin</Label>
+                <select
+                  id="ct-need"
+                  name="need"
+                  required
+                  defaultValue=""
+                  aria-invalid={invalid.need || undefined}
+                  onChange={() => clear("need")}
+                  className={cn(
+                    fieldClass,
+                    "w-full border outline-none transition-[color,box-shadow] focus-visible:ring-[3px] aria-invalid:border-destructive"
+                  )}
+                >
+                  <option value="" disabled>
+                    Choisissez une option
+                  </option>
+                  {siteConfig.contactNeeds.map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="ct-message">
+                  Message <span className="font-normal text-neutral-500">(facultatif)</span>
+                </Label>
+                <textarea
+                  id="ct-message"
+                  name="message"
+                  rows={4}
+                  maxLength={1500}
+                  className="min-h-28 w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-base outline-none transition-[color,box-shadow] focus-visible:border-neutral-900 focus-visible:ring-[3px] focus-visible:ring-neutral-900/10"
+                />
+              </div>
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="ct-website">Ne pas remplir</label>
+                <input id="ct-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+              <button
+                type="submit"
+                disabled={sending}
+                className={cn(
+                  buttonVariants({ variant: "default" }),
+                  "btn-brand h-12 w-full rounded-full text-base font-semibold"
+                )}
+              >
+                Envoyer le message
+              </button>
+              <p
+                role="status"
+                aria-live="polite"
+                className={cn(
+                  "min-h-5 text-sm",
+                  status.tone === "err" ? "text-destructive" : status.tone === "ok" ? "text-neutral-900" : "text-neutral-500"
+                )}
+              >
+                {status.text}
+              </p>
+              <p className="-mt-3 text-xs text-neutral-500">{FORM_NOTICE}</p>
+            </form>
+          </div>
+        </BlurFade>
+      </div>
+    </Section>
+  );
+}
