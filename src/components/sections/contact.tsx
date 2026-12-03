@@ -19,7 +19,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type Status = { text: string; tone: "" | "ok" | "err" };
 
 const fieldClass =
-  "h-12 rounded-xl border-neutral-200 bg-white px-4 text-base shadow-none focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10";
+  "h-12 rounded-xl border-white/90 bg-white/60 px-4 text-base shadow-[inset_0_1px_2px_rgba(15,23,42,0.06),0_0_0_1px_rgba(15,23,42,0.07)] backdrop-blur-md focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10";
 
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -139,7 +139,7 @@ export default function Contact() {
         </div>
 
         <BlurFade inView>
-          <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(10,10,10,0.35)] sm:p-8">
+          <div className="lg rounded-3xl p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-3">
               <span
                 aria-hidden="true"
@@ -211,7 +211,7 @@ export default function Contact() {
                   name="message"
                   rows={4}
                   maxLength={1500}
-                  className="min-h-28 w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-base outline-none transition-[color,box-shadow] focus-visible:border-neutral-900 focus-visible:ring-[3px] focus-visible:ring-neutral-900/10"
+                  className="min-h-28 w-full rounded-xl border border-white/90 bg-white/60 px-4 py-3 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06),0_0_0_1px_rgba(15,23,42,0.07)] backdrop-blur-md text-base outline-none transition-[color,box-shadow] focus-visible:border-neutral-900 focus-visible:ring-[3px] focus-visible:ring-neutral-900/10"
                 />
               </div>
               <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

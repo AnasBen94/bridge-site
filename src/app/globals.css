@@ -232,6 +232,86 @@
   50% { box-shadow: 0 0 22px 2px rgba(134, 251, 166, 0.35), 0 12px 34px -10px rgba(4, 203, 252, 0.7); }
 }
 
+/* Verre liquide (cartes, fenêtres, boutons, champs, pastilles) : voile blanc translucide,
+   bord lumineux plus clair en haut à gauche, ombre douce. Flou d’arrière-plan sur grand écran
+   seulement (sur téléphone, le fond animé le recalculerait sans cesse). */
+.lg {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.48) 60%, rgba(255, 255, 255, 0.62));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -12px 26px -20px rgba(4, 170, 215, 0.2),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 18px 44px -26px rgba(15, 23, 42, 0.28);
+}
+@media (min-width: 1024px) {
+  .lg {
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+  }
+}
+/* petits éléments (pastilles, boutons) : ombre plus légère, flou partout */
+.lg.lg-sm {
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 1px rgba(15, 23, 42, 0.07),
+    0 6px 16px -10px rgba(15, 23, 42, 0.28);
+}
+a.lg:hover,
+button.lg:hover,
+a:hover > .lg {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.66));
+}
+.lg:focus-visible {
+  outline: 2px solid #04cbfc;
+  outline-offset: 2px;
+}
+/* éléments en verre à l’intérieur des fenêtres */
+.lg-inner {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    0 4px 12px -8px rgba(15, 23, 42, 0.18);
+}
+/* survol des fenêtres : on garde le reflet du verre et on ajoute la lueur dégradée */
+@media (hover: hover) {
+  .lg.window-lift:hover {
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+      inset -1px -1px 0 rgba(255, 255, 255, 0.4),
+      0 0 0 1px rgba(4, 203, 252, 0.35),
+      0 30px 70px -24px rgba(4, 203, 252, 0.45),
+      0 18px 50px -30px rgba(134, 251, 166, 0.6);
+  }
+}
+/* pastilles cliquables et carte mise en avant : liseré dégradé Bridge sur le verre */
+.lg.chip-brand:hover,
+.lg.chip-brand:focus-visible,
+.lg.chip-brand[data-active="true"],
+.lg.ring-brand {
+  border-color: transparent;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.8)) padding-box,
+    var(--brand-gradient) border-box;
+}
+.lg.chip-brand:hover,
+.lg.chip-brand:focus-visible,
+.lg.chip-brand[data-active="true"] {
+  box-shadow: 0 8px 24px -10px rgba(4, 203, 252, 0.55);
+}
+.lg.ring-brand {
+  border-width: 1.5px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 60px -30px rgba(4, 203, 252, 0.55);
+}
+
 /* Icônes « en verre », sans pastille : trait en dégradé Bridge + reflet blanc fin + lueur. */
 .glass-glyph {
   position: relative;

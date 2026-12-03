@@ -90,7 +90,7 @@ export function HeroDashboard() {
   return (
     <div ref={ref}>
       <MacWindow title="Automatisations" lift={false} bodyClassName="flex text-left">
-        <aside className="hidden w-52 shrink-0 border-r border-neutral-100 bg-neutral-50/60 p-3 md:block">
+        <aside className="hidden w-52 shrink-0 border-r border-white/60 bg-white/30 p-3 md:block">
           <p className="px-2 pb-2 pt-1 text-[11px] font-medium uppercase tracking-wider text-neutral-400">
             Atelier Durand
           </p>
@@ -126,14 +126,14 @@ export function HeroDashboard() {
               ["Devis préparés", "9"],
               ["Heures gagnées", "6 h"],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-lg border border-neutral-100 bg-neutral-50/60 p-2.5 sm:p-3">
+              <div key={label} className="lg-inner rounded-lg p-2.5 sm:p-3">
                 <p className="text-[10px] leading-tight text-neutral-500 sm:text-xs">{label}</p>
                 <p className="mt-1 text-lg font-semibold tracking-tight sm:text-2xl">{value}</p>
               </div>
             ))}
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-[1.35fr_1fr]">
-            <div className="rounded-lg border border-neutral-100 p-3">
+            <div className="lg-inner rounded-lg p-3">
               <p className="mb-2 text-xs font-medium text-neutral-500">Activité</p>
               <ul className="relative h-[184px] overflow-hidden">
                 <AnimatePresence initial={false}>
@@ -158,7 +158,7 @@ export function HeroDashboard() {
                 </AnimatePresence>
               </ul>
             </div>
-            <div className="hidden rounded-lg border border-neutral-100 p-3 sm:block">
+            <div className="hidden lg-inner rounded-lg p-3 sm:block">
               <p className="mb-2 text-xs font-medium text-neutral-500">Automatisations actives</p>
               <ul className="space-y-2.5">
                 {["Demandes → CRM", "Devis préparés", "Relances", "Rendez-vous", "Rapport du lundi"].map((a) => (
@@ -185,7 +185,7 @@ export function StepNewRequest() {
     <MacWindow title="CRM · Contacts" className="w-full" bodyClassName="p-5 text-left">
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold">Nouvelle fiche</p>
-        <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-600">
+        <span className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-medium text-neutral-600">
           Créée automatiquement
         </span>
       </div>
@@ -205,7 +205,7 @@ export function StepNewRequest() {
           ["Statut", "Nouveau"],
           ["Suivi", "Devis à préparer"],
         ].map(([k, v]) => (
-          <div key={k} className="rounded-lg border border-neutral-100 bg-neutral-50/60 p-2.5">
+          <div key={k} className="lg-inner rounded-lg p-2.5">
             <dt className="text-[11px] text-neutral-500">{k}</dt>
             <dd className="mt-0.5 font-medium">{v}</dd>
           </div>
@@ -231,7 +231,7 @@ export function StepQuote() {
           <p className="text-sm font-semibold">Atelier Durand</p>
           <p className="text-xs text-neutral-500">Pour : Claire Lefèvre</p>
         </div>
-        <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-600">
+        <span className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-medium text-neutral-600">
           À valider
         </span>
       </div>
@@ -259,13 +259,13 @@ export function StepQuote() {
 export function StepQuestions() {
   return (
     <MacWindow title="Messages" className="w-full" bodyClassName="space-y-3 p-5 text-left text-sm">
-      <div className="max-w-[80%] rounded-2xl rounded-bl-md bg-neutral-100 px-3.5 py-2.5">
+      <div className="max-w-[80%] rounded-2xl rounded-bl-md bg-white/75 px-3.5 py-2.5">
         Bonsoir, vous intervenez à Vitry-sur-Seine&nbsp;?
       </div>
       <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-neutral-900 px-3.5 py-2.5 text-white">
         Bonsoir, oui, nous intervenons à Vitry-sur-Seine. Voulez-vous un créneau pour une visite et un devis sur place&nbsp;?
       </div>
-      <div className="max-w-[80%] rounded-2xl rounded-bl-md bg-neutral-100 px-3.5 py-2.5">
+      <div className="max-w-[80%] rounded-2xl rounded-bl-md bg-white/75 px-3.5 py-2.5">
         Oui, plutôt en fin de semaine.
       </div>
       <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-neutral-900 px-3.5 py-2.5 text-white">
@@ -287,7 +287,7 @@ export function StepAppointment() {
       </div>
       <div className="mt-2 grid h-40 grid-cols-5 gap-1.5">
         {days.map((d, i) => (
-          <div key={d} className="relative rounded-md bg-neutral-50">
+          <div key={d} className="relative rounded-md bg-white/50">
             {i === 0 && <span className="absolute inset-x-1 top-3 h-8 rounded bg-neutral-200/80" />}
             {i === 1 && <span className="absolute inset-x-1 top-16 h-10 rounded bg-neutral-200/80" />}
             {i === 3 && (
@@ -376,11 +376,11 @@ export function MiniAssistant() {
           </span>
         ))}
       </div>
-      <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-neutral-100 px-3 py-2">Vous êtes ouverts samedi&nbsp;?</div>
+      <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/75 px-3 py-2">Vous êtes ouverts samedi&nbsp;?</div>
       <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-neutral-900 px-3 py-2 text-white">
         Oui, de 9 h à 13 h. Je vous réserve un créneau&nbsp;?
       </div>
-      <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-neutral-100 px-3 py-2">Avec plaisir, 10 h.</div>
+      <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/75 px-3 py-2">Avec plaisir, 10 h.</div>
       <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-neutral-900 px-3 py-2 text-white">
         C’est noté pour samedi 10 h. Vous recevez la confirmation par e-mail.
       </div>
@@ -447,7 +447,7 @@ export function MiniScenario() {
       <div className="flex flex-wrap items-center gap-1.5">
         {steps.map((s, i) => (
           <span key={s} className="flex items-center gap-1.5">
-            <span className="rounded-md border border-neutral-200 bg-white px-2 py-1 font-medium">{s}</span>
+            <span className="lg-inner rounded-md px-2 py-1 font-medium">{s}</span>
             {i < steps.length - 1 && <span className="text-neutral-400">→</span>}
           </span>
         ))}
@@ -518,7 +518,7 @@ export function AgentPipeline() {
       </div>
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {cols.map((c, ci) => (
-          <div key={c.name} className="rounded-lg bg-neutral-50 p-2">
+          <div key={c.name} className="rounded-lg bg-white/35 p-2">
             <p className="mb-2 flex items-center justify-between px-1 text-xs font-medium text-neutral-500">
               {c.name}
               <span className="tabular-nums text-neutral-900">{c.count}</span>
@@ -531,7 +531,7 @@ export function AgentPipeline() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, ease, delay: 0.1 * ci + 0.05 * i }}
-                  className="rounded-md border border-neutral-200 bg-white px-2 py-1.5 text-[12px] font-medium"
+                  className="lg-inner rounded-md px-2 py-1.5 text-[12px] font-medium"
                 >
                   {card}
                 </motion.div>
@@ -540,7 +540,7 @@ export function AgentPipeline() {
           </div>
         ))}
       </div>
-      <div className="mt-3 flex items-center gap-2 rounded-lg border border-neutral-100 px-3 py-2 text-xs text-neutral-600">
+      <div className="mt-3 flex items-center gap-2 lg-inner rounded-lg px-3 py-2 text-xs text-neutral-600">
         <MessageCircle className="size-4 text-neutral-900" />
         Réponse de l’Auto-école du Parc : « Oui, appelez-moi jeudi. »
       </div>

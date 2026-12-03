@@ -32,7 +32,7 @@ export default function FAQ() {
             <AccordionItem
               key={faq.question}
               value={faq.question}
-              className="w-full overflow-hidden rounded-xl border last:border-b"
+              className="lg w-full overflow-hidden rounded-2xl"
             >
               <AccordionTrigger className="px-5 py-5 text-base font-medium hover:no-underline">
                 {faq.question}

@@ -12,7 +12,7 @@ export default function CtaSection() {
   return (
     <section id="cta" aria-labelledby="cta-title">
       <div className="container mx-auto max-w-7xl px-5 pb-20">
-        <div className="relative isolate overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 px-6 py-16 text-center sm:py-20">
+        <div className="relative isolate overflow-hidden lg rounded-3xl px-6 py-16 text-center sm:py-20">
           <InkCanvas anchorRef={titleRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
           <div className="flex justify-center">
             <Eyebrow className="text-neutral-600">Audit offert, sans engagement</Eyebrow>

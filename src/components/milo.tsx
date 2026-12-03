@@ -559,7 +559,7 @@ export default function Milo() {
       {nudge && !open && (
         <div
           role="status"
-          className="absolute bottom-[76px] right-0 flex w-max max-w-[280px] items-center gap-1.5 rounded-[14px_14px_6px_14px] border border-neutral-200 bg-white py-2.5 pl-3.5 pr-2 shadow-[0_18px_40px_-20px_rgba(10,10,10,0.35)] animate-in fade-in slide-in-from-bottom-2 duration-300"
+          className="absolute bottom-[76px] right-0 flex w-max max-w-[280px] items-center gap-1.5 lg lg-sm rounded-[14px_14px_6px_14px] py-2.5 pl-3.5 pr-2 shadow-[0_18px_40px_-20px_rgba(10,10,10,0.35)] animate-in fade-in slide-in-from-bottom-2 duration-300"
         >
           <button type="button" onClick={() => openPanel()} className="text-left text-sm text-neutral-600">
             Une question&nbsp;? <b className="whitespace-nowrap font-medium text-neutral-900">Demandez à Milo.</b>
@@ -584,7 +584,7 @@ export default function Milo() {
         onClick={() => (open ? closePanel() : openPanel())}
         onMouseEnter={doBlink}
         className={cn(
-          "group relative grid size-[60px] place-items-center border bg-white shadow-[0_6px_18px_-8px_rgba(10,10,10,0.28)] transition-all duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 max-[719px]:size-14",
+          "lg lg-sm group relative grid size-[60px] place-items-center transition-all duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 max-[719px]:size-14",
           open
             ? "rounded-full border-neutral-200 max-[719px]:pointer-events-none max-[719px]:opacity-0"
             : "rounded-[20px] border-[rgba(4,203,252,0.35)] hover:border-[#04cbfc]",

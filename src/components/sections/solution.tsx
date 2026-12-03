@@ -70,7 +70,7 @@ export default function Services() {
           <motion.article
             key={s.title}
             className={cn(
-              "group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200/70 bg-white p-6 transition-shadow duration-500 hover:shadow-[0_20px_50px_-30px_rgba(10,10,10,0.35)]",
+              "lg group relative flex flex-col overflow-hidden rounded-3xl p-6 transition-transform duration-500 hover:-translate-y-1",
               s.className
             )}
             initial={{ opacity: 0, y: 50 }}
