@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import * as React from "react";
+import { usePathname } from "next/navigation";
 
-import { BridgeLogo } from "@/components/brand";
+import { GIcon } from "@/components/brand";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -13,103 +13,96 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { siteConfig } from "@/lib/config";
+import { NAV, PAGES, type NavGroup } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-/* Trait en dégradé sous la rubrique de la section affichée. */
+/* Menu ordinateur inspiré de Linear : deux rubriques déroulantes (Services, Métiers),
+   chacune en panneau sobre « icône + titre + phrase », puis trois liens directs. */
+
+/* Trait en dégradé sous la rubrique de la section ou de la page affichée. */
 const activeLine =
   "relative after:pointer-events-none after:absolute after:inset-x-4 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand after:opacity-0 after:transition-opacity after:duration-300 data-[current=true]:after:opacity-100";
 
-const sectionOf = (href?: string) => (href && href.includes("#") ? href.split("#")[1] : "");
+const sectionOf = (href: string) => (href.includes("#") ? href.split("#")[1] : "");
 
-export default function NavigationMenuDemo({ active = "" }: { active?: string }) {
+function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
+  return (
+    <div className="w-[560px] p-3">
+      <p className="px-3 pb-2 pt-1 text-xs font-medium text-neutral-400">{group.label}</p>
+      <ul className="grid grid-cols-2 gap-1">
+        {group.items.map((item) => (
+          <li key={item.title}>
+            <NavigationMenuLink asChild>
+              <Link
+                href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                className="group/item flex gap-3 rounded-xl p-3 outline-none transition-colors hover:bg-neutral-100/80 focus-visible:bg-neutral-100/80 aria-[current=page]:bg-neutral-100/80"
+              >
+                <GIcon icon={item.icon} className="mt-0.5 size-5" strokeWidth={2} />
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium text-neutral-950">{item.title}</span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-neutral-500">
+                    {item.description}
+                  </span>
+                </span>
+              </Link>
+            </NavigationMenuLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const direct = [
+  { href: PAGES.agent, label: "Agent commercial" },
+  { href: "/#tarifs", label: "Tarifs" },
+  { href: "/#faq", label: "FAQ" },
+];
+
+export default function DesktopMenu({ active = "" }: { active?: string }) {
+  const pathname = usePathname() || "/";
+  const onHome = pathname === "/";
+  const [services, metiers] = NAV;
+
+  // Services : la section du même nom. Métiers : la section, ou l’une des pages métiers.
+  const groupCurrent = (g: NavGroup) =>
+    g === services
+      ? onHome && active === "services"
+      : (onHome && active === "metiers") || g.items.some((i) => i.href === pathname);
+
   return (
     <NavigationMenu>
       <NavigationMenuList>
-        {siteConfig.header.map((item, index) => (
-          <NavigationMenuItem key={index}>
-            {"trigger" in item && item.trigger ? (
-              <>
-                <NavigationMenuTrigger
-                  data-current={active === sectionOf(item.content.items[0]?.href)}
-                  className={activeLine}
-                >
-                  {item.trigger}
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul
-                    className={cn(
-                      "grid gap-3 p-5",
-                      "main" in item.content && item.content.main
-                        ? "md:w-[420px] lg:w-[540px] lg:grid-cols-[.8fr_1fr]"
-                        : "w-[420px] md:w-[500px] md:grid-cols-2"
-                    )}
-                  >
-                    {"main" in item.content && item.content.main && (
-                      <li className="row-span-3">
-                        <NavigationMenuLink asChild>
-                          <Link
-                            className="flex h-full w-full select-none flex-col justify-end rounded-lg border border-neutral-200 bg-neutral-50 p-5 no-underline outline-none focus:shadow-md"
-                            href={item.content.main.href}
-                          >
-                            <BridgeLogo className="h-9 self-start" gradientId="logo-menu" />
-                            <div className="mb-2 mt-4 text-base font-semibold leading-snug">
-                              {item.content.main.title}
-                            </div>
-                            <p className="text-sm leading-snug text-muted-foreground">
-                              {item.content.main.description}
-                            </p>
-                          </Link>
-                        </NavigationMenuLink>
-                      </li>
-                    )}
-                    {item.content.items.map((subItem, subIndex) => (
-                      <ListItem key={subIndex} href={subItem.href} title={subItem.title}>
-                        {subItem.description}
-                      </ListItem>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </>
-            ) : (
-              <NavigationMenuLink asChild>
-                <Link
-                  href={("href" in item && item.href) || "/"}
-                  data-current={"href" in item && active === sectionOf(item.href)}
-                  className={cn(navigationMenuTriggerStyle(), activeLine)}
-                >
-                  {"label" in item ? item.label : ""}
-                </Link>
-              </NavigationMenuLink>
-            )}
+        {[services, metiers].map((group) => (
+          <NavigationMenuItem key={group.label}>
+            <NavigationMenuTrigger data-current={groupCurrent(group)} className={activeLine}>
+              {group.label}
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <Panel group={group} pathname={pathname} />
+            </NavigationMenuContent>
           </NavigationMenuItem>
         ))}
+        {direct.map((item) => {
+          const current = item.href.startsWith("/#")
+            ? onHome && active === sectionOf(item.href)
+            : pathname === item.href || (onHome && item.href === PAGES.agent && active === "agent");
+          return (
+            <NavigationMenuItem key={item.href}>
+              <NavigationMenuLink asChild>
+                <Link
+                  href={item.href}
+                  data-current={current}
+                  className={cn(navigationMenuTriggerStyle(), activeLine)}
+                >
+                  {item.label}
+                </Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          );
+        })}
       </NavigationMenuList>
     </NavigationMenu>
   );
 }
-
-const ListItem = React.forwardRef<React.ElementRef<"a">, React.ComponentPropsWithoutRef<"a">>(
-  ({ className, title, children, href = "/", ...props }, ref) => {
-    return (
-      <li>
-        <NavigationMenuLink asChild>
-          <Link
-            ref={ref}
-            href={href}
-            className={cn(
-              "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-              className
-            )}
-            {...props}
-          >
-            <div className="text-sm font-medium leading-none">{title}</div>
-            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">{children}</p>
-          </Link>
-        </NavigationMenuLink>
-      </li>
-    );
-  }
-);
-
-ListItem.displayName = "ListItem";

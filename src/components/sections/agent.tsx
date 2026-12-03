@@ -3,6 +3,7 @@ import { Rise } from "@/components/motion-bits";
 import Section, { Eyebrow } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { AgentPipeline } from "@/components/visuals";
+import { PAGES } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -31,15 +32,23 @@ export default function Agent() {
             Mise en place à partir de <strong className="font-semibold">1&nbsp;900&nbsp;€&nbsp;HT</strong>, puis{" "}
             <strong className="font-semibold">290&nbsp;€&nbsp;HT par mois</strong>.
           </p>
-          <Link
-            href="/#contact"
-            className={cn(
-              buttonVariants({ variant: "default" }),
-              "btn-brand mt-8 h-12 rounded-full px-7 text-base font-semibold"
-            )}
-          >
-            Demander une démonstration
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/#contact"
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "btn-brand h-12 rounded-full px-7 text-base font-semibold"
+              )}
+            >
+              Demander une démonstration
+            </Link>
+            <Link
+              href={PAGES.agent}
+              className={cn(buttonVariants({ variant: "outline" }), "lg lg-sm chip-brand h-12 rounded-full px-6 text-base")}
+            >
+              En savoir plus
+            </Link>
+          </div>
           <ol className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {steps.map((s, i) => (
               <li key={s.n}>

@@ -2,7 +2,9 @@ import { GIcon } from "@/components/brand";
 import Features from "@/components/features-horizontal";
 import Section from "@/components/section";
 import { TradePanel } from "@/components/visuals";
-import { Car, HardHat, House, Scale } from "lucide-react";
+import { METIER_LINKS } from "@/lib/nav";
+import { ArrowRight, Car, HardHat, House, Scale } from "lucide-react";
+import Link from "next/link";
 
 const data = [
   {
@@ -75,7 +77,20 @@ export default function Metiers() {
   return (
     <Section id="metiers" title="Métiers" subtitle={["À chaque métier,", "ses automatisations"]}>
       <Features collapseDelay={6000} data={data} />
-      <p className="mt-10 text-center text-neutral-600">
+      <ul className="mt-10 flex flex-wrap justify-center gap-2">
+        {METIER_LINKS.map((m) => (
+          <li key={m.href}>
+            <Link
+              href={m.href}
+              className="lg lg-sm chip-brand group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium"
+            >
+              {m.title}
+              <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-center text-neutral-600">
         Nous travaillons aussi avec le commerce en ligne et les écoles privées.
       </p>
     </Section>

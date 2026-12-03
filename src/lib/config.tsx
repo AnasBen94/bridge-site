@@ -1,5 +1,7 @@
 // Contenu du site Bridge : un seul endroit pour les textes, liens et prix.
 
+import { PAGES } from "@/lib/nav";
+
 export const BLUR_FADE_DELAY = 0.15;
 
 export const AUDIT_URL = "https://meetings-eu1.hubspot.com/anas-ben-abdallah";
@@ -31,67 +33,6 @@ export const siteConfig = {
     company: "Bridge SASU",
     rcs: "RCS Créteil 107 183 667",
   },
-
-  header: [
-    {
-      trigger: "Services",
-      content: {
-        main: {
-          title: "Des automatisations taillées pour vous",
-          description:
-            "Nous commençons par ce qui vous prend le plus de temps. Le reste suit quand vous êtes prêt.",
-          href: "/#services",
-        },
-        items: [
-          {
-            href: "/#services",
-            title: "Demandes → CRM",
-            description: "Chaque demande du site devient une fiche client.",
-          },
-          {
-            href: "/#services",
-            title: "Devis préparés",
-            description: "L’IA rédige le devis à partir de vos tarifs.",
-          },
-          {
-            href: "/#services",
-            title: "Assistant clients",
-            description: "Il répond sur votre site, par e-mail ou sur WhatsApp.",
-          },
-        ],
-      },
-    },
-    {
-      trigger: "Métiers",
-      content: {
-        items: [
-          {
-            href: "/#metiers",
-            title: "Agences immobilières",
-            description: "Demandes de visite, acquéreurs, propriétaires.",
-          },
-          {
-            href: "/#metiers",
-            title: "Auto-écoles",
-            description: "Inscriptions, leçons reprogrammées, pièces.",
-          },
-          {
-            href: "/#metiers",
-            title: "Artisans et BTP",
-            description: "Devis, relances, factures de fin de chantier.",
-          },
-          {
-            href: "/#metiers",
-            title: "Cabinets",
-            description: "Comptables et avocats : pièces, e-mails, échéances.",
-          },
-        ],
-      },
-    },
-    { href: "/#agent", label: "Agent commercial" },
-    { href: "/#tarifs", label: "Tarifs" },
-    { href: "/#faq", label: "FAQ" },
-  ],
 
   // Prix hors taxes, « à partir de ».
   pricing: [
@@ -211,17 +152,17 @@ export const siteConfig = {
       links: [
         { href: "/#services", text: "Automatisations" },
         { href: "/#services", text: "Assistant IA" },
-        { href: "/#agent", text: "Agent commercial IA" },
+        { href: PAGES.agent, text: "Agent commercial IA" },
         { href: "/#tarifs", text: "Tarifs" },
       ],
     },
     {
       title: "Métiers",
       links: [
-        { href: "/#metiers", text: "Agences immobilières" },
-        { href: "/#metiers", text: "Auto-écoles" },
-        { href: "/#metiers", text: "Artisans et BTP" },
-        { href: "/#metiers", text: "Cabinets" },
+        { href: PAGES.immobilier, text: "Agences immobilières" },
+        { href: PAGES.artisans, text: "Artisans et BTP" },
+        { href: PAGES.autoEcole, text: "Auto-écoles" },
+        { href: PAGES.comptable, text: "Cabinets comptables" },
       ],
     },
     {
