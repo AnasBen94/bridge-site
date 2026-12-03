@@ -2,7 +2,8 @@
    Animé en douceur : la caméra dérive lentement et une seconde couche, retournée, passe en fondu
    par-dessus, ce qui fait glisser les couleurs comme un nuage. Rien ne bouge si l’animation est réduite. */
 
-const SRC = "/assets/img/bg-degrade";
+// Nouveau nom à chaque changement d’image : /assets est mis en cache un an par les navigateurs.
+const SRC = "/assets/img/bg-bridge-v1";
 
 export default function SiteBackground() {
   const srcSet = `${SRC}-960.webp 960w, ${SRC}-1600.webp 1600w`;
