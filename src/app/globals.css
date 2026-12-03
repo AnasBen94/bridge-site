@@ -310,23 +310,6 @@ a:hover > .lg {
     0 24px 60px -30px rgba(4, 203, 252, 0.55);
 }
 
-/* Icônes « en verre », sans pastille : trait en dégradé Bridge + reflet blanc fin + lueur. */
-.glass-glyph {
-  position: relative;
-  display: inline-grid;
-  flex-shrink: 0;
-  filter: drop-shadow(0 2px 3px rgba(4, 170, 215, 0.35));
-}
-.glass-glyph > svg {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: 100%;
-}
-.glass-glyph-shine {
-  opacity: 0.8;
-  transform: translate(-2.5%, -3.5%);
-}
-
 /* Fond du site : blanc dominant, touches de dégradé bleu Bridge, vagues translucides. */
 .bg-site {
   background: #ffffff;
