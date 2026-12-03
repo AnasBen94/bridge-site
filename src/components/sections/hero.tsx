@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 
 import { BorderBeam } from "@/components/magicui/border-beam";
+import WaveBackdrop from "@/components/wave-backdrop";
 import { buttonVariants } from "@/components/ui/button";
 import { HeroDashboard } from "@/components/visuals";
 import { siteConfig } from "@/lib/config";
@@ -105,18 +106,14 @@ function HeroCTA() {
 function HeroImage() {
   return (
     <motion.div
-      className="relative isolate mx-auto mt-14 flex w-full max-w-5xl items-center justify-center"
+      className="relative isolate mx-auto mt-20 flex w-full max-w-5xl items-center justify-center sm:mt-24"
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.1, duration: 1, ease }}
     >
-      {/* Dégradé cyan → menthe juste sous le cadre en verre : il ressort flouté tout autour de la fenêtre. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 bottom-[22%] top-3 -z-10 rounded-[40px] opacity-60 blur-[26px] sm:inset-x-8"
-        style={{ background: "linear-gradient(90deg, #04cbfc, #86fba6)" }}
-      />
-      <div className="glass window-lift relative w-full rounded-[22px] p-2.5 sm:rounded-[30px] sm:p-4">
+      {/* Vagues animées derrière, verre dépoli par-dessus. */}
+      <WaveBackdrop className="-inset-x-4 -top-8 bottom-[14%] -z-10 sm:-inset-x-10 sm:-top-12 sm:rounded-[44px] lg:-inset-x-20" />
+      <div className="glass window-lift relative w-full rounded-[22px] p-3 sm:rounded-[32px] sm:p-5">
         <div className="relative rounded-xl">
           <HeroDashboard />
           <BorderBeam size={260} duration={14} delay={2} borderWidth={1.5} colorFrom="#04cbfc" colorTo="#86fba6" />
