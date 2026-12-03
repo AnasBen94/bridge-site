@@ -1,6 +1,6 @@
 "use client";
 
-import Section, { G } from "@/components/section";
+import Section from "@/components/section";
 import {
   MiniAgenda,
   MiniAssistant,
@@ -62,7 +62,7 @@ export default function Services() {
     <Section
       id="services"
       title="Services"
-      subtitle={["Des automatisations", <G key="g">taillées pour vous</G>]}
+      subtitle={["Des automatisations", "taillées pour vous"]}
       description="Inutile de tout automatiser d’un coup. Nous commençons par ce qui vous prend le plus de temps, et le reste suit quand vous êtes prêt."
       className="bg-neutral-100/70"
     >
@@ -79,8 +79,7 @@ export default function Services() {
             transition={{ duration: 0.5, type: "spring", stiffness: 100, damping: 30, delay: index * 0.08 }}
             viewport={{ once: true }}
           >
-            <p className="text-xs font-semibold text-neutral-500">{s.tag}</p>
-            <h3 className="mt-2 text-xl font-semibold">{s.title}</h3>
+            <h3 className="text-xl font-semibold">{s.title}</h3>
             <p className="mt-2 leading-7 text-neutral-600">{s.description}</p>
             <div className="mt-6 flex flex-1 items-end">
               <div className="w-full select-none transition-transform duration-300 group-hover:-translate-y-1.5">

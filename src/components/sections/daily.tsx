@@ -1,60 +1,131 @@
 "use client";
 
-import { AgentStar } from "@/components/brand";
-import BlurFade from "@/components/magicui/blur-fade";
-import Section, { G } from "@/components/section";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+/* Au quotidien : un iPhone récent (Dynamic Island) où les messages de l’agent commercial
+   arrivent un par un sur l’écran verrouillé. Exemples de messages, pas des témoignages. */
 
-/* Exemples de messages de l’agent commercial IA (pas des témoignages). */
+import Section from "@/components/section";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+
 const messages = [
-  { time: "07:58", text: "Bonjour Sophie, trois prospects ont répondu cette nuit." },
-  { time: "18:30", text: "Votre agenda de demain : deux visites, un appel. Tout est confirmé." },
-  { time: "11:12", text: "Le compte rendu du rendez-vous Martin est prêt. Je l’envoie ?" },
-  { time: "09:00", text: "Relance envoyée aux douze contacts sans réponse." },
-  { time: "14:25", text: "Devis n° 0142 préparé à partir de votre modèle." },
-  { time: "16:03", text: "Acompte reçu : la facture est marquée réglée." },
+  "Bonjour Sophie, trois prospects ont répondu cette nuit.",
+  "Votre agenda de demain : deux visites, un appel. Tout est confirmé.",
+  "Le compte rendu du rendez-vous Martin est prêt. Je l’envoie ?",
+  "Relance envoyée aux douze contacts sans réponse.",
+  "Devis n° 0142 préparé à partir de votre modèle.",
+  "Acompte reçu : la facture est marquée réglée.",
 ];
+const AGO = ["maintenant", "il y a 4 min", "il y a 12 min", "il y a 25 min"];
+const ease = [0.16, 1, 0.3, 1] as const;
+
+function StatusBar() {
+  return (
+    <div className="flex items-center justify-between px-7 pt-[14px] text-[13px] font-semibold text-white">
+      <span>9:41</span>
+      <span className="flex items-center gap-1.5" aria-hidden="true">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+          <rect x="0" y="7" width="3" height="4" rx="1" />
+          <rect x="4.5" y="5" width="3" height="6" rx="1" />
+          <rect x="9" y="2.5" width="3" height="8.5" rx="1" />
+          <rect x="13.5" y="0" width="3" height="11" rx="1" />
+        </svg>
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+          <path d="M7.5 2.2c2.2 0 4.2.9 5.7 2.3l1.1-1.1A9.6 9.6 0 0 0 7.5.6 9.6 9.6 0 0 0 .7 3.4l1.1 1.1a8 8 0 0 1 5.7-2.3Zm0 3.2c1.3 0 2.5.5 3.4 1.4l1.1-1.1a6.4 6.4 0 0 0-9 0l1.1 1.1c.9-.9 2.1-1.4 3.4-1.4Zm0 3.2c-.4 0-.8.2-1.1.5l1.1 1.1 1.1-1.1c-.3-.3-.7-.5-1.1-.5Z" />
+        </svg>
+        <span className="relative flex h-[11px] w-[23px] items-center rounded-[3px] border border-white/60 p-[1.5px]">
+          <span className="h-full w-[75%] rounded-[1.5px] bg-white" />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function Phone({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative mx-auto w-[300px] sm:w-[320px]">
+      {/* boutons latéraux */}
+      <span className="absolute -left-[3px] top-[120px] h-8 w-[3px] rounded-l bg-neutral-700" />
+      <span className="absolute -left-[3px] top-[170px] h-14 w-[3px] rounded-l bg-neutral-700" />
+      <span className="absolute -right-[3px] top-[180px] h-20 w-[3px] rounded-r bg-neutral-700" />
+      <div className="rounded-[56px] bg-neutral-900 p-[11px] shadow-[0_40px_90px_-30px_rgba(4,40,60,0.55)] ring-1 ring-neutral-700">
+        <div
+          className="relative aspect-[9/19.5] overflow-hidden rounded-[46px]"
+          style={{
+            background:
+              "radial-gradient(120% 70% at 15% 0%, rgba(4,203,252,0.55), transparent 60%), radial-gradient(110% 60% at 100% 100%, rgba(134,251,166,0.45), transparent 62%), #04141b",
+          }}
+        >
+          <span className="absolute left-1/2 top-[11px] z-10 h-[30px] w-[100px] -translate-x-1/2 rounded-full bg-black" />
+          <StatusBar />
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Daily() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const inView = useInView(ref, { amount: 0.4 });
+  const [count, setCount] = useState(reduce ? 4 : 1);
+
+  useEffect(() => {
+    if (reduce || !inView) return;
+    const t = setInterval(() => setCount((c) => c + 1), 2600);
+    return () => clearInterval(t);
+  }, [reduce, inView]);
+
+  // Les plus récents en haut : on affiche les 4 derniers arrivés.
+  const shown = Array.from({ length: Math.min(4, count) }, (_, i) => {
+    const n = count - 1 - i;
+    return { key: n, text: messages[n % messages.length], ago: AGO[i] };
+  });
+
   return (
     <Section
       id="au-quotidien"
       title="Au quotidien"
-      subtitle={["Il vous tient", <G key="g">au courant</G>]}
+      subtitle="Il vous tient au courant"
       description="Réponses de prospects, comptes rendus, devis, paiements : vous recevez l’essentiel au bon moment, sans rien chercher."
     >
-      <Carousel opts={{ align: "start", loop: true }} className="mt-12">
-        <div className="relative mx-auto max-w-6xl">
-          <CarouselContent>
-            {messages.map((m, index) => (
-              <CarouselItem key={m.time} className="basis-[85%] pb-10 pt-1 sm:basis-1/2 lg:basis-1/3">
-                <BlurFade delay={0.08 * (index % 3)} inView>
-                  <figure className="h-full rounded-2xl border border-neutral-200 bg-white p-5 shadow-[0_18px_40px_-28px_rgba(10,10,10,0.3)]">
-                    <figcaption className="flex items-center justify-between text-xs text-neutral-500">
-                      <span className="flex items-center gap-2 font-medium text-neutral-700">
-                        <AgentStar className="size-5" />
-                        Agent commercial
-                      </span>
-                      <span className="tabular-nums">{m.time}</span>
-                    </figcaption>
-                    <p className="mt-4 text-lg font-medium leading-snug text-neutral-900">{m.text}</p>
-                  </figure>
-                </BlurFade>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </div>
-        <div className="mt-2 flex justify-center gap-3">
-          <CarouselPrevious className="static translate-y-0" />
-          <CarouselNext className="static translate-y-0" />
-        </div>
-      </Carousel>
+      <div ref={ref} className="relative isolate mt-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[90px]"
+          style={{ background: "conic-gradient(from 90deg, #04cbfc, #86fba6, #04cbfc)" }}
+        />
+        <Phone>
+          <div className="mt-8 text-center text-white">
+            <p className="text-sm font-medium text-white/80">Jeudi</p>
+            <p className="text-[64px] font-semibold leading-none tracking-tight">9:41</p>
+          </div>
+          <ul className="absolute inset-x-3 top-[190px] space-y-2" aria-live="polite">
+            <AnimatePresence initial={false}>
+              {shown.map((m, i) => (
+                <motion.li
+                  key={m.key}
+                  layout={!reduce}
+                  initial={{ opacity: 0, y: -24, scale: 0.96 }}
+                  animate={{ opacity: i === 3 ? 0.55 : 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.55, ease }}
+                  className="rounded-[20px] bg-white/[0.16] px-3.5 py-3 text-white backdrop-blur-xl"
+                >
+                  <div className="flex items-center gap-2 text-[11px] text-white/75">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/assets/img/favicon.svg" alt="" width={20} height={20} className="size-5 rounded-[6px]" />
+                    <span className="font-semibold text-white/90">Agent commercial</span>
+                    <span className="ml-auto">{m.ago}</span>
+                  </div>
+                  <p className="mt-1.5 text-[14px] font-medium leading-snug">{m.text}</p>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+          <span className="absolute bottom-2.5 left-1/2 h-[5px] w-[120px] -translate-x-1/2 rounded-full bg-white/80" />
+        </Phone>
+      </div>
     </Section>
   );
 }

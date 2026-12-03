@@ -1,10 +1,9 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { Rise } from "@/components/motion-bits";
-import Section, { Eyebrow, G } from "@/components/section";
+import Section, { Eyebrow } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { AgentPipeline } from "@/components/visuals";
 import { cn } from "@/lib/utils";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 const steps = [
@@ -21,7 +20,7 @@ export default function Agent() {
         <div>
           <Eyebrow>Agent commercial IA</Eyebrow>
           <Rise
-            lines={["Du premier e\u2011mail", <G key="g">à la facture</G>]}
+            lines={["Du premier e\u2011mail", "à la facture"]}
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">
@@ -40,7 +39,6 @@ export default function Agent() {
             )}
           >
             Demander une démonstration
-            <ArrowRight className="size-4" />
           </Link>
           <ol className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {steps.map((s, i) => (

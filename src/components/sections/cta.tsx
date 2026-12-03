@@ -5,7 +5,6 @@ import { Eyebrow } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
-import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 
 export default function CtaSection() {
@@ -32,7 +31,6 @@ export default function CtaSection() {
               )}
             >
               Réserver mon audit offert
-              <ArrowRight className="size-4" />
             </a>
           </div>
           <p className="mt-6 text-sm text-neutral-600">
