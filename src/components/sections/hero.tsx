@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 
+import Bubbles, { type Bubble as BubbleItem } from "@/components/bubbles";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { buttonVariants } from "@/components/ui/button";
 import { HeroDashboard } from "@/components/visuals";
@@ -10,6 +11,24 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+
+/* Bulles autour du titre et de l’aperçu, surtout sur les côtés. */
+const HERO_BUBBLES: BubbleItem[] = [
+  { x: 7, y: 14, s: 92 },
+  { x: 15, y: 33, s: 44, desk: true },
+  { x: 5, y: 50, s: 128 },
+  { x: 17, y: 66, s: 34, desk: true },
+  { x: 9, y: 83, s: 74 },
+  { x: 91, y: 12, s: 66 },
+  { x: 84, y: 30, s: 112, desk: true },
+  { x: 95, y: 48, s: 40 },
+  { x: 88, y: 66, s: 86, desk: true },
+  { x: 80, y: 85, s: 32, desk: true },
+  { x: 29, y: 7, s: 28, desk: true },
+  { x: 70, y: 9, s: 42, desk: true },
+  { x: 25, y: 50, s: 22, desk: true },
+  { x: 75, y: 54, s: 26, desk: true },
+];
 
 function HeroPill() {
   return (
@@ -109,11 +128,6 @@ function HeroImage() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.1, duration: 1, ease }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(1100px,130vw)] rounded-full opacity-[0.22] blur-[100px] will-change-transform motion-safe:animate-[halo-spin_24s_linear_infinite] motion-reduce:-translate-x-1/2 motion-reduce:-translate-y-1/2"
-        style={{ background: "conic-gradient(from 0deg, #04cbfc, #86fba6, #04cbfc, #86fba6, #04cbfc)" }}
-      />
       <div className="window-lift relative w-full rounded-xl">
         <HeroDashboard />
         <BorderBeam size={260} duration={14} delay={2} borderWidth={1.5} colorFrom="#04cbfc" colorTo="#86fba6" />
@@ -124,7 +138,8 @@ function HeroImage() {
 
 export default function Hero() {
   return (
-    <section id="hero" aria-label="Accueil" className="overflow-x-clip">
+    <section id="hero" aria-label="Accueil" className="relative isolate overflow-x-clip">
+      <Bubbles items={HERO_BUBBLES} className="-z-10" />
       <div className="relative flex w-full flex-col items-center justify-start px-4 pt-16 sm:px-6 sm:pt-20 md:pt-24 lg:px-8">
         <HeroPill />
         <HeroTitles />
