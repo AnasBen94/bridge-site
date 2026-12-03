@@ -41,7 +41,7 @@ export default function Tools() {
         <div className="flex justify-center">
           <Eyebrow>18+ outils déjà reliés</Eyebrow>
         </div>
-        <div className="relative mt-6">
+        <div className="relative mt-6 [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]">
           <Marquee className="max-w-full [--duration:45s]" pauseOnHover>
             {tools.map((tool) => (
               <span
@@ -53,8 +53,6 @@ export default function Tools() {
               </span>
             ))}
           </Marquee>
-          <div className="pointer-events-none absolute inset-y-0 left-0 h-full w-1/4 bg-gradient-to-r from-background" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 h-full w-1/4 bg-gradient-to-l from-background" />
         </div>
       </div>
     </section>

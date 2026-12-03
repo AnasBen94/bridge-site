@@ -32,7 +32,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-background/75 py-2 backdrop-blur-md">
+    <header className="sticky top-0 z-50 bg-white/65 py-2 backdrop-blur-xl">
       <div className="container mx-auto flex items-center justify-between">
         <Link
           href="/"

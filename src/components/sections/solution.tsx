@@ -64,7 +64,6 @@ export default function Services() {
       title="Services"
       subtitle={["Des automatisations", "taillées pour vous"]}
       description="Inutile de tout automatiser d’un coup. Nous commençons par ce qui vous prend le plus de temps, et le reste suit quand vous êtes prêt."
-      className="bg-neutral-100/70"
     >
       <div className="mx-auto mt-14 grid max-w-sm grid-cols-1 gap-5 md:max-w-6xl md:grid-cols-3">
         {services.map((s, index) => (
