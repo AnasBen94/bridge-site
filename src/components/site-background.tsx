@@ -1,4 +1,4 @@
-/* Fond de tout le site : le dégradé pastel (rose, pêche, jaune, lavande), fixe derrière la page.
+/* Fond de tout le site : dégradé doux aux couleurs de Bridge (cyan, menthe) sur blanc dominant, fixe derrière la page.
    Animé en douceur : la caméra dérive lentement et une seconde couche, retournée, passe en fondu
    par-dessus, ce qui fait glisser les couleurs comme un nuage. Rien ne bouge si l’animation est réduite. */
 
