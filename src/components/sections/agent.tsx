@@ -44,7 +44,7 @@ export default function Agent() {
             {steps.map((s, i) => (
               <li key={s.n}>
                 <BlurFade delay={0.1 + i * 0.1} inView className="border-t border-neutral-300 pt-4">
-                  <p className="text-brand text-lg font-bold tabular-nums">{s.n}</p>
+                  <p className="text-brand w-fit text-lg font-bold tabular-nums">{s.n}</p>
                   <p className="mt-1 font-semibold">{s.title}</p>
                   <p className="text-sm leading-6 text-neutral-600">{s.text}</p>
                 </BlurFade>
