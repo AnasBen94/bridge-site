@@ -256,37 +256,89 @@
   filter: drop-shadow(0 1px 1.5px rgba(0, 90, 130, 0.45));
 }
 
-/* Fond du site : dégradé pastel animé (dérive lente + couche retournée en fondu). */
+/* Fond du site : blanc dominant, touches de dégradé bleu Bridge, vagues translucides. */
 .bg-site {
-  background: #f2fcfe;
+  background: #ffffff;
 }
-.bg-site img {
+.bg-site-tint {
   position: absolute;
-  inset: -12%;
-  width: 124%;
-  height: 124%;
-  max-width: none;
-  object-fit: cover;
-  will-change: transform, opacity;
+  border-radius: 9999px;
+  will-change: transform;
 }
-.bg-site-a {
-  animation: site-a 30s ease-in-out infinite alternate;
+.bg-site-tint-l {
+  left: -28%;
+  top: 30%;
+  width: 70%;
+  height: 85%;
+  background: radial-gradient(closest-side, rgba(4, 203, 252, 0.42), rgba(4, 203, 252, 0.14) 55%, rgba(4, 203, 252, 0));
+  animation: tint-l 26s ease-in-out infinite alternate;
 }
-.bg-site-b {
-  opacity: 0;
-  animation: site-b 22s ease-in-out infinite alternate;
+.bg-site-tint-tr {
+  right: -22%;
+  top: -35%;
+  width: 62%;
+  height: 80%;
+  background: radial-gradient(closest-side, rgba(4, 203, 252, 0.34), rgba(134, 251, 166, 0.2) 55%, rgba(134, 251, 166, 0));
+  animation: tint-tr 30s ease-in-out infinite alternate;
 }
-@keyframes site-a {
-  from { transform: scale(1) translate3d(-3%, -2%, 0) rotate(-3deg); }
-  to { transform: scale(1.12) translate3d(3%, 2.5%, 0) rotate(4deg); }
+.bg-site-tint-br {
+  right: -18%;
+  bottom: -38%;
+  width: 66%;
+  height: 85%;
+  background: radial-gradient(closest-side, rgba(134, 251, 166, 0.34), rgba(4, 203, 252, 0.2) 50%, rgba(4, 203, 252, 0));
+  animation: tint-br 24s ease-in-out infinite alternate;
 }
-@keyframes site-b {
-  from { opacity: 0; transform: scale(-1.15, -1.15) translate3d(4%, 3%, 0) rotate(6deg); }
-  to { opacity: 0.5; transform: scale(-1.05, -1.05) translate3d(-3%, -2%, 0) rotate(-4deg); }
+.bg-site-wave {
+  position: absolute;
+  left: -8%;
+  top: -8%;
+  width: 116%;
+  height: 116%;
+  will-change: transform;
+}
+.bg-site-wave path {
+  fill: rgba(255, 255, 255, 0.5);
+  stroke: rgba(4, 203, 252, 0.08);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.bg-site-wave-a {
+  animation: wave-a 22s ease-in-out infinite alternate;
+}
+.bg-site-wave-b {
+  animation: wave-b 18s ease-in-out infinite alternate;
+}
+.bg-site-wave-c {
+  animation: wave-c 26s ease-in-out infinite alternate;
+}
+@keyframes tint-l {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(12%, -10%, 0) scale(1.15); }
+}
+@keyframes tint-tr {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-14%, 12%, 0) scale(1.2); }
+}
+@keyframes tint-br {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to { transform: translate3d(-12%, -10%, 0) scale(0.95); }
+}
+@keyframes wave-a {
+  from { transform: translate3d(-3%, 2%, 0) rotate(-2deg); }
+  to { transform: translate3d(3%, -3%, 0) rotate(2deg) scale(1.04); }
+}
+@keyframes wave-b {
+  from { transform: translate3d(3%, -2%, 0) rotate(3deg); }
+  to { transform: translate3d(-4%, 3%, 0) rotate(-3deg) scale(1.06); }
+}
+@keyframes wave-c {
+  from { transform: translate3d(2%, 3%, 0); }
+  to { transform: translate3d(-4%, -2%, 0) scale(1.05); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bg-site-a,
-  .bg-site-b {
+  .bg-site-tint,
+  .bg-site-wave {
     animation: none;
   }
 }
