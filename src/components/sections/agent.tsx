@@ -1,5 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
-import Section from "@/components/section";
+import { Rise } from "@/components/motion-bits";
+import Section, { Eyebrow, G } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { AgentPipeline } from "@/components/visuals";
 import { cn } from "@/lib/utils";
@@ -18,12 +19,11 @@ export default function Agent() {
     <Section id="agent" className="bg-neutral-100/70">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
-            Agent commercial IA
-          </p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-            Du premier e&#8209;mail à la facture
-          </h2>
+          <Eyebrow>Agent commercial IA</Eyebrow>
+          <Rise
+            lines={["Du premier e\u2011mail", <G key="g">à la facture</G>]}
+            className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
+          />
           <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">
             Il cherche des entreprises dans vos secteurs, leur écrit, les relance, puis rédige vos comptes rendus, vos
             devis et vos factures à partir de vos modèles.
@@ -46,7 +46,7 @@ export default function Agent() {
             {steps.map((s, i) => (
               <li key={s.n}>
                 <BlurFade delay={0.1 + i * 0.1} inView className="border-t border-neutral-300 pt-4">
-                  <p className="font-mono text-xs text-neutral-500">{s.n}</p>
+                  <p className="text-brand text-lg font-bold tabular-nums">{s.n}</p>
                   <p className="mt-1 font-semibold">{s.title}</p>
                   <p className="text-sm leading-6 text-neutral-600">{s.text}</p>
                 </BlurFade>

@@ -1,5 +1,6 @@
 import { N8N_PATH } from "@/components/brand";
 import Marquee from "@/components/magicui/marquee";
+import { Eyebrow } from "@/components/section";
 import type { IconType } from "react-icons";
 import {
   SiGmail,
@@ -37,9 +38,9 @@ export default function Tools() {
   return (
     <section id="outils" aria-label="Outils reliés">
       <div className="container mx-auto px-4 py-12 md:px-8">
-        <p className="text-center font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
-          18+ outils déjà reliés
-        </p>
+        <div className="flex justify-center">
+          <Eyebrow>18+ outils déjà reliés</Eyebrow>
+        </div>
         <div className="relative mt-6">
           <Marquee className="max-w-full [--duration:45s]" pauseOnHover>
             {tools.map((tool) => (

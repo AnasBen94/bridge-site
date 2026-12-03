@@ -11,9 +11,21 @@ import { useEffect, useState } from "react";
 
 export default function Header() {
   const [addBorder, setAddBorder] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const handleScroll = () => setAddBorder(window.scrollY > 20);
+    // Lien actif selon la section affichée (comme la version précédente)
+    const ids = ["services", "metiers", "agent", "tarifs", "faq", "contact"];
+    const handleScroll = () => {
+      setAddBorder(window.scrollY > 20);
+      const y = window.scrollY + 140;
+      let current = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      }
+      setActive(current);
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -33,12 +45,13 @@ export default function Header() {
         <div className="hidden lg:block">
           <div className="flex items-center">
             <nav aria-label="Navigation principale" className="mr-8">
-              <Menu />
+              <Menu active={active} />
             </nav>
             <div className="flex gap-2">
               <Link
                 href="/#contact"
-                className={cn(buttonVariants({ variant: "outline" }), "h-10 rounded-full px-5")}
+                data-active={active === "contact"}
+                className={cn(buttonVariants({ variant: "outline" }), "chip-brand h-10 rounded-full px-5")}
               >
                 Contact
               </Link>

@@ -1,6 +1,6 @@
 import { GIcon } from "@/components/brand";
 import BlurFade from "@/components/magicui/blur-fade";
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import { Card, CardContent } from "@/components/ui/card";
 import { BellRing, Copy, FileClock } from "lucide-react";
 import Link from "next/link";
@@ -31,8 +31,11 @@ export default function Problem() {
     <Section
       id="pourquoi"
       title="Pourquoi Bridge"
-      subtitle="Relances oubliées, devis qui traînent, infos recopiées partout."
-      description="Bridge les automatise, dans vos outils actuels. Plus l’activité grandit, plus ces tâches vous prennent de temps."
+      subtitle={[
+        "Relances oubliées, devis qui traînent, infos recopiées partout.",
+        <G key="g">Bridge les automatise, dans vos outils actuels.</G>,
+      ]}
+      description="Plus l’activité grandit, plus ces tâches vous prennent de temps."
     >
       <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
         {problems.map((problem, index) => (

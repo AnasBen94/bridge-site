@@ -2,7 +2,7 @@
 
 import { AgentStar } from "@/components/brand";
 import BlurFade from "@/components/magicui/blur-fade";
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import {
   Carousel,
   CarouselContent,
@@ -26,7 +26,7 @@ export default function Daily() {
     <Section
       id="au-quotidien"
       title="Au quotidien"
-      subtitle="Il vous tient au courant"
+      subtitle={["Il vous tient", <G key="g">au courant</G>]}
       description="Réponses de prospects, comptes rendus, devis, paiements : vous recevez l’essentiel au bon moment, sans rien chercher."
     >
       <Carousel opts={{ align: "start", loop: true }} className="mt-12">
