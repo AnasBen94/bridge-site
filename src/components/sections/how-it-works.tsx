@@ -3,6 +3,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { CountUp } from "@/components/motion-bits";
 import Section from "@/components/section";
 import { StepAppointment, StepNewRequest, StepQuestions, StepQuote } from "@/components/visuals";
+import { PAGES } from "@/lib/nav";
 import Link from "next/link";
 
 const data = [
@@ -32,7 +33,12 @@ const data = [
   },
 ];
 
-const trades = ["Auto-écoles", "Agences immobilières", "Artisans et BTP", "Cabinets"];
+const trades = [
+  { label: "Auto-écoles", href: PAGES.autoEcole },
+  { label: "Agences immobilières", href: PAGES.immobilier },
+  { label: "Artisans et BTP", href: PAGES.artisans },
+  { label: "Cabinets comptables", href: PAGES.comptable },
+];
 
 export default function HowItWorks() {
   return (
@@ -55,12 +61,12 @@ export default function HowItWorks() {
             <p className="mt-4 font-medium">Et pour votre métier&nbsp;?</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {trades.map((t) => (
-                <li key={t}>
+                <li key={t.href}>
                   <Link
-                    href="/#metiers"
+                    href={t.href}
                     className="lg lg-sm chip-brand inline-block rounded-full px-3.5 py-1.5 text-sm font-medium"
                   >
-                    {t}
+                    {t.label}
                   </Link>
                 </li>
               ))}
