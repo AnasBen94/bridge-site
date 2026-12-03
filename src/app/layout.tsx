@@ -1,4 +1,4 @@
-import RibbonBackground from "@/components/ribbon-background";
+import SiteBackground from "@/components/site-background";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
@@ -68,7 +68,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className="min-h-screen w-full overflow-x-clip font-sans antialiased">
-        <RibbonBackground />
+        <SiteBackground />
         <BrandDefs />
         <a
           href="#contenu"
