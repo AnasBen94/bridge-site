@@ -35,6 +35,10 @@ const ERRORS: Record<string, string> = {
 };
 const OPEN_EVENT = "milo:open";
 
+/* Regard de Milo : décalage x, y (unités du dessin 100 × 100), inclinaison en degrés, échelle. */
+type Eyes = [number, number, number, number];
+const CENTER: Eyes = [0, 0, 0, 1];
+
 type HistoryEntry = { role: "user" | "assistant"; content: string; sig?: string };
 type Bubble = {
   id: number;
@@ -116,7 +120,7 @@ export default function Milo() {
   const [input, setInput] = useState("");
   const [nudge, setNudge] = useState(false);
   const [blink, setBlink] = useState(false);
-  const [eyes, setEyes] = useState<[number, number]>([0, 0]);
+  const [eyes, setEyes] = useState<Eyes>(CENTER);
 
   const history = useRef<HistoryEntry[]>([]);
   const started = useRef(false);
@@ -287,35 +291,73 @@ export default function Milo() {
     const first = setTimeout(doBlink, 600);
     if (reduce) return () => clearTimeout(first);
 
+    // Milo regarde partout : ses yeux filent vers les bords de son corps (haut, bas, côtés),
+    // en penchant un peu, et suivent la souris quand elle bouge. Au repos pendant la conversation.
+    const spots: Eyes[] = [
+      [-15, -11, -8, 0.94], // en haut à gauche
+      [14, -10, 10, 0.94], // en haut à droite
+      [-16, 2, -4, 0.95], // tout à gauche
+      [16, 3, 4, 0.95], // tout à droite
+      [0, 15, 0, 0.94], // en bas
+      [-11, 13, -6, 0.94], // en bas à gauche
+      [11, 13, 6, 0.94], // en bas à droite
+      [0, -13, 0, 0.95], // en haut
+      [6, -4, 14, 1], // tête penchée
+      [-6, -3, -14, 1], // tête penchée de l’autre côté
+    ];
+    let lastSpot = -1;
     let lastPointer = 0;
+    let raf = 0;
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") lastPointer = Date.now();
+      if (e.pointerType !== "mouse" || openRef.current) return;
+      lastPointer = Date.now();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = launchRef.current?.getBoundingClientRect();
+        if (!r) return;
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const dist = Math.hypot(dx, dy) || 1;
+        const f = Math.min(1, dist / 380);
+        setEyes([(dx / dist) * 16 * f, (dy / dist) * 14 * f, Math.max(-10, Math.min(10, dx / 50)), 1 - 0.06 * f]);
+      });
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
-    // Milo regarde sur les côtés et cligne des yeux, sauf quand la conversation est ouverte.
-    const spots: [number, number][] = [[-4.5, 0], [4.5, 0], [-3.5, -2.5], [3.5, -2.5], [0, -3], [-4, 2], [4, 2]];
     let timer: ReturnType<typeof setTimeout>;
     const step = () => {
-      const wait = 1400 + Math.random() * 2000;
-      const idle = !openRef.current && !document.hidden && Date.now() - lastPointer > 2500;
-      if (idle) {
+      const wait = 800 + Math.random() * 1300;
+      const idle = !openRef.current && !document.hidden && Date.now() - lastPointer > 2000;
+      if (openRef.current) setEyes(CENTER);
+      else if (idle) {
         const r = Math.random();
-        if (r < 0.25) {
+        if (r < 0.15) {
+          setEyes(CENTER);
           doBlink();
-          if (Math.random() < 0.3) setTimeout(doBlink, 420);
         } else {
-          setEyes(spots[Math.floor(Math.random() * spots.length)]);
-          if (Math.random() < 0.4) setTimeout(doBlink, 500);
-          setTimeout(() => setEyes([0, 0]), 900 + Math.random() * 900);
+          let i = Math.floor(Math.random() * spots.length);
+          if (i === lastSpot) i = (i + 1) % spots.length;
+          lastSpot = i;
+          setEyes(spots[i]);
+          if (Math.random() < 0.25) setTimeout(doBlink, 380);
+          // de temps en temps, un deuxième coup d’œil rapide ailleurs
+          if (Math.random() < 0.3) {
+            setTimeout(() => {
+              if (openRef.current || Date.now() - lastPointer < 2000) return;
+              const j = (i + 3 + Math.floor(Math.random() * 4)) % spots.length;
+              lastSpot = j;
+              setEyes(spots[j]);
+            }, 420);
+          }
         }
       }
       timer = setTimeout(step, wait);
     };
-    timer = setTimeout(step, 1600);
+    timer = setTimeout(step, 1200);
     return () => {
       clearTimeout(first);
       clearTimeout(timer);
+      cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
     };
   }, [ready, reduce, doBlink]);
@@ -371,7 +413,7 @@ export default function Milo() {
     }
   };
 
-  const eyesStyle = { transform: `translate(${eyes[0]}px, ${eyes[1]}px)` };
+  const eyesStyle = { transform: `translate(${eyes[0]}px, ${eyes[1]}px) rotate(${eyes[2]}deg) scale(${eyes[3]})` };
 
   return (
     <div
