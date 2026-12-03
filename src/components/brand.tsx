@@ -81,13 +81,11 @@ export function GIcon({
   className?: string;
   strokeWidth?: number;
 }) {
+  // Icône blanche dans une pastille en verre liquide teintée bleu Bridge.
   return (
-    <Icon
-      aria-hidden="true"
-      color="url(#bridge-ic)"
-      strokeWidth={strokeWidth}
-      className={cn("size-6 shrink-0", className)}
-    />
+    <span aria-hidden="true" className={cn("glass-icon size-11", className)}>
+      <Icon strokeWidth={strokeWidth} className="relative size-[52%]" />
+    </span>
   );
 }
 

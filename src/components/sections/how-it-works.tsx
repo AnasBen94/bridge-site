@@ -39,7 +39,7 @@ export default function HowItWorks() {
     <Section
       id="exemple"
       title="Exemple : Atelier Durand, artisan"
-      subtitle={["Une demande arrive.", <span key="m" className="text-neutral-400">Tout le reste suit.</span>]}
+      subtitle={["Une demande arrive.", <span key="m" className="text-neutral-500 [text-shadow:0_0_14px_rgba(255,255,255,0.95)]">Tout le reste suit.</span>]}
     >
       <Features data={data} collapseDelay={5000} />
       <BlurFade inView>

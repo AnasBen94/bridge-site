@@ -114,13 +114,13 @@ export default function Contact() {
           <ul className="mt-10 space-y-5 text-lg">
             <li>
               <a href={`mailto:${siteConfig.links.email}`} className="group inline-flex items-center gap-4">
-                <GIcon icon={Mail} className="size-6" />
+                <GIcon icon={Mail} className="size-11" />
                 <span className="underline-offset-4 group-hover:underline">{siteConfig.links.email}</span>
               </a>
             </li>
             <li>
               <a href={siteConfig.links.phoneHref} className="group inline-flex items-center gap-4">
-                <GIcon icon={Phone} className="size-6" />
+                <GIcon icon={Phone} className="size-11" />
                 <span className="underline-offset-4 group-hover:underline">{siteConfig.links.phone}</span>
               </a>
             </li>
@@ -131,7 +131,7 @@ export default function Contact() {
                 rel="noopener"
                 className="group inline-flex items-center gap-4"
               >
-                <GIcon icon={Linkedin} className="size-6" />
+                <GIcon icon={Linkedin} className="size-11" />
                 <span className="underline-offset-4 group-hover:underline">LinkedIn</span>
               </a>
             </li>

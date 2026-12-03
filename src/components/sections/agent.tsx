@@ -1,4 +1,3 @@
-import GlassStage from "@/components/glass-stage";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Rise } from "@/components/motion-bits";
 import Section, { Eyebrow } from "@/components/section";
@@ -54,9 +53,7 @@ export default function Agent() {
           </ol>
         </div>
         <BlurFade inView delay={0.2}>
-          <GlassStage>
-            <AgentPipeline />
-          </GlassStage>
+          <AgentPipeline />
         </BlurFade>
       </div>
     </Section>

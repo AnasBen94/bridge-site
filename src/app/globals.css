@@ -96,7 +96,6 @@
   }
 
   html {
-    background: var(--background);
     overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
@@ -110,7 +109,7 @@
   }
 
   body {
-    @apply text-foreground antialiased;
+    @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
@@ -199,6 +198,8 @@
     color: transparent;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+    /* halo blanc discret : reste lisible quand un ruban passe derrière */
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
   }
 
   /* Puce : liseré dégradé au survol ou quand elle est active (version précédente). */
@@ -224,166 +225,35 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-
-  /* Verre dépoli épais : flou fort, voile blanc, bord lumineux (plus clair en haut à gauche)
-     et reflet diagonal. Les vagues derrière ressortent floutées. */
-  .glass {
-    isolation: isolate;
-    background: linear-gradient(140deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.26) 48%, rgba(255, 255, 255, 0.42));
-    -webkit-backdrop-filter: blur(20px) saturate(1.15) brightness(1.06);
-    backdrop-filter: blur(20px) saturate(1.15) brightness(1.06);
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.95),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.4),
-      inset 0 0 26px rgba(255, 255, 255, 0.32),
-      0 32px 70px -30px rgba(15, 23, 42, 0.24),
-      0 10px 26px -14px rgba(15, 23, 42, 0.12);
-  }
-  .glass::before,
-  .glass::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  /* bord en verre */
-  .glass::before {
-    padding: 1.5px;
-    background: linear-gradient(
-      140deg,
-      rgba(255, 255, 255, 1),
-      rgba(255, 255, 255, 0.35) 30%,
-      rgba(255, 255, 255, 0.1) 55%,
-      rgba(255, 255, 255, 0.75)
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-  /* reflet diagonal */
-  .glass::after {
-    background: linear-gradient(115deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 32%);
-  }
-  @media (hover: hover) {
-    .glass.window-lift:hover {
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.95),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.4),
-        inset 0 0 26px rgba(255, 255, 255, 0.32),
-        0 40px 84px -28px rgba(15, 23, 42, 0.28),
-        0 18px 50px -30px rgba(15, 23, 42, 0.16);
-    }
-  }
-
-  /* Verre pour les petits éléments (pastille, bouton) : ombre plus légère. */
-  .glass.glass-soft {
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.95),
-      inset 0 0 14px rgba(255, 255, 255, 0.35),
-      0 10px 24px -12px rgba(15, 23, 42, 0.16);
-  }
-  .glass.glass-soft:hover {
-    background: linear-gradient(140deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.4) 48%, rgba(255, 255, 255, 0.6));
-  }
-  /* Bouton dégradé posé sur les vagues : liseré blanc pour qu’il ressorte. */
-  .btn-brand.btn-pop {
-    box-shadow:
-      0 0 0 2px rgba(255, 255, 255, 0.9),
-      0 1px 0 rgba(255, 255, 255, 0.5) inset,
-      0 16px 32px -14px rgba(15, 23, 42, 0.22);
-  }
-
-  /* Petite pastille en verre teinté (comme « Mettre à niveau » chez Perplexity). */
-  .glass-tint {
-    background: linear-gradient(180deg, rgba(4, 203, 252, 0.11), rgba(134, 251, 166, 0.09));
-    -webkit-backdrop-filter: blur(14px) saturate(1.6);
-    backdrop-filter: blur(14px) saturate(1.6);
-    border: 1px solid rgba(4, 203, 252, 0.3);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 8px 22px -14px rgba(4, 160, 200, 0.55);
-  }
-
-  /* Fond en vagues blanches : base gris très clair, rubans blancs avec une ombre douce. */
-  .waves {
-    position: absolute;
-    background: linear-gradient(135deg, #e7eaee 0%, #f6f7f9 38%, #ffffff 55%, #eaedf1 100%);
-    background-size: 200% 200%;
-    animation: waves-pan 14s ease-in-out infinite alternate;
-  }
-  .waves-light {
-    position: absolute;
-    right: -10%;
-    top: -30%;
-    width: 60%;
-    height: 90%;
-    border-radius: 9999px;
-    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
-    animation: waves-light 11s ease-in-out infinite alternate;
-  }
-  .wave {
-    filter: drop-shadow(0 16px 30px rgba(15, 23, 42, 0.08));
-    position: absolute;
-    left: -12%;
-    top: -12%;
-    width: 124%;
-    height: 124%;
-    will-change: transform;
-  }
-  .wave-a {
-    animation: wave-a 12s ease-in-out infinite alternate;
-  }
-  .wave-b {
-    animation: wave-b 15s ease-in-out infinite alternate;
-  }
-  .wave-c {
-    animation: wave-c 18s ease-in-out infinite alternate;
-  }
-  .waves-veil {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0) 60%);
-  }
-  .waves-paused,
-  .waves-paused > * {
-    animation-play-state: paused;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .waves,
-    .waves > * {
-      animation: none;
-    }
-  }
-}
-
-@keyframes waves-pan {
-  from { background-position: 0% 20%; }
-  to { background-position: 100% 80%; }
-}
-@keyframes waves-light {
-  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
-  to { transform: translate3d(-35%, 25%, 0) scale(1.25); opacity: 1; }
-}
-@keyframes wave-a {
-  from { transform: translate3d(-5%, 3%, 0) rotate(-3deg) scale(1.02); }
-  to { transform: translate3d(5%, -4%, 0) rotate(3deg) scale(1.1); }
-}
-@keyframes wave-b {
-  from { transform: translate3d(4%, 4%, 0) rotate(2deg) scale(1); }
-  to { transform: translate3d(-5%, -3%, 0) rotate(-3deg) scale(1.08); }
-}
-@keyframes wave-c {
-  from { transform: translate3d(2%, -2%, 0) rotate(0deg) scale(1); }
-  to { transform: translate3d(-7%, 5%, 0) rotate(-5deg) scale(1.15); }
 }
 
 @keyframes notif-glow {
   0%, 100% { box-shadow: 0 0 0 0 rgba(134, 251, 166, 0), 0 10px 30px -12px rgba(4, 203, 252, 0.45); }
   50% { box-shadow: 0 0 22px 2px rgba(134, 251, 166, 0.35), 0 12px 34px -10px rgba(4, 203, 252, 0.7); }
+}
+
+/* Icônes en verre liquide : pastille ronde teintée bleu Bridge, reflet clair en haut,
+   bord lumineux et icône blanche. */
+.glass-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  color: #fff;
+  background:
+    radial-gradient(120% 75% at 50% -8%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(165deg, rgba(4, 203, 252, 0.95), rgba(4, 203, 252, 0.62) 58%, rgba(134, 251, 166, 0.78));
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 8px rgba(0, 110, 160, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 8px 18px -10px rgba(0, 110, 160, 0.55);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+}
+.glass-icon > svg {
+  filter: drop-shadow(0 1px 1.5px rgba(0, 90, 130, 0.45));
 }
 
 /* Milo : petit saut au survol (version précédente). */
