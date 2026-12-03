@@ -247,39 +247,51 @@
   50% { box-shadow: 0 0 22px 2px rgba(134, 251, 166, 0.35), 0 12px 34px -10px rgba(4, 203, 252, 0.7); }
 }
 
-/* Verre liquide (cartes, fenêtres, boutons, champs, pastilles) : voile blanc translucide,
-   bord lumineux plus clair en haut à gauche, ombre douce. Flou d’arrière-plan sur grand écran
-   seulement (sur téléphone, le fond animé le recalculerait sans cesse). */
+/* Verre liquide (cartes, fenêtres, boutons, champs, pastilles) : verre plus transparent,
+   reflet brillant en haut à gauche, arêtes lumineuses, lueur intérieure et légère réfraction
+   cyan / menthe sur les bords, ombre douce. Flou d’arrière-plan fort sur grand écran ; sur
+   téléphone, seulement sur les petits éléments (le fond animé le recalculerait sans cesse). */
 .lg {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.48) 60%, rgba(255, 255, 255, 0.62));
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(130% 95% at 0% 0%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.24) 55%, rgba(255, 255, 255, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -12px 26px -20px rgba(4, 170, 215, 0.2),
-    0 0 0 1px rgba(15, 23, 42, 0.06),
-    0 18px 44px -26px rgba(15, 23, 42, 0.28);
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 1),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 3px 6px -2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px -3px rgba(4, 150, 200, 0.22),
+    inset 0 0 20px rgba(255, 255, 255, 0.55),
+    inset 0 -22px 34px -24px rgba(4, 170, 215, 0.42),
+    inset 24px 0 36px -30px rgba(134, 251, 166, 0.46),
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    0 24px 52px -28px rgba(15, 23, 42, 0.3),
+    0 10px 22px -16px rgba(4, 120, 160, 0.2);
 }
 @media (min-width: 1024px) {
   .lg {
-    -webkit-backdrop-filter: blur(16px) saturate(1.6);
-    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.9) brightness(1.04);
+    backdrop-filter: blur(24px) saturate(1.9) brightness(1.04);
   }
 }
 /* petits éléments (pastilles, boutons) : ombre plus légère, flou partout */
 .lg.lg-sm {
-  -webkit-backdrop-filter: blur(10px) saturate(1.5);
-  backdrop-filter: blur(10px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.04);
+  backdrop-filter: blur(14px) saturate(1.8) brightness(1.04);
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.4),
-    0 0 0 1px rgba(15, 23, 42, 0.07),
-    0 6px 16px -10px rgba(15, 23, 42, 0.28);
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 1),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 0 10px rgba(255, 255, 255, 0.5),
+    inset 0 -8px 14px -10px rgba(4, 170, 215, 0.3),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 8px 18px -10px rgba(15, 23, 42, 0.26);
 }
 a.lg:hover,
 button.lg:hover,
 a:hover > .lg {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.66));
+  background:
+    radial-gradient(130% 95% at 0% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
 }
 .lg:focus-visible {
   outline: 2px solid #04cbfc;
@@ -287,12 +299,16 @@ a:hover > .lg {
 }
 /* éléments en verre à l’intérieur des fenêtres */
 .lg-inner {
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 60%),
+    rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset 1px 1px 0 rgba(255, 255, 255, 1),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -8px 16px -12px rgba(4, 170, 215, 0.25),
     0 0 0 1px rgba(15, 23, 42, 0.05),
-    0 4px 12px -8px rgba(15, 23, 42, 0.18);
+    0 6px 14px -8px rgba(15, 23, 42, 0.2);
 }
 /* survol des fenêtres : on garde le reflet du verre et on ajoute la lueur dégradée */
 @media (hover: hover) {
@@ -312,18 +328,24 @@ a:hover > .lg {
 .lg.ring-brand {
   border-color: transparent;
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.8)) padding-box,
+    radial-gradient(130% 95% at 0% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 55%) padding-box,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62)) padding-box,
     var(--brand-gradient) border-box;
 }
 .lg.chip-brand:hover,
 .lg.chip-brand:focus-visible,
 .lg.chip-brand[data-active="true"] {
-  box-shadow: 0 8px 24px -10px rgba(4, 203, 252, 0.55);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 0 10px rgba(255, 255, 255, 0.5),
+    0 8px 24px -10px rgba(4, 203, 252, 0.55);
 }
 .lg.ring-brand {
   border-width: 1.5px;
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 0 22px rgba(255, 255, 255, 0.55),
+    inset 0 -20px 32px -24px rgba(4, 170, 215, 0.36),
     0 24px 60px -30px rgba(4, 203, 252, 0.55);
 }
 
