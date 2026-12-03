@@ -114,7 +114,7 @@ function HeroImage() {
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(1100px,130vw)] rounded-full opacity-[0.22] blur-[100px] will-change-transform motion-safe:animate-[halo-spin_24s_linear_infinite] motion-reduce:-translate-x-1/2 motion-reduce:-translate-y-1/2"
         style={{ background: "conic-gradient(from 0deg, #04cbfc, #86fba6, #04cbfc, #86fba6, #04cbfc)" }}
       />
-      <div className="relative w-full rounded-xl">
+      <div className="window-lift relative w-full rounded-xl">
         <HeroDashboard />
         <BorderBeam size={260} duration={14} delay={2} borderWidth={1.5} colorFrom="#04cbfc" colorTo="#86fba6" />
       </div>

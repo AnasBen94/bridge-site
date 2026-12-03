@@ -140,16 +140,20 @@ export function MacWindow({
   children,
   className,
   bodyClassName,
+  lift = true,
 }: {
   title?: string;
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
+  /** Au survol, la fenêtre grandit un peu et s’entoure d’une lueur dégradée. */
+  lift?: boolean;
 }) {
   return (
     <div
       className={cn(
         "overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_24px_60px_-24px_rgba(10,10,10,0.25)]",
+        lift && "window-lift",
         className
       )}
     >

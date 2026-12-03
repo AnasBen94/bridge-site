@@ -130,6 +130,27 @@
 }
 
 @layer utilities {
+  /* Fenêtres : au survol, légère croissance + lueur cyan → menthe. */
+  .window-lift {
+    transition:
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .window-lift:hover {
+      transform: scale(1.025);
+      box-shadow:
+        0 0 0 1px rgba(4, 203, 252, 0.35),
+        0 30px 70px -24px rgba(4, 203, 252, 0.45),
+        0 18px 50px -30px rgba(134, 251, 166, 0.6);
+    }
+  }
+
+  /* Dernière notification arrivée : halo dégradé qui pulse doucement. */
+  .notif-glow {
+    animation: notif-glow 2.6s ease-in-out infinite;
+  }
+
   .container {
     width: 100%;
     margin-left: auto;
@@ -212,6 +233,11 @@
   to {
     transform: translate(-50%, -50%) rotate(360deg);
   }
+}
+
+@keyframes notif-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(134, 251, 166, 0), 0 10px 30px -12px rgba(4, 203, 252, 0.45); }
+  50% { box-shadow: 0 0 22px 2px rgba(134, 251, 166, 0.35), 0 12px 34px -10px rgba(4, 203, 252, 0.7); }
 }
 
 /* Milo : petit saut au survol (version précédente). */
