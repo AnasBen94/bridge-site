@@ -1,0 +1,57 @@
+import { OpenMiloButton } from "@/components/milo";
+import Section from "@/components/section";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { siteConfig } from "@/lib/config";
+
+export default function FAQ() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: siteConfig.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
+  return (
+    <Section id="faq" title="FAQ" subtitle="Vos questions">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <div className="mx-auto my-12 md:max-w-[800px]">
+        <Accordion
+          type="single"
+          collapsible
+          className="flex w-full flex-col items-center justify-center space-y-2"
+        >
+          {siteConfig.faqs.map((faq) => (
+            <AccordionItem
+              key={faq.question}
+              value={faq.question}
+              className="w-full overflow-hidden rounded-xl border last:border-b"
+            >
+              <AccordionTrigger className="px-5 py-5 text-base font-medium hover:no-underline">
+                {faq.question}
+              </AccordionTrigger>
+              <AccordionContent className="px-5 pb-5 text-[15px] leading-7 text-neutral-600">
+                {faq.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+      <p className="text-center text-[15px] tracking-tight text-neutral-700">
+        Une autre question&nbsp;? Posez-la à <OpenMiloButton>Milo</OpenMiloButton>, l’assistant du site, ou
+        écrivez-nous à{" "}
+        <a href={`mailto:${siteConfig.links.email}`} className="font-medium underline underline-offset-4">
+          {siteConfig.links.email}
+        </a>
+        .
+      </p>
+    </Section>
+  );
+}
