@@ -236,8 +236,8 @@
       inset 0 1px 1px rgba(255, 255, 255, 0.95),
       inset 0 -1px 1px rgba(255, 255, 255, 0.4),
       inset 0 0 26px rgba(255, 255, 255, 0.32),
-      0 32px 70px -30px rgba(3, 90, 125, 0.55),
-      0 10px 26px -14px rgba(3, 90, 125, 0.3);
+      0 32px 70px -30px rgba(15, 23, 42, 0.24),
+      0 10px 26px -14px rgba(15, 23, 42, 0.12);
   }
   .glass::before,
   .glass::after {
@@ -274,8 +274,8 @@
         inset 0 1px 1px rgba(255, 255, 255, 0.95),
         inset 0 -1px 1px rgba(255, 255, 255, 0.4),
         inset 0 0 26px rgba(255, 255, 255, 0.32),
-        0 36px 80px -28px rgba(3, 90, 125, 0.6),
-        0 18px 50px -30px rgba(134, 251, 166, 0.7);
+        0 40px 84px -28px rgba(15, 23, 42, 0.28),
+        0 18px 50px -30px rgba(15, 23, 42, 0.16);
     }
   }
 
@@ -284,7 +284,7 @@
     box-shadow:
       inset 0 1px 1px rgba(255, 255, 255, 0.95),
       inset 0 0 14px rgba(255, 255, 255, 0.35),
-      0 10px 24px -12px rgba(3, 90, 125, 0.4);
+      0 10px 24px -12px rgba(15, 23, 42, 0.16);
   }
   .glass.glass-soft:hover {
     background: linear-gradient(140deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.4) 48%, rgba(255, 255, 255, 0.6));
@@ -294,7 +294,7 @@
     box-shadow:
       0 0 0 2px rgba(255, 255, 255, 0.9),
       0 1px 0 rgba(255, 255, 255, 0.5) inset,
-      0 16px 32px -14px rgba(3, 90, 125, 0.6);
+      0 16px 32px -14px rgba(15, 23, 42, 0.22);
   }
 
   /* Petite pastille en verre teinté (comme « Mettre à niveau » chez Perplexity). */
@@ -308,10 +308,10 @@
       0 8px 22px -14px rgba(4, 160, 200, 0.55);
   }
 
-  /* Fond en vagues (dégradé de la marque uniquement, et ses teintes plus claires). */
+  /* Fond en vagues blanches : base gris très clair, rubans blancs avec une ombre douce. */
   .waves {
     position: absolute;
-    background: linear-gradient(135deg, #04cbfc 0%, #45e3d1 42%, #86fba6 72%, #c8fdd7 100%);
+    background: linear-gradient(135deg, #e7eaee 0%, #f6f7f9 38%, #ffffff 55%, #eaedf1 100%);
     background-size: 200% 200%;
     animation: waves-pan 14s ease-in-out infinite alternate;
   }
@@ -326,6 +326,7 @@
     animation: waves-light 11s ease-in-out infinite alternate;
   }
   .wave {
+    filter: drop-shadow(0 16px 30px rgba(15, 23, 42, 0.08));
     position: absolute;
     left: -12%;
     top: -12%;
