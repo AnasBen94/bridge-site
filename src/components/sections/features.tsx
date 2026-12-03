@@ -9,7 +9,7 @@ const data = [
     id: 1,
     title: "Agences immobilières",
     content: "Demandes de visite traitées, acquéreurs qualifiés, propriétaires relancés.",
-    icon: <GIcon icon={House} className="size-14" />,
+    icon: <GIcon icon={House} className="size-8" />,
     visual: (
       <TradePanel
         title="Agence immobilière"
@@ -25,7 +25,7 @@ const data = [
     id: 2,
     title: "Auto-écoles",
     content: "Inscriptions traitées, leçons annulées reprogrammées, pièces manquantes réclamées.",
-    icon: <GIcon icon={Car} className="size-14" />,
+    icon: <GIcon icon={Car} className="size-8" />,
     visual: (
       <TradePanel
         title="Auto-école"
@@ -41,7 +41,7 @@ const data = [
     id: 3,
     title: "Artisans et BTP",
     content: "Devis préparés, devis relancés, factures de fin de chantier.",
-    icon: <GIcon icon={HardHat} className="size-14" />,
+    icon: <GIcon icon={HardHat} className="size-8" />,
     visual: (
       <TradePanel
         title="Artisan"
@@ -57,7 +57,7 @@ const data = [
     id: 4,
     title: "Cabinets comptables et d’avocats",
     content: "Pièces manquantes réclamées, e-mails classés par dossier, échéances rappelées.",
-    icon: <GIcon icon={Scale} className="size-14" />,
+    icon: <GIcon icon={Scale} className="size-8" />,
     visual: (
       <TradePanel
         title="Cabinet comptable ou d’avocats"

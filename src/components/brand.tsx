@@ -81,10 +81,12 @@ export function GIcon({
   className?: string;
   strokeWidth?: number;
 }) {
-  // Icône blanche dans une pastille en verre liquide teintée bleu Bridge.
+  // Icône « en verre », sans pastille : trait en dégradé Bridge, fin reflet blanc le long du trait,
+  // légère lueur dessous.
   return (
-    <span aria-hidden="true" className={cn("glass-icon size-11", className)}>
-      <Icon strokeWidth={strokeWidth} className="relative size-[52%]" />
+    <span aria-hidden="true" className={cn("glass-glyph size-6", className)}>
+      <Icon color="url(#bridge-ic)" strokeWidth={strokeWidth} />
+      <Icon className="glass-glyph-shine" color="#fff" strokeWidth={strokeWidth * 0.36} />
     </span>
   );
 }
