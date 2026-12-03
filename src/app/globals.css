@@ -224,27 +224,57 @@
     display: none;
   }
 
-  /* Verre dépoli façon Perplexity : la couleur derrière reste visible, floutée,
-     avec un reflet clair sur le bord haut. */
+  /* Verre dépoli épais : flou fort, voile blanc, bord lumineux (plus clair en haut à gauche)
+     et reflet diagonal. Les vagues derrière ressortent floutées. */
   .glass {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.26));
-    -webkit-backdrop-filter: blur(26px) saturate(1.8);
-    backdrop-filter: blur(26px) saturate(1.8);
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    isolation: isolate;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.26) 48%, rgba(255, 255, 255, 0.42));
+    -webkit-backdrop-filter: blur(20px) saturate(1.15) brightness(1.06);
+    backdrop-filter: blur(20px) saturate(1.15) brightness(1.06);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -14px 28px -22px rgba(4, 203, 252, 0.45),
-      0 0 0 1px rgba(10, 40, 55, 0.06),
-      0 28px 64px -32px rgba(4, 120, 160, 0.45);
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.4),
+      inset 0 0 26px rgba(255, 255, 255, 0.32),
+      0 32px 70px -30px rgba(3, 90, 125, 0.55),
+      0 10px 26px -14px rgba(3, 90, 125, 0.3);
+  }
+  .glass::before,
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  /* bord en verre */
+  .glass::before {
+    padding: 1.5px;
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0.35) 30%,
+      rgba(255, 255, 255, 0.1) 55%,
+      rgba(255, 255, 255, 0.75)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  /* reflet diagonal */
+  .glass::after {
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 32%);
   }
   @media (hover: hover) {
     .glass.window-lift:hover {
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -14px 28px -22px rgba(4, 203, 252, 0.45),
-        0 0 0 1px rgba(4, 203, 252, 0.35),
-        0 30px 70px -24px rgba(4, 203, 252, 0.45),
-        0 18px 50px -30px rgba(134, 251, 166, 0.6);
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.4),
+        inset 0 0 26px rgba(255, 255, 255, 0.32),
+        0 36px 80px -28px rgba(3, 90, 125, 0.6),
+        0 18px 50px -30px rgba(134, 251, 166, 0.7);
     }
   }
 
@@ -259,13 +289,71 @@
       0 8px 22px -14px rgba(4, 160, 200, 0.55);
   }
 
-  /* Lueur cyan → menthe posée sous le verre. */
-  .glass-glow {
-    background:
-      radial-gradient(50% 62% at 27% 55%, rgba(4, 203, 252, 0.8), transparent 72%),
-      radial-gradient(50% 62% at 74% 50%, rgba(134, 251, 166, 0.8), transparent 72%);
-    filter: blur(38px);
+  /* Fond en vagues (dégradé de la marque uniquement, et ses teintes plus claires). */
+  .waves {
+    position: absolute;
+    background: linear-gradient(135deg, #04cbfc 0%, #45e3d1 42%, #86fba6 72%, #c8fdd7 100%);
+    background-size: 200% 200%;
+    animation: waves-pan 14s ease-in-out infinite alternate;
   }
+  .waves-light {
+    position: absolute;
+    right: -10%;
+    top: -30%;
+    width: 60%;
+    height: 90%;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+    animation: waves-light 11s ease-in-out infinite alternate;
+  }
+  .wave {
+    position: absolute;
+    left: -12%;
+    top: -12%;
+    width: 124%;
+    height: 124%;
+    will-change: transform;
+  }
+  .wave-a {
+    animation: wave-a 12s ease-in-out infinite alternate;
+  }
+  .wave-b {
+    animation: wave-b 15s ease-in-out infinite alternate;
+  }
+  .wave-c {
+    animation: wave-c 18s ease-in-out infinite alternate;
+  }
+  .waves-paused,
+  .waves-paused > * {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .waves,
+    .waves > * {
+      animation: none;
+    }
+  }
+}
+
+@keyframes waves-pan {
+  from { background-position: 0% 20%; }
+  to { background-position: 100% 80%; }
+}
+@keyframes waves-light {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+  to { transform: translate3d(-35%, 25%, 0) scale(1.25); opacity: 1; }
+}
+@keyframes wave-a {
+  from { transform: translate3d(-5%, 3%, 0) rotate(-3deg) scale(1.02); }
+  to { transform: translate3d(5%, -4%, 0) rotate(3deg) scale(1.1); }
+}
+@keyframes wave-b {
+  from { transform: translate3d(4%, 4%, 0) rotate(2deg) scale(1); }
+  to { transform: translate3d(-5%, -3%, 0) rotate(-3deg) scale(1.08); }
+}
+@keyframes wave-c {
+  from { transform: translate3d(2%, -2%, 0) rotate(0deg) scale(1); }
+  to { transform: translate3d(-7%, 5%, 0) rotate(-5deg) scale(1.15); }
 }
 
 @keyframes notif-glow {

@@ -4,6 +4,7 @@
    arrivent un par un sur l’écran verrouillé. Exemples de messages, pas des témoignages. */
 
 import Section from "@/components/section";
+import WaveBackdrop from "@/components/wave-backdrop";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -94,14 +95,11 @@ export default function Daily() {
       description="Réponses de prospects, comptes rendus, devis, paiements : vous recevez l’essentiel au bon moment, sans rien chercher."
     >
       <div ref={ref} className="relative isolate mt-12">
-        {/* Plaque de verre dépoli derrière l’iPhone, avec la lueur dessous. */}
+        {/* Vagues animées, plaque de verre dépoli par-dessus, puis l’iPhone devant. */}
+        <WaveBackdrop className="left-1/2 top-[16%] -z-10 h-[70%] w-[min(960px,100vw)] -translate-x-1/2 sm:rounded-[44px]" />
         <div
           aria-hidden="true"
-          className="glass-glow pointer-events-none absolute left-1/2 top-[34%] -z-10 h-[46%] w-[min(620px,86vw)] -translate-x-1/2 opacity-70"
-        />
-        <div
-          aria-hidden="true"
-          className="glass pointer-events-none absolute left-1/2 top-[30%] -z-10 h-[54%] w-[min(660px,92vw)] -translate-x-1/2 rounded-[36px]"
+          className="glass pointer-events-none absolute left-1/2 top-[27%] -z-10 h-[52%] w-[min(620px,94vw)] -translate-x-1/2 rounded-[34px]"
         />
         <Phone>
           <div className="pt-[68px] text-center text-white">
