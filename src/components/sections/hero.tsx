@@ -20,7 +20,7 @@ function HeroPill() {
       transition={{ duration: 0.8, ease }}
     >
       <span className="inline-block size-2 rounded-full bg-brand" aria-hidden="true" />
-      Agence d’automatisation IA à Villejuif
+      Agence d’automatisation IA
     </motion.p>
   );
 }
