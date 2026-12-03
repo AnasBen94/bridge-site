@@ -51,7 +51,7 @@ export default function Header() {
               <Link
                 href="/#contact"
                 data-active={active === "contact"}
-                className={cn(buttonVariants({ variant: "outline" }), "chip-brand h-10 rounded-full px-5")}
+                className={cn(buttonVariants({ variant: "outline" }), "lg lg-sm chip-brand h-10 rounded-full px-5")}
               >
                 Contact
               </Link>

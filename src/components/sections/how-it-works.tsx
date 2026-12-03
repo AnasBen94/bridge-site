@@ -58,7 +58,7 @@ export default function HowItWorks() {
                 <li key={t}>
                   <Link
                     href="/#metiers"
-                    className="chip-brand inline-block rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium"
+                    className="lg lg-sm chip-brand inline-block rounded-full px-3.5 py-1.5 text-sm font-medium"
                   >
                     {t}
                   </Link>

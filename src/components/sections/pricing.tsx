@@ -24,7 +24,7 @@ export default function PricingSection() {
               className={cn(
                 buttonVariants({ variant: plan.isPopular ? "default" : "outline" }),
                 "h-11 w-full rounded-full text-base font-semibold",
-                plan.isPopular && "btn-brand"
+                plan.isPopular ? "btn-brand" : "lg lg-sm"
               )}
             >
               {plan.buttonText}
@@ -38,8 +38,8 @@ export default function PricingSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.9, type: "spring", stiffness: 100, damping: 30, delay: 0.1 * index }}
               className={cn(
-                "relative flex flex-col rounded-2xl p-6 text-center",
-                plan.isPopular ? "ring-brand shadow-[0_24px_60px_-30px_rgba(4,203,252,0.55)]" : "border border-border bg-background"
+                "relative flex flex-col rounded-3xl p-6 text-center",
+                plan.isPopular ? "lg ring-brand" : "lg"
               )}
             >
               {plan.isPopular && (

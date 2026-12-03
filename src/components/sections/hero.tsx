@@ -14,7 +14,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 function HeroPill() {
   return (
     <motion.p
-      className="flex w-auto items-center gap-2 whitespace-pre rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
+      className="flex w-auto items-center gap-2 whitespace-pre lg lg-sm rounded-full px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease }}
@@ -83,7 +83,7 @@ function HeroCTA() {
           href="/#services"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "h-12 w-full rounded-full px-7 text-base sm:w-auto"
+            "lg lg-sm h-12 w-full rounded-full px-7 text-base sm:w-auto"
           )}
         >
           Voir nos services
@@ -109,7 +109,7 @@ function HeroImage() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.1, duration: 1, ease }}
     >
-      <div className="window-lift relative w-full rounded-xl">
+      <div className="window-lift relative w-full rounded-2xl">
         <HeroDashboard />
         <BorderBeam size={260} duration={14} delay={2} borderWidth={1.5} colorFrom="#04cbfc" colorTo="#86fba6" />
       </div>

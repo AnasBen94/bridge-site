@@ -152,12 +152,12 @@ export function MacWindow({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_24px_60px_-24px_rgba(10,10,10,0.25)]",
+        "lg overflow-hidden rounded-2xl",
         lift && "window-lift",
         className
       )}
     >
-      <div className="relative flex h-9 items-center gap-2 border-b border-neutral-200/80 bg-neutral-50 px-3.5">
+      <div className="relative flex h-9 items-center gap-2 border-b border-white/70 bg-white/35 px-3.5">
         <span className="size-3 rounded-full bg-[#ff5f57]" />
         <span className="size-3 rounded-full bg-[#febc2e]" />
         <span className="size-3 rounded-full bg-[#28c840]" />
