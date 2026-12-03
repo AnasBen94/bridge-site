@@ -3,6 +3,7 @@
 /* Au quotidien : un iPhone récent (Dynamic Island) où les messages de l’agent commercial
    arrivent un par un sur l’écran verrouillé. Exemples de messages, pas des témoignages. */
 
+import Bubbles, { type Bubble as BubbleItem } from "@/components/bubbles";
 import Section from "@/components/section";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
@@ -18,6 +19,18 @@ const messages = [
 ];
 const AGO = ["maintenant", "il y a 4 min", "il y a 12 min", "il y a 25 min"];
 const ease = [0.16, 1, 0.3, 1] as const;
+
+/* Bulles autour de l’iPhone. */
+const PHONE_BUBBLES: BubbleItem[] = [
+  { x: 30, y: 18, s: 70 },
+  { x: 23, y: 45, s: 36 },
+  { x: 31, y: 74, s: 100 },
+  { x: 18, y: 90, s: 26 },
+  { x: 71, y: 14, s: 46 },
+  { x: 78, y: 40, s: 116 },
+  { x: 70, y: 79, s: 54 },
+  { x: 85, y: 64, s: 28 },
+];
 
 function StatusBar() {
   return (
@@ -93,11 +106,7 @@ export default function Daily() {
       description="Réponses de prospects, comptes rendus, devis, paiements : vous recevez l’essentiel au bon moment, sans rien chercher."
     >
       <div ref={ref} className="relative isolate mt-12">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[90px]"
-          style={{ background: "conic-gradient(from 90deg, #04cbfc, #86fba6, #04cbfc)" }}
-        />
+        <Bubbles items={PHONE_BUBBLES} className="-z-10 overflow-visible" />
         <Phone>
           <div className="pt-[68px] text-center text-white">
             <p className="text-sm font-medium text-white/80">Jeudi</p>
