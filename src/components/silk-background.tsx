@@ -1,7 +1,6 @@
 "use client";
 
-/* Fond de tout le site : blanc avec une grande volute satinée (comme un drapé de soie),
-   en dégradé cyan → menthe. Dessinée en WebGL, à basse résolution (le rendu est très doux),
+/* Fond de tout le site : blanc avec une grande volute satinée gris perle (comme un drapé de soie). Dessinée en WebGL, à basse résolution (le rendu est très doux),
    elle tourne et ondule lentement. Image fixe si l’animation est réduite. */
 
 import { useEffect, useRef } from "react";
@@ -25,7 +24,6 @@ float noise(vec2 p) {
 }
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / uRes;
   float s = min(uRes.x, uRes.y);
   vec2 p = (gl_FragCoord.xy - uRes * vec2(0.57, 0.42)) / s;
   float t = uTime;
@@ -43,11 +41,9 @@ void main() {
   float shade = pow(smoothstep(-0.6, 1.0, v), 1.1);
   float sheen = pow(max(cos(ph + 1.25), 0.0), 7.0);   // reflet clair le long du pli
   float rad = mix(0.55, 1.0, smoothstep(0.1, 0.9, r)) * smoothstep(0.0, 0.22, r);
-  float amt = clamp(shade * rad * 0.48 - sheen * 0.1, 0.0, 1.0);
+  float amt = clamp(shade * rad * 0.42 - sheen * 0.1, 0.0, 1.0);
 
-  vec3 cyan = vec3(0.016, 0.796, 0.988);
-  vec3 mint = vec3(0.525, 0.984, 0.651);
-  vec3 tint = mix(cyan, mint, clamp(uv.x * 0.75 + (1.0 - uv.y) * 0.25, 0.0, 1.0));
+  vec3 tint = vec3(0.55, 0.57, 0.6);   // gris perle, comme la maquette
   gl_FragColor = vec4(mix(vec3(1.0), tint, amt), 1.0);
 }
 `;
