@@ -182,7 +182,7 @@ export function HeroDashboard() {
 
 export function StepNewRequest() {
   return (
-    <MacWindow title="CRM · Contacts" className="h-full" bodyClassName="p-5 text-left">
+    <MacWindow title="CRM · Contacts" className="w-full" bodyClassName="p-5 text-left">
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold">Nouvelle fiche</p>
         <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-600">
@@ -225,7 +225,7 @@ export function StepQuote() {
     ["Carrelage mural (18 m²)", "1 260,00 €"],
   ];
   return (
-    <MacWindow title="Devis n° 0142" className="h-full" bodyClassName="p-5 text-left">
+    <MacWindow title="Devis n° 0142" className="w-full" bodyClassName="p-5 text-left">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm font-semibold">Atelier Durand</p>
@@ -258,7 +258,7 @@ export function StepQuote() {
 
 export function StepQuestions() {
   return (
-    <MacWindow title="Messages · 21:47" className="h-full" bodyClassName="space-y-3 p-5 text-left text-sm">
+    <MacWindow title="Messages" className="w-full" bodyClassName="space-y-3 p-5 text-left text-sm">
       <div className="max-w-[80%] rounded-2xl rounded-bl-md bg-neutral-100 px-3.5 py-2.5">
         Bonsoir, vous intervenez à Vitry-sur-Seine&nbsp;?
       </div>
@@ -279,7 +279,7 @@ export function StepQuestions() {
 export function StepAppointment() {
   const days = ["Lun", "Mar", "Mer", "Jeu", "Ven"];
   return (
-    <MacWindow title="Agenda" className="h-full" bodyClassName="p-5 text-left">
+    <MacWindow title="Agenda" className="w-full" bodyClassName="p-5 text-left">
       <div className="grid grid-cols-5 gap-1.5 text-center text-[11px] text-neutral-500">
         {days.map((d) => (
           <span key={d}>{d}</span>

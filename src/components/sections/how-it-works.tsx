@@ -1,10 +1,8 @@
-import { GIcon } from "@/components/brand";
 import Features from "@/components/features-vertical";
 import BlurFade from "@/components/magicui/blur-fade";
 import { CountUp } from "@/components/motion-bits";
 import Section from "@/components/section";
 import { StepAppointment, StepNewRequest, StepQuestions, StepQuote } from "@/components/visuals";
-import { CalendarCheck, FileText, Inbox, MessagesSquare } from "lucide-react";
 import Link from "next/link";
 
 const data = [
@@ -13,28 +11,24 @@ const data = [
     title: "Nouvelle demande",
     content: "Le formulaire de votre site crée la fiche client dans votre CRM.",
     visual: <StepNewRequest />,
-    icon: <GIcon icon={Inbox} className="size-7" />,
   },
   {
     id: 2,
     title: "Devis envoyé",
     content: "L’IA rédige le devis. Vous le validez, il part.",
     visual: <StepQuote />,
-    icon: <GIcon icon={FileText} className="size-7" />,
   },
   {
     id: 3,
     title: "Questions des clients",
     content: "Les questions courantes reçoivent une réponse, même le soir.",
     visual: <StepQuestions />,
-    icon: <GIcon icon={MessagesSquare} className="size-7" />,
   },
   {
     id: 4,
     title: "Rendez-vous calé",
     content: "Le créneau est réservé et la confirmation envoyée.",
     visual: <StepAppointment />,
-    icon: <GIcon icon={CalendarCheck} className="size-7" />,
   },
 ];
 
@@ -44,7 +38,7 @@ export default function HowItWorks() {
   return (
     <Section
       id="exemple"
-      title="Exemple · Atelier Durand, artisan"
+      title="Exemple : Atelier Durand, artisan"
       subtitle={["Une demande arrive.", <span key="m" className="text-neutral-400">Tout le reste suit.</span>]}
     >
       <Features data={data} collapseDelay={5000} />

@@ -7,7 +7,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { HeroDashboard } from "@/components/visuals";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -21,16 +20,16 @@ function HeroPill() {
       transition={{ duration: 0.8, ease }}
     >
       <span className="inline-block size-2 rounded-full bg-brand" aria-hidden="true" />
-      Agence d’automatisation IA · Villejuif
+      Agence d’automatisation IA à Villejuif
     </motion.p>
   );
 }
 
 function HeroTitles() {
   return (
-    <div className="flex w-full max-w-3xl flex-col space-y-5 overflow-hidden pt-8">
+    <div className="flex w-full max-w-4xl flex-col space-y-6 overflow-hidden pt-8">
       <motion.h1
-        className="text-center text-[2.6rem] font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl md:text-7xl"
+        className="text-center text-[2.7rem] font-semibold leading-[1.04] tracking-[-0.035em] text-foreground sm:text-6xl md:text-7xl lg:text-[5.4rem]"
         initial={{ filter: "blur(10px)", opacity: 0, y: 50 }}
         animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
         transition={{ duration: 1, ease }}
@@ -79,7 +78,6 @@ function HeroCTA() {
           )}
         >
           Réserver mon audit offert
-          <ArrowRight className="size-4" />
         </a>
         <Link
           href="/#services"

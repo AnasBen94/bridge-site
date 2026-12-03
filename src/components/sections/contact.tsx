@@ -3,7 +3,7 @@
 import { GIcon } from "@/components/brand";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Rise } from "@/components/motion-bits";
-import Section, { Eyebrow, G } from "@/components/section";
+import Section, { Eyebrow } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -105,7 +105,7 @@ export default function Contact() {
         <div>
           <Eyebrow>Contact</Eyebrow>
           <Rise
-            lines={["Parlons de", <G key="g">votre activité</G>]}
+            lines={["Parlons de", "votre activité"]}
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">

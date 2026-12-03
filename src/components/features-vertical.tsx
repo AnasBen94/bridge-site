@@ -105,7 +105,16 @@ export default function Features({ collapseDelay = 5000, data = [] }: FeaturesPr
                   />
                 </div>
                 <div className="relative flex items-center">
-                  <div className="mx-2 flex size-12 shrink-0 items-center justify-center sm:mx-5">{item.icon}</div>
+                  <div className="mx-2 flex size-12 shrink-0 items-center justify-center sm:mx-5">
+                    <span
+                      className={cn(
+                        "grid size-10 place-items-center rounded-full text-sm font-bold tabular-nums transition-colors duration-500",
+                        currentIndex === index ? "bg-brand text-neutral-900" : "bg-neutral-100 text-neutral-500"
+                      )}
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
                   <AccordionTrigger className="pl-0">
                     <span
                       className={cn(
@@ -123,11 +132,11 @@ export default function Features({ collapseDelay = 5000, data = [] }: FeaturesPr
           </Accordion.Root>
         </div>
 
-        <div className="relative h-[420px] w-full">
+        <div className="relative h-[440px] w-full">
           <AnimatePresence mode="wait">
             <motion.div
               key={active?.id}
-              className="absolute inset-0"
+              className="absolute inset-0 flex items-center"
               initial={{ opacity: 0, scale: 0.98, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98 }}
