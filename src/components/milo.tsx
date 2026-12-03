@@ -291,19 +291,17 @@ export default function Milo() {
     const first = setTimeout(doBlink, 600);
     if (reduce) return () => clearTimeout(first);
 
-    // Milo regarde partout : ses yeux filent vers les bords de son corps (haut, bas, côtés),
-    // en penchant un peu, et suivent la souris quand elle bouge. Au repos pendant la conversation.
+    // Milo regarde autour de lui, calmement : de petits regards vers les côtés, le haut ou le bas,
+    // avec une légère inclinaison (comme les mascottes de référence), et il suit doucement la souris.
     const spots: Eyes[] = [
-      [-15, -11, -8, 0.94], // en haut à gauche
-      [14, -10, 10, 0.94], // en haut à droite
-      [-16, 2, -4, 0.95], // tout à gauche
-      [16, 3, 4, 0.95], // tout à droite
-      [0, 15, 0, 0.94], // en bas
-      [-11, 13, -6, 0.94], // en bas à gauche
-      [11, 13, 6, 0.94], // en bas à droite
-      [0, -13, 0, 0.95], // en haut
-      [6, -4, 14, 1], // tête penchée
-      [-6, -3, -14, 1], // tête penchée de l’autre côté
+      [-7, -5, -6, 1], // en haut à gauche, un peu penché
+      [7, -5, 6, 1], // en haut à droite
+      [-8, 1, -3, 1], // à gauche
+      [8, 1, 3, 1], // à droite
+      [0, 7, 0, 1], // en bas
+      [-5, 6, -4, 1], // en bas à gauche
+      [5, 6, 4, 1], // en bas à droite
+      [0, -6, 0, 1], // en haut
     ];
     let lastSpot = -1;
     let lastPointer = 0;
@@ -318,42 +316,33 @@ export default function Milo() {
         const dx = e.clientX - (r.left + r.width / 2);
         const dy = e.clientY - (r.top + r.height / 2);
         const dist = Math.hypot(dx, dy) || 1;
-        const f = Math.min(1, dist / 380);
-        setEyes([(dx / dist) * 16 * f, (dy / dist) * 14 * f, Math.max(-10, Math.min(10, dx / 50)), 1 - 0.06 * f]);
+        const f = Math.min(1, dist / 500);
+        setEyes([(dx / dist) * 8 * f, (dy / dist) * 6 * f, Math.max(-5, Math.min(5, dx / 140)), 1]);
       });
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
     let timer: ReturnType<typeof setTimeout>;
     const step = () => {
-      const wait = 800 + Math.random() * 1300;
-      const idle = !openRef.current && !document.hidden && Date.now() - lastPointer > 2000;
+      const wait = 2200 + Math.random() * 2200;
+      const idle = !openRef.current && !document.hidden && Date.now() - lastPointer > 2500;
       if (openRef.current) setEyes(CENTER);
       else if (idle) {
         const r = Math.random();
-        if (r < 0.15) {
+        if (r < 0.3) {
           setEyes(CENTER);
-          doBlink();
+          if (Math.random() < 0.5) setTimeout(doBlink, 300);
         } else {
           let i = Math.floor(Math.random() * spots.length);
           if (i === lastSpot) i = (i + 1) % spots.length;
           lastSpot = i;
           setEyes(spots[i]);
-          if (Math.random() < 0.25) setTimeout(doBlink, 380);
-          // de temps en temps, un deuxième coup d’œil rapide ailleurs
-          if (Math.random() < 0.3) {
-            setTimeout(() => {
-              if (openRef.current || Date.now() - lastPointer < 2000) return;
-              const j = (i + 3 + Math.floor(Math.random() * 4)) % spots.length;
-              lastSpot = j;
-              setEyes(spots[j]);
-            }, 420);
-          }
+          if (Math.random() < 0.2) setTimeout(doBlink, 900);
         }
       }
       timer = setTimeout(step, wait);
     };
-    timer = setTimeout(step, 1200);
+    timer = setTimeout(step, 1800);
     return () => {
       clearTimeout(first);
       clearTimeout(timer);
@@ -595,7 +584,7 @@ export default function Milo() {
         onClick={() => (open ? closePanel() : openPanel())}
         onMouseEnter={doBlink}
         className={cn(
-          "group relative grid size-[60px] place-items-center border bg-white shadow-[0_14px_34px_-12px_rgba(4,40,60,0.35)] transition-all duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 max-[719px]:size-14",
+          "group relative grid size-[60px] place-items-center border bg-white shadow-[0_6px_18px_-8px_rgba(10,10,10,0.28)] transition-all duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 max-[719px]:size-14",
           open
             ? "rounded-full border-neutral-200 max-[719px]:pointer-events-none max-[719px]:opacity-0"
             : "rounded-[20px] border-[rgba(4,203,252,0.35)] hover:border-[#04cbfc]",
@@ -610,7 +599,7 @@ export default function Milo() {
           )}
         >
           <MiloFace
-            className="size-10 [filter:drop-shadow(0_6px_12px_rgba(4,203,252,0.35))] motion-safe:group-hover:animate-[milo-hop_0.6s_cubic-bezier(.34,1.56,.64,1)]"
+            className="size-10 motion-safe:group-hover:animate-[milo-hop_0.6s_cubic-bezier(.34,1.56,.64,1)]"
             eyesStyle={eyesStyle}
           />
         </span>
