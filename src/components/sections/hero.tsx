@@ -16,7 +16,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 function HeroPill() {
   return (
     <motion.p
-      className="glass-tint flex w-auto items-center gap-2 whitespace-pre rounded-full px-3 py-1 text-xs font-medium text-neutral-800 sm:text-sm"
+      className="glass glass-soft relative flex w-auto items-center gap-2 whitespace-pre rounded-full px-3.5 py-1.5 text-xs font-medium text-neutral-900 sm:text-sm"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease }}
@@ -49,7 +49,7 @@ function HeroTitles() {
         ))}
       </motion.h1>
       <motion.p
-        className="mx-auto max-w-xl text-balance text-center text-lg leading-8 text-neutral-600 sm:text-xl sm:leading-9"
+        className="mx-auto max-w-xl text-balance text-center text-lg leading-8 text-neutral-800 sm:text-xl sm:leading-9"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.8, ease }}
@@ -76,7 +76,7 @@ function HeroCTA() {
           rel="noopener"
           className={cn(
             buttonVariants({ variant: "default" }),
-            "btn-brand h-12 w-full rounded-full px-7 text-base font-semibold sm:w-auto"
+            "btn-brand btn-pop h-12 w-full rounded-full px-7 text-base font-semibold sm:w-auto"
           )}
         >
           Réserver mon audit offert
@@ -84,15 +84,15 @@ function HeroCTA() {
         <Link
           href="/#services"
           className={cn(
-            buttonVariants({ variant: "outline" }),
-            "h-12 w-full rounded-full px-7 text-base sm:w-auto"
+            buttonVariants({ variant: "ghost" }),
+            "glass glass-soft relative h-12 w-full rounded-full px-7 text-base text-neutral-900 sm:w-auto"
           )}
         >
           Voir nos services
         </Link>
       </motion.div>
       <motion.p
-        className="mt-5 text-sm text-neutral-500"
+        className="mt-5 text-sm text-neutral-800"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.0, duration: 0.8 }}
@@ -106,13 +106,11 @@ function HeroCTA() {
 function HeroImage() {
   return (
     <motion.div
-      className="relative isolate mx-auto mt-20 flex w-full max-w-5xl items-center justify-center sm:mt-24"
+      className="relative isolate mx-auto mt-14 flex w-full max-w-5xl items-center justify-center sm:mt-16"
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.1, duration: 1, ease }}
     >
-      {/* Vagues animées derrière, verre dépoli par-dessus. */}
-      <WaveBackdrop className="-inset-x-4 -top-8 bottom-[14%] -z-10 sm:-inset-x-10 sm:-top-12 sm:rounded-[44px] lg:-inset-x-20" />
       <div className="glass window-lift relative w-full rounded-[22px] p-3 sm:rounded-[32px] sm:p-5">
         <div className="relative rounded-xl">
           <HeroDashboard />
@@ -125,13 +123,16 @@ function HeroImage() {
 
 export default function Hero() {
   return (
-    <section id="hero" aria-label="Accueil" className="relative isolate overflow-x-clip">
-      <div className="relative flex w-full flex-col items-center justify-start px-4 pt-16 sm:px-6 sm:pt-20 md:pt-24 lg:px-8">
-        <HeroPill />
-        <HeroTitles />
-        <HeroCTA />
-        <HeroImage />
-        <div className="pointer-events-none absolute inset-x-0 -bottom-12 h-1/4 bg-gradient-to-t from-background via-background to-transparent" />
+    <section id="hero" aria-label="Accueil" className="relative isolate overflow-x-clip px-2 pt-1 sm:px-4 sm:pt-2">
+      {/* Tout le haut de l’accueil sur le fond en vagues animées. */}
+      <div className="relative isolate overflow-hidden rounded-[28px] [mask-image:linear-gradient(to_bottom,#000_70%,transparent)] sm:rounded-[44px]">
+        <WaveBackdrop veil className="inset-0 -z-10" />
+        <div className="relative flex w-full flex-col items-center justify-start px-3 pt-14 sm:px-6 sm:pt-20 md:pt-24 lg:px-8">
+          <HeroPill />
+          <HeroTitles />
+          <HeroCTA />
+          <HeroImage />
+        </div>
       </div>
     </section>
   );

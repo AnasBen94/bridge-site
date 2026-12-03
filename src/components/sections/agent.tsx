@@ -1,3 +1,4 @@
+import GlassStage from "@/components/glass-stage";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Rise } from "@/components/motion-bits";
 import Section, { Eyebrow } from "@/components/section";
@@ -15,7 +16,7 @@ const steps = [
 
 export default function Agent() {
   return (
-    <Section id="agent" className="bg-neutral-100/70">
+    <Section id="agent">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <Eyebrow>Agent commercial IA</Eyebrow>
@@ -53,7 +54,9 @@ export default function Agent() {
           </ol>
         </div>
         <BlurFade inView delay={0.2}>
-          <AgentPipeline />
+          <GlassStage>
+            <AgentPipeline />
+          </GlassStage>
         </BlurFade>
       </div>
     </Section>

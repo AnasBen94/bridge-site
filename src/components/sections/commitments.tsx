@@ -33,7 +33,7 @@ const items = [
 
 export default function Commitments() {
   return (
-    <section id="engagements" className="bg-neutral-100/70">
+    <section id="engagements">
       <div className="container mx-auto grid max-w-7xl gap-12 px-5 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Nos engagements</Eyebrow>

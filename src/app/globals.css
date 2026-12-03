@@ -96,6 +96,7 @@
   }
 
   html {
+    background: var(--background);
     overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
@@ -109,7 +110,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply text-foreground antialiased;
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
@@ -278,6 +279,24 @@
     }
   }
 
+  /* Verre pour les petits éléments (pastille, bouton) : ombre plus légère. */
+  .glass.glass-soft {
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 0 14px rgba(255, 255, 255, 0.35),
+      0 10px 24px -12px rgba(3, 90, 125, 0.4);
+  }
+  .glass.glass-soft:hover {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.4) 48%, rgba(255, 255, 255, 0.6));
+  }
+  /* Bouton dégradé posé sur les vagues : liseré blanc pour qu’il ressorte. */
+  .btn-brand.btn-pop {
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.9),
+      0 1px 0 rgba(255, 255, 255, 0.5) inset,
+      0 16px 32px -14px rgba(3, 90, 125, 0.6);
+  }
+
   /* Petite pastille en verre teinté (comme « Mettre à niveau » chez Perplexity). */
   .glass-tint {
     background: linear-gradient(180deg, rgba(4, 203, 252, 0.11), rgba(134, 251, 166, 0.09));
@@ -323,6 +342,26 @@
   .wave-c {
     animation: wave-c 18s ease-in-out infinite alternate;
   }
+  /* Fond de soie du site (volutes floutées cyan → menthe sur blanc). */
+  .silk-layer {
+    position: absolute;
+    left: -15%;
+    top: -15%;
+    width: 130%;
+    height: 130%;
+    will-change: transform;
+    animation: silk-drift 38s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .silk-layer {
+      animation: none;
+    }
+  }
+  .waves-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0) 60%);
+  }
   .waves-paused,
   .waves-paused > * {
     animation-play-state: paused;
@@ -335,6 +374,10 @@
   }
 }
 
+@keyframes silk-drift {
+  from { transform: translate3d(-3%, -2%, 0) rotate(-4deg) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) rotate(5deg) scale(1.08); }
+}
 @keyframes waves-pan {
   from { background-position: 0% 20%; }
   to { background-position: 100% 80%; }

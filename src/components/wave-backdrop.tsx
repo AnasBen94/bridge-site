@@ -4,10 +4,11 @@
    posé derrière les panneaux en verre. L’animation se met en pause hors de l’écran. */
 
 import { cn } from "@/lib/utils";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 
-export default function WaveBackdrop({ className }: { className?: string }) {
+export default function WaveBackdrop({ className, veil = false }: { className?: string; veil?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
+  const uid = useId().replace(/:/g, "");
 
   useEffect(() => {
     const el = ref.current;
@@ -28,28 +29,30 @@ export default function WaveBackdrop({ className }: { className?: string }) {
       </svg>
       <svg className="wave wave-a" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="wave-a-fill" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id={`wa-${uid}`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#fff" stopOpacity="0.42" />
             <stop offset="1" stopColor="#fff" stopOpacity="0.12" />
           </linearGradient>
         </defs>
         <path
-          fill="url(#wave-a-fill)"
+          fill={`url(#wa-${uid})`}
           d="M-120,150 C120,40 250,330 520,280 C790,230 830,70 1080,150 C1330,230 1280,450 1030,510 C780,570 650,440 430,540 C210,640 40,580 -120,660 Z"
         />
       </svg>
       <svg className="wave wave-b" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="wave-b-fill" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id={`wb-${uid}`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#fff" stopOpacity="0.3" />
             <stop offset="1" stopColor="#fff" stopOpacity="0.14" />
           </linearGradient>
         </defs>
         <path
-          fill="url(#wave-b-fill)"
+          fill={`url(#wb-${uid})`}
           d="M-120,790 C170,650 320,840 580,720 C840,600 780,440 1020,460 C1260,480 1320,720 1720,650 L1720,1020 L-120,1020 Z"
         />
       </svg>
+      {/* voile blanc léger en haut, pour garder le texte bien lisible */}
+      {veil ? <span className="waves-veil" /> : null}
     </div>
   );
 }
