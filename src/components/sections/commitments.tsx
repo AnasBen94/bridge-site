@@ -49,7 +49,7 @@ export default function Commitments() {
         <ul className="divide-y divide-neutral-300/70 border-y border-neutral-300/70">
           {items.map((item) => (
             <li key={item.title} className="grid grid-cols-[auto_1fr] gap-x-5 py-7">
-              <GIcon icon={item.icon} className="mt-0.5 size-7" />
+              <GIcon icon={item.icon} className="-mt-1 size-12" />
               <div>
                 <h3 className="text-xl font-semibold">{item.title}</h3>
                 <p className="mt-2 leading-7 text-neutral-600">{item.text}</p>

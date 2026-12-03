@@ -4,7 +4,6 @@
    arrivent un par un sur l’écran verrouillé. Exemples de messages, pas des témoignages. */
 
 import Section from "@/components/section";
-import WaveBackdrop from "@/components/wave-backdrop";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -19,7 +18,6 @@ const messages = [
 ];
 const AGO = ["maintenant", "il y a 4 min", "il y a 12 min", "il y a 25 min"];
 const ease = [0.16, 1, 0.3, 1] as const;
-
 
 function StatusBar() {
   return (
@@ -95,12 +93,6 @@ export default function Daily() {
       description="Réponses de prospects, comptes rendus, devis, paiements : vous recevez l’essentiel au bon moment, sans rien chercher."
     >
       <div ref={ref} className="relative isolate mt-12">
-        {/* Vagues animées, plaque de verre dépoli par-dessus, puis l’iPhone devant. */}
-        <WaveBackdrop className="left-1/2 top-[16%] -z-10 h-[70%] w-[min(960px,100vw)] -translate-x-1/2 sm:rounded-[44px]" />
-        <div
-          aria-hidden="true"
-          className="glass pointer-events-none absolute left-1/2 top-[27%] -z-10 h-[52%] w-[min(620px,94vw)] -translate-x-1/2 rounded-[34px]"
-        />
         <Phone>
           <div className="pt-[68px] text-center text-white">
             <p className="text-sm font-medium text-white/80">Jeudi</p>
