@@ -146,7 +146,7 @@
       else if (!v.paused) v.pause();
     });
   }, { rootMargin: '200px 0px' });
-  vids.forEach(function (v) { v.muted = true; vio.observe(v); });
+  vids.forEach(function (v) { v.muted = true; var on = function () { v.classList.add('on'); }; v.addEventListener('playing', on); v.addEventListener('loadeddata', on); vio.observe(v); });
 
   // navigation : fond blanc après l'accueil
   var onNav = function () { if (nav) nav.classList.toggle('solid', window.scrollY > 40); };

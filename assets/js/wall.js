@@ -117,7 +117,7 @@
     if (o.badge) {
       try {
         var g = document.createElement("canvas").getContext("2d")
-        g.font = "300 " + BADGE_PX + "px 'SF Pro Rounded', ui-rounded, 'Arial Rounded MT Bold', 'Varela Round', " + o.font
+        g.font = "500 " + BADGE_PX + "px " + o.font
         var bw = g.measureText(o.badge).width + o.badge.length * 0.25
         badgePx = bw > BADGE_MAX_W ? (BADGE_PX * BADGE_MAX_W) / bw : BADGE_PX
       } catch (e) { /* taille par défaut */ }
@@ -234,7 +234,7 @@
         "</g></svg>" +
         '<div style="position:absolute;left:23.5px;top:24.5px;width:80px;height:80px;border-radius:50%;background:' + sphere + ';box-shadow:inset -2px -3px 5px rgba(120,240,230,.32), inset 2px 2px 3px rgba(220,255,250,.12), 0 5px 9px rgba(0,14,20,.38)">' +
         '<div style="position:absolute;inset:0;border-radius:50%;padding:1px;background:' + ring + ";" + maskCss + '"></div>' +
-        (o.badge ? '<div style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:\'SF Pro Rounded\',ui-rounded,\'Arial Rounded MT Bold\',\'Varela Round\',' + esc(o.font) + ";font-size:" + badgePx + 'px;line-height:1;letter-spacing:.25px;font-weight:300;color:rgba(170,245,232,.95);white-space:nowrap;user-select:none">' + esc(o.badge) + "</div>" : "") +
+        (o.badge ? '<div style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:' + esc(o.font) + ";font-size:" + badgePx + 'px;line-height:1;letter-spacing:.25px;font-weight:500;color:rgba(170,245,232,.95);white-space:nowrap;user-select:none">' + esc(o.badge) + "</div>" : "") +
         "</div>" +
         '<div style="position:absolute;left:26.5px;right:22px;top:139px;font-family:' + esc(o.font) + ";font-size:25.6px;line-height:28.6px;font-weight:400;letter-spacing:-.05px;color:" + o.text + ';white-space:pre-line;-webkit-font-smoothing:antialiased">' + esc(msg) + "</div>" +
         '<svg width="' + CW + '" height="' + CH + '" viewBox="0 0 ' + CW + " " + CH + '" style="position:absolute;inset:0;overflow:visible" aria-hidden="true"><defs>' +
