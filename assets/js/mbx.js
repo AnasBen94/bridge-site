@@ -391,7 +391,7 @@
       tgt.set(mobile ? 0 : 0.2, (mobile ? 1.55 : 0.8) * intro + (mobile ? 0.9 - outro * 1.6 : 0.25), 0); camera.lookAt(tgt);
 
       // écran
-      const bright = ss(0.45, 1, intro);
+      const bright = ss(0.02, 0.45, intro);
       scrMat.color.setScalar(0.08 + 0.92 * bright);
       const shown = s >= 3.89 ? 4 : Math.floor(s + 0.11);
       const q = idx < 4 ? cl(fr / 0.76) : 1;

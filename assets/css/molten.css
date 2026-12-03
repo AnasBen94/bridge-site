@@ -1,5 +1,4 @@
 /* Bridge — accueil v10 « encre liquide » (structure inspirée du modèle Molten Ink, MIT) aux couleurs de Bridge */
-@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/caveat-latin-700-normal.woff2) format('woff2')}
 .mi{--ink:#0B0F12;--ink2:#30373C;--mut:#6B7379;--line:#E6E8EA;--soft:#F4F6F7;--cyan:#04CBFC;--mint:#86FBA6;--grad:linear-gradient(90deg,#04CBFC,#86FBA6);--grad-d:linear-gradient(135deg,#04CBFC,#86FBA6);--pad:clamp(16px,2.4vw,34px);--ease:cubic-bezier(.16,1,.3,1);
   position:relative;width:100%;background:#fff;color:var(--ink);font-family:'DM Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
 .mi *{box-sizing:border-box}
@@ -19,7 +18,7 @@
 .mi-pill:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .mi-pill.g{border-color:transparent;background:var(--grad);color:#04141A}
 .mi-pill.g:hover{box-shadow:0 10px 26px -10px rgba(4,203,252,.7);background:var(--grad);color:#04141A}
-.mi-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.mi-btn{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
 .mi-btn.g{background:var(--grad);color:#04141A}
 .mi-btn.g:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(4,203,252,.75)}
 .mi-btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
@@ -52,7 +51,7 @@
 .mi-head{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:17%;display:flex;flex-direction:column;align-items:flex-start}
 .mi-mark{margin:0;display:flex;align-items:baseline;gap:.08em;line-height:.86;white-space:nowrap}
 .mi-name{font-weight:700;font-size:clamp(64px,15vw,250px);letter-spacing:-.07em}
-.mi-script{font-family:Caveat,'Segoe Script','Brush Script MT',cursive;font-weight:700;font-size:clamp(70px,13.5vw,230px);letter-spacing:-.02em;line-height:.7;padding:0 .14em;margin:0 -.14em;background:var(--grad-d);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-mask-image:linear-gradient(90deg,#000 var(--w,0%),transparent calc(var(--w,0%) + 6%));mask-image:linear-gradient(90deg,#000 var(--w,0%),transparent calc(var(--w,0%) + 6%))}
+.mi-script{font-family:inherit;font-weight:700;font-size:clamp(38px,7.8vw,132px);letter-spacing:-.055em;line-height:1;padding:0 .08em .06em;margin:0 -.08em;background:var(--grad-d);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-mask-image:linear-gradient(90deg,#000 var(--w,0%),transparent calc(var(--w,0%) + 6%));mask-image:linear-gradient(90deg,#000 var(--w,0%),transparent calc(var(--w,0%) + 6%))}
 .mi-tag{margin:calc(clamp(64px,15vw,250px) * .22 + 8px) 0 0;max-width:480px;font-size:11px;font-weight:600;letter-spacing:.16em;line-height:1.5;text-transform:uppercase;color:var(--ink2)}
 .mi-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:4}
 .mi-inkc{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
@@ -62,9 +61,9 @@
 /* bande vidéo qui s'agrandit */
 .mi-reel{position:relative;height:200svh}
 .mi-reel-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.mi-reel-card{position:relative;width:100%;height:100%;overflow:hidden;background:#EAF7FB;will-change:clip-path}
+.mi-reel-card{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(60% 70% at 78% 22%,rgba(134,251,166,.55),transparent 70%),radial-gradient(55% 65% at 18% 80%,rgba(4,203,252,.40),transparent 70%),#EAF7FB;will-change:clip-path}
 .mi-reel-card video{position:absolute;left:50%;top:50%;width:120%;height:120%;object-fit:cover;transform:translate(-50%,-50%)}
-.mi-reel-cap{position:absolute;left:var(--pad);bottom:clamp(20px,4vw,52px);color:var(--ink);display:flex;flex-direction:column;gap:10px;max-width:900px}
+.mi-reel-cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(24px,5vw,64px);color:var(--ink);pointer-events:none;display:flex;flex-direction:column;gap:10px;max-width:900px}
 .mi-reel-cap b{font-size:clamp(30px,5.4vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1}
 .mi-reel-cap small{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 
@@ -84,8 +83,11 @@
 .mi-works{position:relative;padding:clamp(70px,9vw,130px) var(--pad) clamp(60px,8vw,120px);isolation:isolate}
 .mi-works-c{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 .mi-works-head{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(24px,4vw,56px)}
-.mi-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}
-.mi-card{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6% 6% 16%}
+.mi-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);list-style:none;margin:0;padding:0}
+.mi-card{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6% 6% 16%;border-radius:clamp(18px,1.8vw,28px);overflow:hidden;isolation:isolate;background:radial-gradient(80% 70% at 50% 38%,#fff 0%,color-mix(in srgb,var(--tile,#04CBFC) 22%,#fff) 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tile,#04CBFC) 35%,#fff);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.mi-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tile,#04CBFC) 60%,#fff),0 24px 50px -28px rgba(4,60,80,.45)}
+.mi video{opacity:0;transition:opacity .7s var(--ease)}
+.mi video.on{opacity:1}
 .mi-card video{width:86%;height:auto;aspect-ratio:16/9;object-fit:cover;mix-blend-mode:multiply;border-radius:6px;transition:transform .6s cubic-bezier(.2,.8,.2,1);-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 62%,transparent 100%)}
 .mi-card:hover video{transform:scale(1.05) rotate(-2deg)}
 .mi-meta{position:absolute;left:7%;right:7%;bottom:6%;display:grid;gap:4px}
@@ -195,7 +197,7 @@
   .mi-navr .mi-pill.g{padding:8px 12px;letter-spacing:.08em}
 }
 @media (max-width:720px) and (orientation:portrait){
-  .mi-head{top:15%}.mi-name{font-size:25vw}.mi-script{font-size:21vw}.mi-mark{flex-wrap:wrap;row-gap:0}.mi-name{line-height:1.1}.mi-script{line-height:1.3}
+  .mi-head{top:15%}.mi-name{font-size:25vw}.mi-script{font-size:14vw}.mi-mark{flex-wrap:wrap;row-gap:0}.mi-name{line-height:1.1}.mi-script{line-height:1.15}
   .mi-tag{margin-top:14px}
   .mi-gadget{left:54%;top:81%;width:74vw}
 }
@@ -206,3 +208,6 @@
 .mi-aw .aw{position:relative;margin:clamp(36px,4vw,60px) auto 0;max-width:1320px;height:clamp(520px,80svh,820px);border-radius:clamp(20px,2.4vw,34px);overflow:hidden;background:#04141B;box-shadow:0 40px 80px -40px rgba(4,40,60,.45)}
 .mi-aw .aw-card:focus-visible .aw-glass{box-shadow:0 0 0 2px #86FBA6,0 22px 46px -18px rgba(0,10,16,.5)}
 @media (max-width:640px){.mi-aw .aw{border-radius:20px;height:clamp(480px,74svh,640px)}}
+
+/* visuels toujours lisibles : la tuile reste visible même si la vidéo ne se lance pas */
+.mi-works-c{display:none}
