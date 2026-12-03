@@ -2,7 +2,8 @@
 
 import { GIcon } from "@/components/brand";
 import BlurFade from "@/components/magicui/blur-fade";
-import Section from "@/components/section";
+import { Rise } from "@/components/motion-bits";
+import Section, { Eyebrow, G } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -102,10 +103,11 @@ export default function Contact() {
     <Section id="contact" innerClassName="py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">Contact</p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-            Parlons de votre activité
-          </h2>
+          <Eyebrow>Contact</Eyebrow>
+          <Rise
+            lines={["Parlons de", <G key="g">votre activité</G>]}
+            className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
+          />
           <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">
             Décrivez votre besoin en quelques mots. Anas vous répond personnellement.
           </p>

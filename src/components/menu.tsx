@@ -16,7 +16,13 @@ import {
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
-export default function NavigationMenuDemo() {
+/* Trait en dégradé sous la rubrique de la section affichée. */
+const activeLine =
+  "relative after:pointer-events-none after:absolute after:inset-x-4 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand after:opacity-0 after:transition-opacity after:duration-300 data-[current=true]:after:opacity-100";
+
+const sectionOf = (href?: string) => (href && href.includes("#") ? href.split("#")[1] : "");
+
+export default function NavigationMenuDemo({ active = "" }: { active?: string }) {
   return (
     <NavigationMenu>
       <NavigationMenuList>
@@ -24,7 +30,12 @@ export default function NavigationMenuDemo() {
           <NavigationMenuItem key={index}>
             {"trigger" in item && item.trigger ? (
               <>
-                <NavigationMenuTrigger>{item.trigger}</NavigationMenuTrigger>
+                <NavigationMenuTrigger
+                  data-current={active === sectionOf(item.content.items[0]?.href)}
+                  className={activeLine}
+                >
+                  {item.trigger}
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul
                     className={cn(
@@ -62,7 +73,11 @@ export default function NavigationMenuDemo() {
               </>
             ) : (
               <NavigationMenuLink asChild>
-                <Link href={("href" in item && item.href) || "/"} className={navigationMenuTriggerStyle()}>
+                <Link
+                  href={("href" in item && item.href) || "/"}
+                  data-current={"href" in item && active === sectionOf(item.href)}
+                  className={cn(navigationMenuTriggerStyle(), activeLine)}
+                >
                   {"label" in item ? item.label : ""}
                 </Link>
               </NavigationMenuLink>

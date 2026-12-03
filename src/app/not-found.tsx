@@ -1,4 +1,5 @@
 import { BridgeLogo } from "@/components/brand";
+import { Eyebrow } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -14,9 +15,7 @@ export default function NotFound() {
     <main className="grid min-h-screen place-items-center px-5 py-10 text-center">
       <div className="grid justify-items-center gap-5">
         <BridgeLogo className="h-14" gradientId="logo-404" />
-        <span className="rounded-full border border-neutral-200 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
-          Erreur 404
-        </span>
+        <Eyebrow>Erreur 404</Eyebrow>
         <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Cette page n’existe plus</h1>
         <p className="max-w-md text-neutral-600">
           Le site a été réorganisé : tout se trouve désormais sur la page d’accueil.

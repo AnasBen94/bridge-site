@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/section";
 import Footer from "@/components/sections/footer";
 import Header from "@/components/sections/header";
 import { LEGAL_HTML, LEGAL_UPDATED } from "@/lib/legal";
@@ -14,7 +15,7 @@ export default function MentionsLegales() {
     <>
       <Header />
       <main id="contenu" className="container mx-auto max-w-3xl px-5 py-16 md:py-24">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">Bridge</p>
+        <Eyebrow>Bridge</Eyebrow>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">Mentions légales</h1>
         <p className="mt-3 text-neutral-500">Dernière mise à jour&nbsp;: {LEGAL_UPDATED}</p>
         <div

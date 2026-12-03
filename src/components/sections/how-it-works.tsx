@@ -1,6 +1,7 @@
 import { GIcon } from "@/components/brand";
 import Features from "@/components/features-vertical";
 import BlurFade from "@/components/magicui/blur-fade";
+import { CountUp } from "@/components/motion-bits";
 import Section from "@/components/section";
 import { StepAppointment, StepNewRequest, StepQuestions, StepQuote } from "@/components/visuals";
 import { CalendarCheck, FileText, Inbox, MessagesSquare } from "lucide-react";
@@ -44,13 +45,15 @@ export default function HowItWorks() {
     <Section
       id="exemple"
       title="Exemple · Atelier Durand, artisan"
-      subtitle="Une demande arrive. Tout le reste suit."
+      subtitle={["Une demande arrive.", <span key="m" className="text-neutral-400">Tout le reste suit.</span>]}
     >
       <Features data={data} collapseDelay={5000} />
       <BlurFade inView>
         <div className="mx-auto grid max-w-5xl items-center gap-8 rounded-2xl border border-neutral-200 p-6 sm:p-8 md:grid-cols-[auto_1fr]">
           <div>
-            <p className="text-5xl font-semibold tracking-tight md:text-6xl">312 heures</p>
+            <p className="text-5xl font-semibold tracking-tight md:text-6xl">
+              <CountUp to={312} className="text-brand tabular-nums" /> heures
+            </p>
             <p className="mt-1 text-neutral-600">gagnées par an</p>
           </div>
           <div className="md:border-l md:border-neutral-200 md:pl-8">
@@ -61,7 +64,7 @@ export default function HowItWorks() {
                 <li key={t}>
                   <Link
                     href="/#metiers"
-                    className="inline-block rounded-full border border-neutral-200 px-3.5 py-1.5 text-sm transition-colors hover:border-neutral-900"
+                    className="chip-brand inline-block rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium"
                   >
                     {t}
                   </Link>

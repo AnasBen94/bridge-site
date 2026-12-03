@@ -11,7 +11,6 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -125,6 +124,11 @@
   }
 }
 
+/* Dégradé de la marque, utilisable avec les variantes (after:, hover:…). */
+@utility bg-brand {
+  background-image: var(--brand-gradient);
+}
+
 @layer utilities {
   .container {
     width: 100%;
@@ -140,9 +144,6 @@
     }
   }
 
-  .bg-brand {
-    background-image: var(--brand-gradient);
-  }
 
   /* Bouton principal : dégradé de la marque, texte noir (contraste suffisant). */
   .btn-brand {
@@ -168,6 +169,32 @@
       var(--brand-gradient) border-box;
   }
 
+  /* Texte en dégradé (deuxième ligne des titres, comme la version précédente). */
+  .text-brand {
+    background-image: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Puce : liseré dégradé au survol ou quand elle est active (version précédente). */
+  .chip-brand {
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .chip-brand:hover,
+  .chip-brand:focus-visible,
+  .chip-brand[data-active="true"] {
+    border-color: transparent;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--brand-gradient) border-box;
+    box-shadow: 0 8px 24px -10px rgba(4, 203, 252, 0.55);
+    transform: translateY(-1px);
+    outline: none;
+  }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -175,6 +202,23 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Halo dégradé qui tourne lentement derrière l’aperçu de l’accueil (version précédente). */
+@keyframes halo-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Milo : petit saut au survol (version précédente). */
+@keyframes milo-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-5px) scale(1.04, 0.96); }
+  65% { transform: translateY(0) scale(0.97, 1.03); }
 }
 
 /* Milo : clignement des yeux */

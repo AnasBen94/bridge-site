@@ -106,11 +106,16 @@ function HeroCTA() {
 function HeroImage() {
   return (
     <motion.div
-      className="relative mx-auto mt-14 flex w-full max-w-5xl items-center justify-center"
+      className="relative isolate mx-auto mt-14 flex w-full max-w-5xl items-center justify-center"
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.1, duration: 1, ease }}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(1100px,130vw)] rounded-full opacity-[0.22] blur-[100px] will-change-transform motion-safe:animate-[halo-spin_24s_linear_infinite] motion-reduce:-translate-x-1/2 motion-reduce:-translate-y-1/2"
+        style={{ background: "conic-gradient(from 0deg, #04cbfc, #86fba6, #04cbfc, #86fba6, #04cbfc)" }}
+      />
       <div className="relative w-full rounded-xl">
         <HeroDashboard />
         <BorderBeam size={260} duration={14} delay={2} borderWidth={1.5} colorFrom="#04cbfc" colorTo="#86fba6" />
@@ -121,7 +126,7 @@ function HeroImage() {
 
 export default function Hero() {
   return (
-    <section id="hero" aria-label="Accueil">
+    <section id="hero" aria-label="Accueil" className="overflow-x-clip">
       <div className="relative flex w-full flex-col items-center justify-start px-4 pt-16 sm:px-6 sm:pt-20 md:pt-24 lg:px-8">
         <HeroPill />
         <HeroTitles />

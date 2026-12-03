@@ -1,6 +1,6 @@
 import { GIcon } from "@/components/brand";
 import BlurFade from "@/components/magicui/blur-fade";
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import { BadgeCheck, KeyRound, Receipt, UserCheck, Wrench } from "lucide-react";
 
 const items = [
@@ -36,7 +36,7 @@ export default function Commitments() {
     <Section
       id="engagements"
       title="Nos engagements"
-      subtitle="Ce sur quoi vous pouvez compter"
+      subtitle={["Ce sur quoi", <G key="g">vous pouvez compter</G>]}
       className="bg-neutral-100/70"
     >
       <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-6">

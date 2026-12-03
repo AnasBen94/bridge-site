@@ -553,8 +553,10 @@ export default function Milo() {
         onClick={() => (open ? closePanel() : openPanel())}
         onMouseEnter={doBlink}
         className={cn(
-          "relative grid size-[60px] place-items-center border bg-white shadow-[0_14px_34px_-12px_rgba(10,10,10,0.35)] transition-all duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 max-[719px]:size-14",
-          open ? "rounded-full border-neutral-200 max-[719px]:pointer-events-none max-[719px]:opacity-0" : "rounded-[20px] border-neutral-200 hover:border-neutral-400",
+          "group relative grid size-[60px] place-items-center border bg-white shadow-[0_14px_34px_-12px_rgba(4,40,60,0.35)] transition-all duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 max-[719px]:size-14",
+          open
+            ? "rounded-full border-neutral-200 max-[719px]:pointer-events-none max-[719px]:opacity-0"
+            : "rounded-[20px] border-[rgba(4,203,252,0.35)] hover:border-[#04cbfc]",
           ready ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-4 scale-[0.6] opacity-0"
         )}
       >
@@ -565,7 +567,10 @@ export default function Milo() {
             blink && "milo-blink"
           )}
         >
-          <MiloFace className="size-10" eyesStyle={eyesStyle} />
+          <MiloFace
+            className="size-10 [filter:drop-shadow(0_6px_12px_rgba(4,203,252,0.35))] motion-safe:group-hover:animate-[milo-hop_0.6s_cubic-bezier(.34,1.56,.64,1)]"
+            eyesStyle={eyesStyle}
+          />
         </span>
         <X
           aria-hidden="true"

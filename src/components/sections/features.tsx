@@ -1,6 +1,6 @@
 import { GIcon } from "@/components/brand";
 import Features from "@/components/features-horizontal";
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import { TradePanel } from "@/components/visuals";
 import { Car, HardHat, House, Scale } from "lucide-react";
 
@@ -73,7 +73,7 @@ const data = [
 
 export default function Metiers() {
   return (
-    <Section id="metiers" title="Métiers" subtitle="À chaque métier, ses automatisations">
+    <Section id="metiers" title="Métiers" subtitle={["À chaque métier,", <G key="g">ses automatisations</G>]}>
       <Features collapseDelay={6000} data={data} />
       <p className="mt-10 text-center text-neutral-600">
         Nous travaillons aussi avec le commerce en ligne et les écoles privées.
