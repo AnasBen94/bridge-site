@@ -36,13 +36,20 @@ export function constructMetadata({
       title,
       description,
     },
+    // Logo en dégradé sur fond blanc : onglets Safari/Chrome, résultats Google, écran d’accueil iPhone.
     icons: {
       icon: [
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/assets/img/favicon-b-32.png", type: "image/png", sizes: "32x32" },
+        { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/assets/img/favicon-w-16.png", type: "image/png", sizes: "16x16" },
+        { url: "/assets/img/favicon-w-32.png", type: "image/png", sizes: "32x32" },
+        { url: "/assets/img/favicon-w-48.png", type: "image/png", sizes: "48x48" },
+        { url: "/assets/img/favicon-w-96.png", type: "image/png", sizes: "96x96" },
+        { url: "/assets/img/icon-w-192.png", type: "image/png", sizes: "192x192" },
       ],
-      apple: "/assets/img/apple-touch-icon-b.png",
+      apple: [{ url: "/assets/img/apple-touch-icon-w.png", sizes: "180x180", type: "image/png" }],
     },
+    manifest: "/manifest.webmanifest",
     metadataBase: new URL(siteConfig.url),
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     ...props,

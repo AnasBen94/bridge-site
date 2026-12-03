@@ -91,7 +91,7 @@ export default function Features({ collapseDelay = 6000, data = [] }: FeaturesPr
         id="metier-panel"
         role="tabpanel"
         aria-labelledby={`metier-tab-${Math.max(currentIndex, 0)}`}
-        className="relative overflow-hidden rounded-xl"
+        className="window-lift relative overflow-hidden rounded-xl"
       >
         <p className="mb-4 text-center text-sm text-neutral-600 md:hidden">{active?.content}</p>
         <AnimatePresence mode="wait">

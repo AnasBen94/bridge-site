@@ -4,6 +4,7 @@
    arrivent un par un sur l’écran verrouillé. Exemples de messages, pas des témoignages. */
 
 import Section from "@/components/section";
+import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -20,19 +21,21 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 function StatusBar() {
   return (
-    <div className="flex items-center justify-between px-7 pt-[14px] text-[13px] font-semibold text-white">
-      <span>9:41</span>
-      <span className="flex items-center gap-1.5" aria-hidden="true">
-        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+    // Comme sur un vrai iPhone : l’heure à gauche de la Dynamic Island, les icônes à droite, jamais dessous.
+    <div className="absolute inset-x-0 top-[11px] z-20 grid h-[30px] grid-cols-[1fr_112px_1fr] items-center text-[13px] font-semibold text-white">
+      <span className="justify-self-center pl-2">9:41</span>
+      <span aria-hidden="true" />
+      <span className="flex items-center gap-1 justify-self-center pr-2" aria-hidden="true">
+        <svg width="15" height="10" viewBox="0 0 17 11" fill="currentColor">
           <rect x="0" y="7" width="3" height="4" rx="1" />
           <rect x="4.5" y="5" width="3" height="6" rx="1" />
           <rect x="9" y="2.5" width="3" height="8.5" rx="1" />
           <rect x="13.5" y="0" width="3" height="11" rx="1" />
         </svg>
-        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+        <svg width="14" height="10" viewBox="0 0 15 11" fill="currentColor">
           <path d="M7.5 2.2c2.2 0 4.2.9 5.7 2.3l1.1-1.1A9.6 9.6 0 0 0 7.5.6 9.6 9.6 0 0 0 .7 3.4l1.1 1.1a8 8 0 0 1 5.7-2.3Zm0 3.2c1.3 0 2.5.5 3.4 1.4l1.1-1.1a6.4 6.4 0 0 0-9 0l1.1 1.1c.9-.9 2.1-1.4 3.4-1.4Zm0 3.2c-.4 0-.8.2-1.1.5l1.1 1.1 1.1-1.1c-.3-.3-.7-.5-1.1-.5Z" />
         </svg>
-        <span className="relative flex h-[11px] w-[23px] items-center rounded-[3px] border border-white/60 p-[1.5px]">
+        <span className="relative flex h-[10px] w-[21px] items-center rounded-[3px] border border-white/60 p-[1.5px]">
           <span className="h-full w-[75%] rounded-[1.5px] bg-white" />
         </span>
       </span>
@@ -96,7 +99,7 @@ export default function Daily() {
           style={{ background: "conic-gradient(from 90deg, #04cbfc, #86fba6, #04cbfc)" }}
         />
         <Phone>
-          <div className="mt-8 text-center text-white">
+          <div className="pt-[68px] text-center text-white">
             <p className="text-sm font-medium text-white/80">Jeudi</p>
             <p className="text-[64px] font-semibold leading-none tracking-tight">9:41</p>
           </div>
@@ -107,10 +110,19 @@ export default function Daily() {
                   key={m.key}
                   layout={!reduce}
                   initial={{ opacity: 0, y: -24, scale: 0.96 }}
-                  animate={{ opacity: i === 3 ? 0.55 : 1, y: 0, scale: 1 }}
+                  animate={{ opacity: i === 3 ? 0.6 : 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
+                  whileHover={reduce ? undefined : { scale: 1.06 }}
                   transition={{ duration: 0.55, ease }}
-                  className="rounded-[20px] bg-white/[0.16] px-3.5 py-3 text-white backdrop-blur-xl"
+                  className={cn(
+                    "group/notif relative cursor-default rounded-[20px] px-3.5 py-3 text-white backdrop-blur-xl hover:z-10",
+                    i === 0 ? "notif-glow" : ""
+                  )}
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(4,203,252,0.32), rgba(134,251,166,0.24)) padding-box, linear-gradient(rgba(5,30,38,0.8), rgba(5,30,38,0.8)) padding-box, linear-gradient(135deg, rgba(4,203,252,0.9), rgba(134,251,166,0.8)) border-box",
+                    border: "1px solid transparent",
+                  }}
                 >
                   <div className="flex items-center gap-2 text-[11px] text-white/75">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -118,7 +130,9 @@ export default function Daily() {
                     <span className="font-semibold text-white/90">Agent commercial</span>
                     <span className="ml-auto">{m.ago}</span>
                   </div>
-                  <p className="mt-1.5 text-[14px] font-medium leading-snug">{m.text}</p>
+                  <p className="mt-1.5 text-[14px] font-medium leading-snug transition-[text-shadow] duration-300 group-hover/notif:[text-shadow:0_0_14px_rgba(134,251,166,0.95)]">
+                    {m.text}
+                  </p>
                 </motion.li>
               ))}
             </AnimatePresence>

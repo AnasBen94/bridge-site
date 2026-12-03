@@ -89,7 +89,7 @@ export function HeroDashboard() {
 
   return (
     <div ref={ref}>
-      <MacWindow title="Automatisations" bodyClassName="flex text-left">
+      <MacWindow title="Automatisations" lift={false} bodyClassName="flex text-left">
         <aside className="hidden w-52 shrink-0 border-r border-neutral-100 bg-neutral-50/60 p-3 md:block">
           <p className="px-2 pb-2 pt-1 text-[11px] font-medium uppercase tracking-wider text-neutral-400">
             Atelier Durand
@@ -471,7 +471,7 @@ export function TradePanel({
   rows: { name: string; detail: string }[];
 }) {
   return (
-    <MacWindow title={title} bodyClassName="p-4 text-left sm:p-6">
+    <MacWindow title={title} lift={false} bodyClassName="p-4 text-left sm:p-6">
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm font-semibold">Automatisations</p>
         <span className="flex items-center gap-1.5 text-xs text-neutral-500">

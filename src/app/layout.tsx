@@ -26,7 +26,7 @@ const organization = {
   "@type": "ProfessionalService",
   "@id": "https://bridge-agency.eu/#organization",
   name: "Bridge",
-  logo: "https://bridge-agency.eu/assets/img/icon-b-512.png",
+  logo: "https://bridge-agency.eu/assets/img/icon-w-512.png",
   description:
     "Agence d'automatisation IA pour TPE, PME et indépendants. Automatisation de processus, agents IA et chatbots, agent commercial IA (prospection, devis, factures, comptes rendus), intégration CRM et reporting automatisé.",
   url: "https://bridge-agency.eu",
