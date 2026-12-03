@@ -1,9 +1,8 @@
 "use client";
 
-/* Au quotidien : un iPhone récent (Dynamic Island) où les messages de l’agent commercial
+/* iPhone de l’agent commercial (section « Agent commercial IA » de l’accueil) : un iPhone récent (Dynamic Island) où les messages de l’agent commercial
    arrivent un par un sur l’écran verrouillé. Exemples de messages, pas des témoignages. */
 
-import Section from "@/components/section";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -67,7 +66,7 @@ function Phone({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function Daily() {
+export default function AgentPhone() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { amount: 0.4 });
@@ -86,13 +85,7 @@ export default function Daily() {
   });
 
   return (
-    <Section
-      id="au-quotidien"
-      title="Au quotidien"
-      subtitle="Il vous tient au courant"
-      description="Réponses de prospects, comptes rendus, devis, paiements : vous recevez l’essentiel au bon moment, sans rien chercher."
-    >
-      <div ref={ref} className="relative isolate mt-12">
+      <div ref={ref} className="relative isolate">
         <Phone>
           <div className="pt-[68px] text-center text-white">
             <p className="text-sm font-medium text-white/80">Jeudi</p>
@@ -135,6 +128,5 @@ export default function Daily() {
           <span className="absolute bottom-2.5 left-1/2 h-[5px] w-[120px] -translate-x-1/2 rounded-full bg-white/80" />
         </Phone>
       </div>
-    </Section>
   );
 }

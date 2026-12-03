@@ -100,7 +100,7 @@ export default function Contact() {
   const clear = (name: string) => invalid[name] && setInvalid((s) => ({ ...s, [name]: false }));
 
   return (
-    <Section id="contact" innerClassName="py-20 md:py-28">
+    <Section id="contact" innerClassName="py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           <Eyebrow>Contact</Eyebrow>

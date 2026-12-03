@@ -2,7 +2,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { Rise } from "@/components/motion-bits";
 import Section, { Eyebrow } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
-import { AgentPipeline } from "@/components/visuals";
+import AgentPhone from "@/components/agent-phone";
 import { PAGES } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -62,7 +62,10 @@ export default function Agent() {
           </ol>
         </div>
         <BlurFade inView delay={0.2}>
-          <AgentPipeline />
+          <AgentPhone />
+          <p className="mx-auto mt-6 max-w-sm text-center text-sm leading-6 text-neutral-500">
+            Réponses de prospects, comptes rendus, devis, paiements : vous recevez l’essentiel au bon moment.
+          </p>
         </BlurFade>
       </div>
     </Section>
