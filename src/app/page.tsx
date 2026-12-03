@@ -2,7 +2,6 @@ import Agent from "@/components/sections/agent";
 import Commitments from "@/components/sections/commitments";
 import Contact from "@/components/sections/contact";
 import CTA from "@/components/sections/cta";
-import Daily from "@/components/sections/daily";
 import FAQ from "@/components/sections/faq";
 import Metiers from "@/components/sections/features";
 import Footer from "@/components/sections/footer";
@@ -26,7 +25,6 @@ export default function Home() {
         <Services />
         <Metiers />
         <Agent />
-        <Daily />
         <Pricing />
         <Commitments />
         <FAQ />

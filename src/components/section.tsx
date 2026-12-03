@@ -43,7 +43,7 @@ export default function Section({
   return (
     <section id={id}>
       <div className={className}>
-        <div className={cn("relative container mx-auto max-w-7xl px-5 py-20 md:py-24", innerClassName)}>
+        <div className={cn("relative container mx-auto max-w-7xl px-5 py-16 md:py-20", innerClassName)}>
           {(title || lines.length > 0 || description) && (
             <div className="mx-auto flex flex-col items-center space-y-4 pb-6 text-center">
               {title && <Eyebrow>{title}</Eyebrow>}

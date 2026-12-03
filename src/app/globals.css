@@ -216,6 +216,23 @@
     outline: none;
   }
 
+  /* Bouton blanc à liseré et écriture en dégradé (Milo : « Réserver un audit », envoyer). */
+  .btn-white-brand {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--brand-gradient) border-box;
+    box-shadow: 0 6px 18px -12px rgba(4, 203, 252, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+  .btn-white-brand:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -12px rgba(4, 203, 252, 0.75);
+  }
+  .btn-white-brand:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
