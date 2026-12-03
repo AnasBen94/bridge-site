@@ -13,7 +13,7 @@ export default function Footer() {
               <BridgeLogo className="h-12" gradientId="logo-footer" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-neutral-600">
-              Agence d’automatisation IA pour TPE, PME et indépendants, à Villejuif.
+              Agence d’automatisation IA pour TPE, PME et indépendants.
             </p>
             <ul className="mt-4 space-y-1.5 text-sm">
               <li>
