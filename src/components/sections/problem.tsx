@@ -4,7 +4,7 @@ import Section, { G } from "@/components/section";
 import { cn } from "@/lib/utils";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { GIcon } from "@/components/brand";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 
@@ -58,7 +58,7 @@ function Row({ pain, done, index }: { pain: string; done: string; index: number 
         animate={on ? { opacity: 1, x: 0 } : undefined}
         transition={{ duration: 0.6, ease, delay: d + 0.6 }}
       >
-        <GIcon icon={Check} className="size-8" strokeWidth={3} />
+        <GIcon icon={CheckCircle2} className="size-6" />
         {done}
       </motion.span>
     </li>

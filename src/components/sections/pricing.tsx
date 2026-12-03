@@ -62,7 +62,7 @@ export default function PricingSection() {
               <ul className="mb-6 flex flex-1 flex-col gap-2 text-left text-sm">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start">
-                    <GIcon icon={Check} className="mr-2.5 size-5" strokeWidth={3.25} />
+                    <GIcon icon={Check} className="mr-2 mt-0.5 size-4" strokeWidth={2.5} />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -82,7 +82,7 @@ export default function PricingSection() {
         })}
       </div>
       <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-sm leading-6 text-neutral-600">
-        <GIcon icon={ShieldCheck} className="mr-2 size-7 -translate-y-px align-middle" />
+        <GIcon icon={ShieldCheck} className="mr-1.5 size-5 -translate-y-px align-middle" />
         Prix hors taxes, TVA de 20&nbsp;% en sus. Une nouvelle automatisation est chiffrée à part. Bridge est assurée en
         RC&nbsp;Pro auprès de Hiscox.
       </p>
