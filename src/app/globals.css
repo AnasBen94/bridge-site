@@ -342,21 +342,6 @@
   .wave-c {
     animation: wave-c 18s ease-in-out infinite alternate;
   }
-  /* Fond de soie du site (volutes floutées cyan → menthe sur blanc). */
-  .silk-layer {
-    position: absolute;
-    left: -15%;
-    top: -15%;
-    width: 130%;
-    height: 130%;
-    will-change: transform;
-    animation: silk-drift 38s ease-in-out infinite alternate;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .silk-layer {
-      animation: none;
-    }
-  }
   .waves-veil {
     position: absolute;
     inset: 0;
@@ -374,10 +359,6 @@
   }
 }
 
-@keyframes silk-drift {
-  from { transform: translate3d(-3%, -2%, 0) rotate(-4deg) scale(1); }
-  to { transform: translate3d(3%, 2%, 0) rotate(5deg) scale(1.08); }
-}
 @keyframes waves-pan {
   from { background-position: 0% 20%; }
   to { background-position: 100% 80%; }
