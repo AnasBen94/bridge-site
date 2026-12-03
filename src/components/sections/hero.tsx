@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 
-import Bubbles, { type Bubble as BubbleItem } from "@/components/bubbles";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { buttonVariants } from "@/components/ui/button";
 import { HeroDashboard } from "@/components/visuals";
@@ -12,28 +11,11 @@ import Link from "next/link";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/* Bulles autour du titre et de l’aperçu, surtout sur les côtés. */
-const HERO_BUBBLES: BubbleItem[] = [
-  { x: 7, y: 14, s: 92 },
-  { x: 15, y: 33, s: 44, desk: true },
-  { x: 5, y: 50, s: 128 },
-  { x: 17, y: 66, s: 34, desk: true },
-  { x: 9, y: 83, s: 74 },
-  { x: 91, y: 12, s: 66 },
-  { x: 84, y: 30, s: 112, desk: true },
-  { x: 95, y: 48, s: 40 },
-  { x: 88, y: 66, s: 86, desk: true },
-  { x: 80, y: 85, s: 32, desk: true },
-  { x: 29, y: 7, s: 28, desk: true },
-  { x: 70, y: 9, s: 42, desk: true },
-  { x: 25, y: 50, s: 22, desk: true },
-  { x: 75, y: 54, s: 26, desk: true },
-];
 
 function HeroPill() {
   return (
     <motion.p
-      className="flex w-auto items-center gap-2 whitespace-pre rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
+      className="glass-tint flex w-auto items-center gap-2 whitespace-pre rounded-full px-3 py-1 text-xs font-medium text-neutral-800 sm:text-sm"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease }}
@@ -128,9 +110,17 @@ function HeroImage() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.1, duration: 1, ease }}
     >
-      <div className="window-lift relative w-full rounded-xl">
-        <HeroDashboard />
-        <BorderBeam size={260} duration={14} delay={2} borderWidth={1.5} colorFrom="#04cbfc" colorTo="#86fba6" />
+      {/* Dégradé cyan → menthe juste sous le cadre en verre : il ressort flouté tout autour de la fenêtre. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 bottom-[22%] top-3 -z-10 rounded-[40px] opacity-60 blur-[26px] sm:inset-x-8"
+        style={{ background: "linear-gradient(90deg, #04cbfc, #86fba6)" }}
+      />
+      <div className="glass window-lift relative w-full rounded-[22px] p-2.5 sm:rounded-[30px] sm:p-4">
+        <div className="relative rounded-xl">
+          <HeroDashboard />
+          <BorderBeam size={260} duration={14} delay={2} borderWidth={1.5} colorFrom="#04cbfc" colorTo="#86fba6" />
+        </div>
       </div>
     </motion.div>
   );
@@ -139,7 +129,6 @@ function HeroImage() {
 export default function Hero() {
   return (
     <section id="hero" aria-label="Accueil" className="relative isolate overflow-x-clip">
-      <Bubbles items={HERO_BUBBLES} className="-z-10" />
       <div className="relative flex w-full flex-col items-center justify-start px-4 pt-16 sm:px-6 sm:pt-20 md:pt-24 lg:px-8">
         <HeroPill />
         <HeroTitles />
