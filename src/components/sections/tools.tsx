@@ -39,7 +39,7 @@ export default function Tools() {
     <section id="outils" aria-label="Outils reliés">
       <div className="container mx-auto px-4 py-12 md:px-8">
         <div className="flex justify-center">
-          <Eyebrow>18+ outils déjà reliés</Eyebrow>
+          <Eyebrow>Fonctionne avec les outils que vous utilisez déjà</Eyebrow>
         </div>
         <div className="relative mt-6 [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]">
           <Marquee className="max-w-full [--duration:45s]" pauseOnHover>

@@ -91,7 +91,8 @@ export default function Metiers() {
         ))}
       </ul>
       <p className="mt-6 text-center text-neutral-600">
-        Nous travaillons aussi avec le commerce en ligne et les écoles privées.
+        Votre métier n’est pas dans la liste ? Nous travaillons aussi avec le commerce en ligne, les écoles privées et
+        les commerces de proximité.
       </p>
     </Section>
   );

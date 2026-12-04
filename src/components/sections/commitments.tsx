@@ -47,7 +47,8 @@ export default function Commitments() {
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">
-            Bridge est assurée en RC&nbsp;Pro auprès de Hiscox, y compris pour le développement et l’intégration de
+            Vous ne prenez aucun risque : si l’automatisation ne fait pas ce qui est promis, vous êtes remboursé. Bridge
+            est aussi assurée en RC&nbsp;Pro auprès de Hiscox, y compris pour le développement et l’intégration de
             logiciels.
           </p>
         </div>

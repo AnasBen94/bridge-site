@@ -9,49 +9,51 @@ import {
   MiniReport,
   MiniScenario,
 } from "@/components/visuals";
+import { buttonVariants } from "@/components/ui/button";
+import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 const services = [
   {
     tag: "Automatisation",
-    title: "Demandes → CRM",
-    description: "Chaque demande du site devient une fiche client, sans rien recopier.",
+    title: "Plus rien à recopier",
+    description: "Chaque demande de votre site devient une fiche client complète dans votre CRM.",
     className: "",
     content: <MiniCrm />,
   },
   {
     tag: "Agent IA",
-    title: "Devis préparés",
-    description: "L’IA rédige le devis à partir de vos tarifs. Vous validez, il part.",
+    title: "Des devis prêts à envoyer",
+    description: "L’IA rédige le devis à partir de vos tarifs. Vous relisez, vous validez, il part.",
     className: "",
     content: <MiniQuote />,
   },
   {
     tag: "Assistant IA",
-    title: "Assistant clients",
-    description: "Il répond sur votre site, par e-mail ou sur WhatsApp, avec vos règles.",
+    title: "Chaque client a sa réponse",
+    description: "Un assistant répond sur votre site, par e-mail ou sur WhatsApp, avec vos règles, même le soir.",
     className: "md:row-span-2",
     content: <MiniAssistant />,
   },
   {
     tag: "Agenda",
-    title: "Rendez-vous calés",
-    description: "Le créneau est réservé, la confirmation envoyée, le rappel programmé.",
+    title: "Des rendez-vous pris sans vous",
+    description: "Le client choisit son créneau. La confirmation et le rappel partent tout seuls.",
     className: "md:col-span-2",
     content: <MiniAgenda />,
   },
   {
     tag: "Reporting",
-    title: "Rapports du lundi",
-    description: "Vos chiffres de la semaine sont prêts le lundi matin.",
+    title: "Vos chiffres prêts le lundi",
+    description: "Demandes, devis, chiffre d’affaires de la semaine : tout est prêt le lundi matin, sans tableur à remplir.",
     className: "",
     content: <MiniReport />,
   },
   {
     tag: "Intégrations",
-    title: "Scénarios sur mesure",
-    description: "Vos outils reliés entre eux : Gmail, HubSpot, Sheets, Pennylane…",
+    title: "Vos outils enfin reliés",
+    description: "Gmail, HubSpot, Sheets, Pennylane et bien d’autres : les informations passent d’un outil à l’autre, toutes seules.",
     className: "md:col-span-2",
     content: <MiniScenario />,
   },
@@ -62,7 +64,7 @@ export default function Services() {
     <Section
       id="services"
       title="Services"
-      subtitle={["Des automatisations", <G key="g">taillées pour vous</G>]}
+      subtitle={["Ce que l’IA fait", <G key="g">à votre place</G>]}
       description="Adopter l’IA ne veut pas dire tout changer. Nous commençons par ce qui vous prend le plus de temps, et le reste suit quand vous êtes prêt."
     >
       <div className="mx-auto mt-14 grid max-w-sm grid-cols-1 gap-5 md:max-w-6xl md:grid-cols-3">
@@ -87,6 +89,17 @@ export default function Services() {
             </div>
           </motion.article>
         ))}
+      </div>
+      <div className="mt-12 flex flex-col items-center gap-3 text-center">
+        <a
+          href={siteConfig.links.audit}
+          target="_blank"
+          rel="noopener"
+          className={cn(buttonVariants({ variant: "default" }), "btn-brand h-12 rounded-full px-7 text-base font-medium")}
+        >
+          Réserver mon audit offert
+        </a>
+        <p className="text-sm text-neutral-600">Nous vous disons ce qui vous fera gagner le plus de temps.</p>
       </div>
     </Section>
   );

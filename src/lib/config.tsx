@@ -6,6 +6,9 @@ export const BLUR_FADE_DELAY = 0.15;
 
 export const AUDIT_URL = "https://meetings-eu1.hubspot.com/anas-ben-abdallah";
 
+/* Places restantes au tarif fondateur : à baisser à chaque client fondateur (0 = offre masquée). */
+const FOUNDING_SPOTS: number = 5;
+
 export const siteConfig = {
   name: "Bridge",
   title: "Bridge · Agence d’automatisation IA pour TPE, PME et indépendants",
@@ -37,7 +40,7 @@ export const siteConfig = {
   // Offre (méthode Hormozi) : garantie, délai et rareté réels, à tenir.
   // foundingSpots : places restantes au tarif fondateur, à baisser à chaque client fondateur.
   offer: {
-    foundingSpots: 5,
+    foundingSpots: FOUNDING_SPOTS,
     foundingDiscount: 30,
     delayDays: 14,
   },
@@ -120,6 +123,21 @@ export const siteConfig = {
 
   faqs: [
     {
+      question: "Et si ça ne marche pas ?",
+      answer:
+        "Vous êtes remboursé. Si l’automatisation ne fait pas ce qui est écrit dans le devis, nous vous remboursons la mise en place. Les conditions sont précisées dans le devis.",
+    },
+    {
+      question: "Combien ça coûte ?",
+      answer:
+        `Un projet sur mesure démarre à 1 500 € HT et un assistant IA à 2 500 € HT${FOUNDING_SPOTS > 0 ? ", avec −30 % sur la mise en place pour nos 5 clients fondateurs" : ""}. Le prix exact est écrit dans le devis, après l’audit offert, et il ne change pas sans votre accord.`,
+    },
+    {
+      question: "En combien de temps est-ce en place ?",
+      answer:
+        "Votre première automatisation est en service 14 jours après la validation du devis. Pour un projet plus large, la suite est planifiée avec vous et les délais sont écrits dans le devis.",
+    },
+    {
       question: "Faut-il changer d’outils ?",
       answer:
         "Non. Nous partons de ce que vous utilisez déjà : messagerie, agenda, CRM, logiciel de devis ou de facturation, tableurs. Si un outil dispose d’une API ou permet des exports, il peut en général être connecté.",
@@ -127,7 +145,12 @@ export const siteConfig = {
     {
       question: "Faut-il des compétences techniques ?",
       answer:
-        "Aucune. Nous construisons, testons et mettons en service. À la livraison, nous vous montrons comment tout fonctionne.",
+        "Aucune. Nous construisons, testons et mettons en service. Vous n’avez rien à apprendre : à la livraison, nous vous montrons comment tout fonctionne.",
+    },
+    {
+      question: "Qu’est-ce que l’offre clients fondateurs ?",
+      answer:
+        "Nos 5 premiers clients bénéficient de −30 % sur la mise en place. En échange, nous leur demandons un témoignage une fois l’automatisation en service. L’offre s’arrête quand les 5 places sont prises.",
     },
     {
       question: "L’agent envoie-t-il des messages sans mon accord ?",
@@ -138,21 +161,6 @@ export const siteConfig = {
       question: "Qui a accès à mes comptes et à mes données ?",
       answer:
         "Nous n’accédons qu’à ce dont le projet a besoin, par des accès dédiés que vous contrôlez et pouvez retirer à tout moment. Chaque accès est documenté.",
-    },
-    {
-      question: "En combien de temps est-ce en place ?",
-      answer:
-        "Votre première automatisation est en service 14 jours après la validation du devis. Pour un projet plus large, la suite est planifiée avec vous et les délais sont écrits dans le devis.",
-    },
-    {
-      question: "Et si ça ne marche pas ?",
-      answer:
-        "Vous êtes remboursé. Si l’automatisation ne fait pas ce qui est écrit dans le devis, nous vous remboursons la mise en place. Les conditions sont précisées dans le devis.",
-    },
-    {
-      question: "Qu’est-ce que l’offre clients fondateurs ?",
-      answer:
-        "Nos 5 premiers clients bénéficient de −30 % sur la mise en place. En échange, nous leur demandons un témoignage une fois l’automatisation en service. L’offre s’arrête quand les 5 places sont prises.",
     },
     {
       question: "Que se passe-t-il en cas de panne ?",
