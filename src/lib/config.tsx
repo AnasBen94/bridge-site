@@ -6,14 +6,11 @@ export const BLUR_FADE_DELAY = 0.15;
 
 export const AUDIT_URL = "https://meetings-eu1.hubspot.com/anas-ben-abdallah";
 
-/* Places restantes au tarif fondateur : à baisser à chaque client fondateur (0 = offre masquée). */
-const FOUNDING_SPOTS: number = 5;
-
 export const siteConfig = {
   name: "Bridge",
   title: "Bridge · Agence d’automatisation IA pour TPE, PME et indépendants",
   description:
-    "Votre première automatisation IA en service en 14 jours, dans vos outils. Satisfait ou remboursé. Audit offert, et −30 % pour nos 5 clients fondateurs.",
+    "Votre première automatisation IA en service en 14 jours, dans vos outils. Satisfait ou remboursé. Audit offert, sans engagement.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://bridge-agency.eu",
   keywords: [
     "agence automatisation IA",
@@ -37,15 +34,12 @@ export const siteConfig = {
     rcs: "RCS Créteil 107 183 667",
   },
 
-  // Offre (méthode Hormozi) : garantie, délai et rareté réels, à tenir.
-  // foundingSpots : places restantes au tarif fondateur, à baisser à chaque client fondateur.
+  // Offre (méthode Hormozi) : garantie et délai réels, à tenir.
   offer: {
-    foundingSpots: FOUNDING_SPOTS,
-    foundingDiscount: 30,
     delayDays: 14,
   },
 
-  // Prix hors taxes, « à partir de ». foundingPrice : prix fondateur (−30 % sur la mise en place).
+  // Prix hors taxes, « à partir de ».
   pricing: [
     {
       name: "Audit",
@@ -53,7 +47,6 @@ export const siteConfig = {
       prefix: "",
       period: "",
       note: "sans engagement",
-      foundingPrice: "",
       description:
         "Nous repérons ce qui vous fait perdre le plus de temps et ce que l’IA peut prendre en charge.",
       features: [
@@ -69,7 +62,6 @@ export const siteConfig = {
     {
       name: "Projet sur mesure",
       price: "1 500 €",
-      foundingPrice: "1 050 €",
       prefix: "à partir de",
       period: "HT",
       note: "",
@@ -89,7 +81,6 @@ export const siteConfig = {
     {
       name: "Assistant IA",
       price: "2 500 €",
-      foundingPrice: "1 750 €",
       prefix: "à partir de",
       period: "HT",
       note: "",
@@ -108,7 +99,6 @@ export const siteConfig = {
     {
       name: "Suivi mensuel",
       price: "190 €",
-      foundingPrice: "",
       prefix: "à partir de",
       period: "HT / mois",
       note: "",
@@ -130,7 +120,7 @@ export const siteConfig = {
     {
       question: "Combien ça coûte ?",
       answer:
-        `Un projet sur mesure démarre à 1 500 € HT et un assistant IA à 2 500 € HT${FOUNDING_SPOTS > 0 ? ", avec −30 % sur la mise en place pour nos 5 clients fondateurs" : ""}. Le prix exact est écrit dans le devis, après l’audit offert, et il ne change pas sans votre accord.`,
+        `Un projet sur mesure démarre à 1 500 € HT et un assistant IA à 2 500 € HT. Le prix exact est écrit dans le devis, après l’audit offert, et il ne change pas sans votre accord.`,
     },
     {
       question: "En combien de temps est-ce en place ?",
@@ -146,11 +136,6 @@ export const siteConfig = {
       question: "Faut-il des compétences techniques ?",
       answer:
         "Aucune. Nous construisons, testons et mettons en service. Vous n’avez rien à apprendre : à la livraison, nous vous montrons comment tout fonctionne.",
-    },
-    {
-      question: "Qu’est-ce que l’offre clients fondateurs ?",
-      answer:
-        "Nos 5 premiers clients bénéficient de −30 % sur la mise en place. En échange, nous leur demandons un témoignage une fois l’automatisation en service. L’offre s’arrête quand les 5 places sont prises.",
     },
     {
       question: "L’agent envoie-t-il des messages sans mon accord ?",

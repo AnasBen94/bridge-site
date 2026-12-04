@@ -66,7 +66,6 @@ function JsonLd({ page }: { page: DetailPage }) {
 }
 
 export default function DetailPageView({ page }: { page: DetailPage }) {
-  const founding = siteConfig.offer.foundingSpots > 0;
   const others = Object.values(DETAIL_PAGES).filter((p) => p.path !== page.path);
 
   return (
@@ -227,13 +226,8 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
                 <Eyebrow>Prix</Eyebrow>
                 <p className="mt-4 text-sm text-neutral-500">à partir de</p>
                 <p className="text-4xl font-semibold tracking-tight md:text-5xl">
-                  {founding && page.price.founding ? page.price.founding : page.price.amount}
+                  {page.price.amount}
                 </p>
-                {founding && page.price.founding && (
-                  <p className="mt-1 text-sm text-neutral-500">
-                    au lieu de <s>{page.price.amount}</s> · prix fondateur, {siteConfig.offer.foundingSpots} places
-                  </p>
-                )}
                 <ul className="mt-4 space-y-1.5 text-neutral-600">
                   {page.price.lines.map((l) => (
                     <li key={l}>{l}</li>

@@ -3,7 +3,6 @@ import { Rise } from "@/components/motion-bits";
 import Section, { Eyebrow, G } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import AgentPhone from "@/components/agent-phone";
-import { siteConfig } from "@/lib/config";
 import { PAGES } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -31,17 +30,7 @@ export default function Agent() {
             modèles. Vous validez chaque étape.
           </p>
           <p className="mt-6 text-neutral-900">
-            Mise en place à partir de{" "}
-            {siteConfig.offer.foundingSpots > 0 ? (
-              <>
-                <strong className="font-semibold">1&nbsp;330&nbsp;€&nbsp;HT</strong>{" "}
-                <span className="text-neutral-500">
-                  au lieu de <s>1&nbsp;900&nbsp;€</s> pour nos clients fondateurs
-                </span>
-              </>
-            ) : (
-              <strong className="font-semibold">1&nbsp;900&nbsp;€&nbsp;HT</strong>
-            )}
+            Mise en place à partir de <strong className="font-semibold">1&nbsp;900&nbsp;€&nbsp;HT</strong>
             , puis <strong className="font-semibold">290&nbsp;€&nbsp;HT par mois</strong>.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">

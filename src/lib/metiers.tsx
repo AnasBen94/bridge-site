@@ -19,7 +19,6 @@ import {
   UserCheck,
   UserPlus,
 } from "lucide-react";
-import { siteConfig } from "@/lib/config";
 import { PAGES } from "@/lib/nav";
 
 const nb = " ";
@@ -40,17 +39,12 @@ export type DetailPage = {
   automations: { subtitle: string[]; items: { icon: LucideIcon; title: string; text: string }[] };
   example: { subtitle: string[]; steps: { title: string; text: string }[] };
   tools: string[];
-  /** founding : prix fondateur, affiché tant qu’il reste des places. */
-  price: { amount: string; founding?: string; lines: string[] };
+  price: { amount: string; lines: string[] };
   faqs: { question: string; answer: string }[];
 };
 
-const founding = siteConfig.offer.foundingSpots > 0;
-const pct = `−${siteConfig.offer.foundingDiscount}${nb}%`;
-
 const projectPrice = {
   amount: `1${nb}500${nb}€ HT`,
-  founding: `1${nb}050${nb}€ HT`,
   lines: [
     `Projet sur mesure, en service en 14${nb}jours. Assistant IA à partir de 2${nb}500${nb}€ HT.`,
     `Satisfait ou remboursé. Suivi mensuel en option, à partir de 190${nb}€ HT par mois.`,
@@ -59,7 +53,6 @@ const projectPrice = {
 
 const priceAnswer =
   `Un projet sur mesure démarre à 1${nb}500${nb}€ HT et un assistant IA à 2${nb}500${nb}€ HT` +
-  (founding ? `, avec ${pct} sur la mise en place pour nos 5 clients fondateurs` : "") +
   `. Le prix exact est écrit dans le devis, après l’audit offert. Si l’automatisation ne fait pas ce qui est promis, la mise en place vous est remboursée.`;
 
 export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
@@ -609,7 +602,6 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     tools: ["Votre CRM", "Votre messagerie", "Votre agenda", "Vos modèles de devis", "Vos modèles de factures"],
     price: {
       amount: `1${nb}900${nb}€ HT`,
-      founding: `1${nb}330${nb}€ HT`,
       lines: [`Mise en place, puis 290${nb}€ HT par mois.`, "Satisfait ou remboursé. Le prix exact est écrit dans le devis."],
     },
     faqs: [
@@ -632,7 +624,6 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         question: "Combien ça coûte ?",
         answer:
           `La mise en place démarre à 1${nb}900${nb}€ HT` +
-          (founding ? ` (1${nb}330${nb}€ HT pour nos 5 clients fondateurs)` : "") +
           `, puis 290${nb}€ HT par mois. Le prix exact est écrit dans le devis, après l’audit offert. Si l’agent ne fait pas ce qui est promis, la mise en place vous est remboursée.`,
       },
     ],
