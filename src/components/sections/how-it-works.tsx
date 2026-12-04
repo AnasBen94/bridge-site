@@ -1,7 +1,7 @@
 import Features from "@/components/features-vertical";
 import BlurFade from "@/components/magicui/blur-fade";
 import { CountUp } from "@/components/motion-bits";
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import { StepAppointment, StepNewRequest, StepQuestions, StepQuote } from "@/components/visuals";
 import { PAGES } from "@/lib/nav";
 import Link from "next/link";
@@ -45,7 +45,7 @@ export default function HowItWorks() {
     <Section
       id="exemple"
       title="Exemple : Atelier Durand, artisan"
-      subtitle={["Une demande arrive.", <span key="m" className="text-neutral-500 [text-shadow:0_0_14px_rgba(255,255,255,0.95)]">Tout le reste suit.</span>]}
+      subtitle={["Une demande arrive.", <G key="g">Tout le reste suit.</G>]}
     >
       <Features data={data} collapseDelay={5000} />
       <BlurFade inView>

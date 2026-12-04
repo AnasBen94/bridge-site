@@ -1,5 +1,5 @@
 import { OpenMiloButton } from "@/components/milo";
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import {
   Accordion,
   AccordionContent,
@@ -20,7 +20,7 @@ export default function FAQ() {
   };
 
   return (
-    <Section id="faq" title="FAQ" subtitle="Vos questions">
+    <Section id="faq" title="FAQ" subtitle={["Vos questions,", <G key="g">nos réponses</G>]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto my-12 md:max-w-[800px]">
         <Accordion

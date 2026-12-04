@@ -1,6 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { Rise } from "@/components/motion-bits";
-import Section, { Eyebrow } from "@/components/section";
+import Section, { Eyebrow, G } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import AgentPhone from "@/components/agent-phone";
 import { PAGES } from "@/lib/nav";
@@ -21,7 +21,7 @@ export default function Agent() {
         <div>
           <Eyebrow>Agent commercial IA</Eyebrow>
           <Rise
-            lines={["Du premier e\u2011mail", "à la facture"]}
+            lines={["Du premier e\u2011mail", <G key="g">à la facture</G>]}
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">

@@ -1,6 +1,6 @@
 import { GIcon } from "@/components/brand";
 import Features from "@/components/features-horizontal";
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import { TradePanel } from "@/components/visuals";
 import { METIER_LINKS } from "@/lib/nav";
 import { ArrowRight, Car, HardHat, House, Scale } from "lucide-react";
@@ -75,7 +75,7 @@ const data = [
 
 export default function Metiers() {
   return (
-    <Section id="metiers" title="Métiers" subtitle={["À chaque métier,", "ses automatisations"]}>
+    <Section id="metiers" title="Métiers" subtitle={["À chaque métier,", <G key="g">ses automatisations</G>]}>
       <Features collapseDelay={6000} data={data} />
       <ul className="mt-10 flex flex-wrap justify-center gap-2">
         {METIER_LINKS.map((m) => (

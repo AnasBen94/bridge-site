@@ -1,6 +1,6 @@
 "use client";
 
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import {
   MiniAgenda,
   MiniAssistant,
@@ -62,7 +62,7 @@ export default function Services() {
     <Section
       id="services"
       title="Services"
-      subtitle={["Des automatisations", "taillées pour vous"]}
+      subtitle={["Des automatisations", <G key="g">taillées pour vous</G>]}
       description="Adopter l’IA ne veut pas dire tout changer. Nous commençons par ce qui vous prend le plus de temps, et le reste suit quand vous êtes prêt."
     >
       <div className="mx-auto mt-14 grid max-w-sm grid-cols-1 gap-5 md:max-w-6xl md:grid-cols-3">
