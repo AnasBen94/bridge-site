@@ -1,7 +1,7 @@
 "use client";
 
 /* iPhone de l’agent commercial (section « Agent commercial IA » de l’accueil) : un iPhone récent (titane naturel, Dynamic Island)
-   affichant l’écran verrouillé d’iOS 26 — fond d’écran bleu à vagues avec le logo bridge en entier, heure en verre, notifications
+   affichant l’écran verrouillé d’iOS 26 — fond d’écran bleu à vagues, heure en verre, notifications
    en verre liquide qui arrivent une par une. Exemples de messages, pas des témoignages. */
 
 import { AnimatePresence, motion, useInView, useReducedMotion, type MotionStyle } from "framer-motion";
@@ -142,16 +142,6 @@ export default function AgentPhone() {
             09:41
           </p>
         </div>
-
-        {/* logo bridge entier posé sur le fond d’écran */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/assets/img/bridge-logo-grad.svg"
-          alt=""
-          aria-hidden="true"
-          className="absolute left-1/2 top-[27.5%] w-[42%] -translate-x-1/2 select-none [filter:drop-shadow(0_4px_14px_rgba(0,20,50,0.35))]"
-          draggable={false}
-        />
 
         <ul className="absolute inset-x-2.5 top-[44.5%] space-y-2" aria-live="polite">
           <AnimatePresence initial={false} mode="popLayout">
