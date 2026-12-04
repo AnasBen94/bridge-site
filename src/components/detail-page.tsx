@@ -109,7 +109,7 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
                       rel="noopener"
                       className={cn(
                         buttonVariants({ variant: "default" }),
-                        "btn-brand h-12 rounded-full px-7 text-base font-semibold"
+                        "btn-brand h-12 rounded-full px-7 text-base font-medium"
                       )}
                     >
                       Réserver mon audit offert

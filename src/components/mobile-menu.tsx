@@ -142,7 +142,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                 onClick={go}
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "btn-brand h-12 w-full rounded-full text-base font-semibold"
+                  "btn-brand h-12 w-full rounded-full text-base font-medium"
                 )}
               >
                 Réserver mon audit offert

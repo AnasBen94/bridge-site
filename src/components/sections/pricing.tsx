@@ -23,7 +23,7 @@ export default function PricingSection() {
             <span
               className={cn(
                 buttonVariants({ variant: plan.isPopular ? "default" : "outline" }),
-                "h-11 w-full rounded-full text-base font-semibold",
+                "h-11 w-full rounded-full text-base font-medium",
                 plan.isPopular ? "btn-brand" : "lg lg-sm"
               )}
             >

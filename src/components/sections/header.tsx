@@ -75,7 +75,7 @@ export default function Header() {
                   rel="noopener"
                   className={cn(
                     buttonVariants({ variant: "default" }),
-                    "btn-brand h-10 rounded-full px-5 font-semibold"
+                    "btn-brand h-10 rounded-full px-5 font-medium"
                   )}
                 >
                   Réserver un audit
@@ -92,7 +92,7 @@ export default function Header() {
               rel="noopener"
               className={cn(
                 buttonVariants({ variant: "default" }),
-                "btn-brand h-9 rounded-full px-4 text-sm font-semibold"
+                "btn-brand h-9 rounded-full px-4 text-sm font-medium"
               )}
             >
               Réserver un audit
