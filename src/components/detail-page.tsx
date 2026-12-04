@@ -1,7 +1,7 @@
 import { GIcon } from "@/components/brand";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Rise } from "@/components/motion-bits";
-import Section, { Eyebrow } from "@/components/section";
+import Section, { Eyebrow, G } from "@/components/section";
 import CTA from "@/components/sections/cta";
 import Footer from "@/components/sections/footer";
 import Header from "@/components/sections/header";
@@ -18,6 +18,9 @@ import Link from "next/link";
    l’accueil (verre, dégradé par touches, titres qui montent ligne par ligne). */
 
 const BASE = "https://bridge-agency.eu";
+
+/* Titre sur deux lignes : la première en noir, la seconde en dégradé (comme l’accueil). */
+const twoTone = (lines: string[]) => lines.map((l, i) => (i === lines.length - 1 && i > 0 ? <G key={i}>{l}</G> : l));
 
 function JsonLd({ page }: { page: DetailPage }) {
   const data = [
@@ -95,7 +98,7 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
                 <Eyebrow>{page.eyebrow}</Eyebrow>
                 <Rise
                   as="h1"
-                  lines={page.h1}
+                  lines={twoTone(page.h1)}
                   className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl"
                 />
                 <BlurFade delay={0.15}>
@@ -139,7 +142,7 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
         </section>
 
         {/* Le constat */}
-        <Section title="Le constat" subtitle={page.pains.subtitle}>
+        <Section title="Le constat" subtitle={twoTone(page.pains.subtitle)}>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {page.pains.items.map((p, i) => (
               <li key={p.title}>
@@ -156,7 +159,7 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
         </Section>
 
         {/* Ce que nous automatisons */}
-        <Section title="Automatisations" subtitle={page.automations.subtitle}>
+        <Section title="Automatisations" subtitle={twoTone(page.automations.subtitle)}>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {page.automations.items.map((a, i) => (
               <li key={a.title}>
@@ -173,7 +176,7 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
         </Section>
 
         {/* Exemple de déroulé */}
-        <Section title="Exemple de déroulé" subtitle={page.example.subtitle}>
+        <Section title="Exemple de déroulé" subtitle={twoTone(page.example.subtitle)}>
           <ol className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {page.example.steps.map((s, i) => (
               <li key={s.title}>
@@ -237,7 +240,7 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
         </Section>
 
         {/* Questions */}
-        <Section title="FAQ" subtitle="Vos questions">
+        <Section title="FAQ" subtitle={["Vos questions,", <G key="g">nos réponses</G>]}>
           <div className="mx-auto my-8 md:max-w-[800px]">
             <Accordion type="single" collapsible className="flex w-full flex-col space-y-2">
               {page.faqs.map((faq) => (

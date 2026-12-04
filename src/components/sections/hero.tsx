@@ -39,7 +39,7 @@ function HeroTitles() {
         {["L’IA", "n’est", "plus", "une", "option."].map((text, index) => (
           <motion.span
             key={index}
-            className="inline-block px-1 text-balance md:px-2"
+            className={cn("inline-block px-1 text-balance md:px-2", index >= 3 && "text-brand")}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: index * 0.15, ease }}

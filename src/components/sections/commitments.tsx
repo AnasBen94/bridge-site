@@ -1,6 +1,6 @@
 import { GIcon } from "@/components/brand";
 import { Rise } from "@/components/motion-bits";
-import { Eyebrow } from "@/components/section";
+import { Eyebrow, G } from "@/components/section";
 import { BadgeCheck, KeyRound, ReceiptEuro, UserCheck, Wrench } from "lucide-react";
 
 const items = [
@@ -38,7 +38,7 @@ export default function Commitments() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Nos engagements</Eyebrow>
           <Rise
-            lines={["Ce sur quoi", "vous pouvez compter"]}
+            lines={["Ce sur quoi", <G key="g">vous pouvez compter</G>]}
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">

@@ -502,3 +502,8 @@ a:hover > .lg {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* Icône clé (engagements) : sans le point plein dans l’anneau */
+svg.lucide-key-round circle {
+  display: none;
+}

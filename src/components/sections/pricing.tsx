@@ -1,6 +1,6 @@
 "use client";
 
-import Section from "@/components/section";
+import Section, { G } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,7 @@ export default function PricingSection() {
     <Section
       id="tarifs"
       title="Tarifs"
-      subtitle={["Vous connaissez le prix", "avant de vous engager"]}
+      subtitle={["Vous connaissez le prix", <G key="g">avant de vous engager</G>]}
       description="Chaque projet est chiffré après l’audit. Le montant est écrit dans le devis et ne change pas sans votre accord."
     >
       <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
