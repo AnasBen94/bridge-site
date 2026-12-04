@@ -66,6 +66,7 @@ function JsonLd({ page }: { page: DetailPage }) {
 }
 
 export default function DetailPageView({ page }: { page: DetailPage }) {
+  const founding = siteConfig.offer.foundingSpots > 0;
   const others = Object.values(DETAIL_PAGES).filter((p) => p.path !== page.path);
 
   return (
@@ -127,7 +128,11 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
                       Voir les tarifs
                     </Link>
                   </div>
-                  <p className="mt-5 text-sm text-neutral-500">Audit offert, sans engagement · Prix écrit dans le devis</p>
+                  <p className="mt-5 text-sm text-neutral-500">
+                    {page.group === "Métiers"
+                      ? "Audit offert · En service en 14\u00a0jours · Satisfait ou remboursé"
+                      : "Audit offert · Satisfait ou remboursé · Prix écrit dans le devis"}
+                  </p>
                 </BlurFade>
               </div>
               <BlurFade delay={0.3}>
@@ -221,7 +226,14 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
               <div className="lg ring-brand flex h-full flex-col rounded-3xl p-7 md:p-9">
                 <Eyebrow>Prix</Eyebrow>
                 <p className="mt-4 text-sm text-neutral-500">à partir de</p>
-                <p className="text-4xl font-semibold tracking-tight md:text-5xl">{page.price.amount}</p>
+                <p className="text-4xl font-semibold tracking-tight md:text-5xl">
+                  {founding && page.price.founding ? page.price.founding : page.price.amount}
+                </p>
+                {founding && page.price.founding && (
+                  <p className="mt-1 text-sm text-neutral-500">
+                    au lieu de <s>{page.price.amount}</s> · prix fondateur, {siteConfig.offer.foundingSpots} places
+                  </p>
+                )}
                 <ul className="mt-4 space-y-1.5 text-neutral-600">
                   {page.price.lines.map((l) => (
                     <li key={l}>{l}</li>
