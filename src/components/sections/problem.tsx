@@ -95,12 +95,12 @@ export default function Problem() {
   return (
     <Section
       id="pourquoi"
-      title="Pourquoi Bridge"
+      title="Pourquoi maintenant"
       subtitle={[
-        "Relances oubliées, devis qui traînent, infos recopiées partout.",
-        <G key="g">Bridge les automatise, dans vos outils actuels.</G>,
+        "Les entreprises qui adoptent l’IA prennent de l’avance.",
+        <G key="g">Celles qui attendent prennent du retard.</G>,
       ]}
-      description="Plus l’activité grandit, plus ces tâches vous prennent de temps."
+      description="Pendant que vous relancez, recopiez et rédigez à la main, d’autres le confient déjà à l’IA. Bridge vous équipe, dans vos outils actuels."
     >
       <ul className={cn("mx-auto mt-12 max-w-5xl divide-y divide-neutral-200 border-y border-neutral-200")}>
         {rows.map((r) => (

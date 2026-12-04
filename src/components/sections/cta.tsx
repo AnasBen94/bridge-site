@@ -18,7 +18,7 @@ export default function CtaSection() {
             <Eyebrow className="text-neutral-600">Audit offert, sans engagement</Eyebrow>
           </div>
           <h2 ref={titleRef} id="cta-title" className="mt-5 text-5xl font-semibold tracking-tight md:text-7xl">
-            Parlons-en
+            Prenez de l’avance
           </h2>
           <div className="mt-12 flex justify-center">
             <a
