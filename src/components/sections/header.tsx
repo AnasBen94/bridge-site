@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
+/* En-tête : barre pleine largeur en verre (style Apple), collée en haut de la page. */
 export default function Header() {
   const [addBorder, setAddBorder] = useState(false);
   const [active, setActive] = useState("");
@@ -36,24 +37,23 @@ export default function Header() {
 
   return (
     <>
-      {/* En-tête façon Apple (iOS 26) : une capsule en verre qui flotte au-dessus de la page */}
-      <header className={cn("sticky top-0 px-3 pt-2 md:px-5 md:pt-3", menuOpen ? "z-[96]" : "z-50")}>
-        <div
-          className={cn(
-            "relative isolate mx-auto flex max-w-6xl items-center justify-between rounded-full py-1.5 pl-4 pr-1.5 transition-shadow duration-300 md:pl-5",
-            addBorder || menuOpen
-              ? "shadow-[0_0_0_0.5px_rgba(0,0,0,0.07),0_10px_30px_-10px_rgba(0,0,0,0.18)]"
-              : "shadow-[0_0_0_0.5px_rgba(0,0,0,0.05),0_6px_20px_-12px_rgba(0,0,0,0.12)]"
-          )}
-        >
-          <GlassLayer depth={16} strength={100} chromaticAberration={1.5} blur={10} fallbackBlur={22} tint={0.62} />
+      <header
+        className={cn(
+          "sticky top-0 py-2 transition-colors duration-200",
+          menuOpen
+            ? "z-[96] border-b border-neutral-100 bg-white"
+            : "isolate z-50 border-b border-black/[0.06] shadow-[0_8px_24px_-20px_rgba(0,0,0,0.25)]"
+        )}
+      >
+        {!menuOpen && <GlassLayer depth={14} strength={100} chromaticAberration={1.5} blur={10} fallbackBlur={22} tint={0.62} />}
+        <div className="container mx-auto flex items-center justify-between">
           <Link
             href="/"
             onClick={closeMenu}
             aria-label="Bridge, retour à l’accueil"
             className="relative mr-6 flex items-center"
           >
-            <BridgeLogo className="h-10 md:h-11" gradientId="logo-header" />
+            <BridgeLogo className="h-11 md:h-12" gradientId="logo-header" />
           </Link>
 
           <div className="hidden lg:block">
@@ -85,7 +85,7 @@ export default function Header() {
           </div>
 
           {/* Mobile : bouton d’audit compact + menu plein écran */}
-          <div className="flex items-center gap-1 lg:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
             <a
               href={siteConfig.links.audit}
               target="_blank"
@@ -100,6 +100,12 @@ export default function Header() {
             <MenuButton open={menuOpen} onToggle={() => setMenuOpen((o) => !o)} />
           </div>
         </div>
+        <hr
+          className={cn(
+            "absolute bottom-0 w-full transition-opacity duration-300 ease-in-out",
+            addBorder && !menuOpen ? "opacity-100" : "opacity-0"
+          )}
+        />
       </header>
       <MobileMenu open={menuOpen} onClose={closeMenu} />
     </>
