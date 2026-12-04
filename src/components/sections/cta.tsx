@@ -33,11 +33,6 @@ export default function CtaSection() {
               Réserver mon audit offert
             </a>
           </div>
-          {siteConfig.offer.foundingSpots > 0 && (
-            <p className="mt-5 text-sm font-medium text-neutral-700">
-              Plus que {siteConfig.offer.foundingSpots} places au tarif fondateur (−{siteConfig.offer.foundingDiscount}&nbsp;%).
-            </p>
-          )}
           <p className="mt-6 text-sm text-neutral-600">
             <a href={`mailto:${siteConfig.links.email}`} className="hover:underline">
               {siteConfig.links.email}

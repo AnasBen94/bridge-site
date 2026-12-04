@@ -12,24 +12,18 @@ import Link from "next/link";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/* Pastille : l’offre clients fondateurs (rareté réelle), ou l’intitulé de l’agence quand
-   les places sont prises. */
 function HeroPill() {
-  const { foundingSpots, foundingDiscount } = siteConfig.offer;
-  const founding = foundingSpots > 0;
   return (
-    <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
-      <Link
-        href={founding ? "/#offre-fondateurs" : "/#services"}
-        className="lg lg-sm lg-liquid relative isolate flex w-auto items-center gap-2 whitespace-pre rounded-full px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
-      >
-        <GlassLayer depth={8} chromaticAberration={2} tint={0.4} />
-        <span className="inline-block size-2 rounded-full bg-brand" aria-hidden="true" />
-        {founding
-          ? `Clients fondateurs : −${foundingDiscount}\u00a0%, ${foundingSpots} places`
-          : "Agence d’automatisation IA"}
-      </Link>
-    </motion.div>
+    <motion.p
+      className="lg lg-sm lg-liquid relative isolate flex w-auto items-center gap-2 whitespace-pre rounded-full px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease }}
+    >
+      <GlassLayer depth={8} chromaticAberration={2} tint={0.4} />
+      <span className="inline-block size-2 rounded-full bg-brand" aria-hidden="true" />
+      Agence d’automatisation IA
+    </motion.p>
   );
 }
 
