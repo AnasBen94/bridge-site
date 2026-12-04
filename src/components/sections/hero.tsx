@@ -12,18 +12,24 @@ import Link from "next/link";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+/* Pastille : l’offre clients fondateurs (rareté réelle), ou l’intitulé de l’agence quand
+   les places sont prises. */
 function HeroPill() {
+  const { foundingSpots, foundingDiscount } = siteConfig.offer;
+  const founding = foundingSpots > 0;
   return (
-    <motion.p
-      className="lg lg-sm lg-liquid relative isolate flex w-auto items-center gap-2 whitespace-pre rounded-full px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease }}
-    >
-      <GlassLayer depth={8} chromaticAberration={2} tint={0.4} />
-      <span className="inline-block size-2 rounded-full bg-brand" aria-hidden="true" />
-      Agence d’automatisation IA
-    </motion.p>
+    <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
+      <Link
+        href={founding ? "/#offre-fondateurs" : "/#services"}
+        className="lg lg-sm lg-liquid relative isolate flex w-auto items-center gap-2 whitespace-pre rounded-full px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
+      >
+        <GlassLayer depth={8} chromaticAberration={2} tint={0.4} />
+        <span className="inline-block size-2 rounded-full bg-brand" aria-hidden="true" />
+        {founding
+          ? `Clients fondateurs : −${foundingDiscount}\u00a0%, ${foundingSpots} places`
+          : "Agence d’automatisation IA"}
+      </Link>
+    </motion.div>
   );
 }
 
@@ -54,8 +60,8 @@ function HeroTitles() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.8, ease }}
       >
-        Vos clients veulent des réponses tout de suite, et de plus en plus d’entreprises s’équipent. Nous installons
-        l’IA dans les logiciels que vous utilisez déjà, pour les TPE, PME et indépendants.
+        Pour les TPE, PME et indépendants : votre première automatisation IA en service en 14 jours, dans les
+        outils que vous utilisez déjà. Si elle ne fait pas ce que promet le devis, vous êtes remboursé.
       </motion.p>
     </div>
   );
@@ -98,7 +104,7 @@ function HeroCTA() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.0, duration: 0.8 }}
       >
-        Audit offert, sans engagement. Prix fixé d’avance.
+        Audit offert · En service en 14 jours · Satisfait ou remboursé
       </motion.p>
     </>
   );

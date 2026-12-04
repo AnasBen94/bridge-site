@@ -37,10 +37,10 @@ export default async function OpengraphImage() {
         <img src={logoSrc} width={177} height={120} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.08, letterSpacing: -2 }}>
-            Vos tâches tournent toutes seules.
+            L’IA n’est plus une option.
           </div>
           <div style={{ marginTop: 28, fontSize: 30, fontWeight: 400, color: "#5c5c5c" }}>
-            Agence d’automatisation IA pour TPE, PME et indépendants.
+            Votre première automatisation en service en 14 jours. Satisfait ou remboursé.
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>

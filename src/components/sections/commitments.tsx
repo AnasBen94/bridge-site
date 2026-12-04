@@ -1,9 +1,19 @@
 import { GIcon } from "@/components/brand";
 import { Rise } from "@/components/motion-bits";
 import { Eyebrow, G } from "@/components/section";
-import { BadgeCheck, KeyRound, ReceiptEuro, UserCheck, Wrench } from "lucide-react";
+import { BadgeCheck, CalendarCheck, KeyRound, ReceiptEuro, UserCheck, Wrench } from "lucide-react";
 
 const items = [
+  {
+    icon: BadgeCheck,
+    title: "Satisfait ou remboursé",
+    text: "Si l’automatisation ne fait pas ce qui est écrit dans le devis, nous vous remboursons la mise en place.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "En service en 14 jours",
+    text: "Votre première automatisation tourne 14 jours après la validation du devis.",
+  },
   {
     icon: ReceiptEuro,
     title: "Prix fixé d’avance",
@@ -23,11 +33,6 @@ const items = [
     icon: KeyRound,
     title: "Des accès que vous contrôlez",
     text: "Nous n’accédons qu’à ce dont le projet a besoin, par des accès dédiés que vous pouvez retirer à tout moment.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Garantie incluse",
-    text: "Après la mise en service, ce qui coince est corrigé sans frais pendant la garantie.",
   },
 ];
 
