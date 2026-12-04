@@ -36,7 +36,7 @@ function HeroTitles() {
         animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
         transition={{ duration: 1, ease }}
       >
-        {["Vos", "tâches", "tournent", "toutes", "seules."].map((text, index) => (
+        {["L’IA", "n’est", "plus", "une", "option."].map((text, index) => (
           <motion.span
             key={index}
             className="inline-block px-1 text-balance md:px-2"
@@ -54,8 +54,8 @@ function HeroTitles() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.8, ease }}
       >
-        Nous transformons vos tâches en automatisations fiables, dans les logiciels que vous utilisez déjà. Pour les
-        TPE, PME et indépendants.
+        Vos clients veulent des réponses tout de suite, et de plus en plus d’entreprises s’équipent. Nous installons
+        l’IA dans les logiciels que vous utilisez déjà, pour les TPE, PME et indépendants.
       </motion.p>
     </div>
   );

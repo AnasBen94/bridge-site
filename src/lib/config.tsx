@@ -10,7 +10,7 @@ export const siteConfig = {
   name: "Bridge",
   title: "Bridge · Agence d’automatisation IA pour TPE, PME et indépendants",
   description:
-    "Bridge installe des agents IA qui répondent à vos clients, prospectent et préparent vos devis, directement dans vos outils. Audit offert, prix fixé d’avance, garantie après mise en service.",
+    "L’IA devient incontournable pour les entreprises. Bridge installe des agents IA qui répondent à vos clients, prospectent et préparent vos devis, dans vos outils. Audit offert.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://bridge-agency.eu",
   keywords: [
     "agence automatisation IA",
