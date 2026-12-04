@@ -77,8 +77,8 @@ function Phone({ children }: { children: React.ReactNode }) {
         className="rounded-[58px] p-[3px] shadow-[0_40px_90px_-34px_rgba(10,20,30,0.45),0_0_0_0.5px_rgba(0,0,0,0.12)]"
         style={{ background: titanium }}
       >
-        <div className="rounded-[55px] bg-black p-[9px]">
-          <div className="relative aspect-[9/19.5] overflow-hidden rounded-[46px] bg-white">
+        <div className="rounded-[55px] bg-black p-[5px]">
+          <div className="relative aspect-[9/19.5] overflow-hidden rounded-[50px] bg-white">
             {/* Dynamic Island */}
             <span className="absolute left-1/2 top-[11px] z-10 h-[28px] w-[92px] -translate-x-1/2 rounded-full bg-black">
               <span className="absolute right-[10px] top-1/2 size-[9px] -translate-y-1/2 rounded-full bg-[#10131c] ring-1 ring-[#1d2433]" />
