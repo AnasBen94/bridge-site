@@ -503,3 +503,27 @@ a:hover > .lg {
     overflow: hidden;
   }
 }
+
+/* Verre liquide à réfraction (composant LiquidGlass) : reflets posés sur le fond déformé.
+   L'élément hôte (.lg-liquid) perd son propre voile et son flou, sinon le filtre ne verrait
+   que ce voile au lieu de la page. */
+.liquid-glass-sheen {
+  background-image: radial-gradient(130% 95% at 0% 0%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 50%);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 16px rgba(255, 255, 255, 0.35),
+    inset 0 -10px 20px -14px rgba(4, 170, 215, 0.3);
+}
+.liquid-glass-sheen[data-color="black"] {
+  background-image: none;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.35),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.12);
+}
+.lg.lg-liquid,
+.lg.lg-liquid:hover {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

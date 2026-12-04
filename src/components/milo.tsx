@@ -7,6 +7,7 @@
 
 import { MiloFace } from "@/components/brand";
 import { AUDIT_URL } from "@/lib/config";
+import { GlassLayer } from "@/components/liquid-glass";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "framer-motion";
 import { CalendarDays, SendHorizontal, X } from "lucide-react";
@@ -584,13 +585,14 @@ export default function Milo() {
         onClick={() => (open ? closePanel() : openPanel())}
         onMouseEnter={doBlink}
         className={cn(
-          "lg lg-sm group relative grid size-[60px] place-items-center transition-all duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 max-[719px]:size-14",
+          "lg lg-sm lg-liquid group relative isolate grid size-[60px] place-items-center transition-all duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 max-[719px]:size-14",
           open
             ? "rounded-full border-neutral-200 max-[719px]:pointer-events-none max-[719px]:opacity-0"
             : "rounded-[20px] border-[rgba(4,203,252,0.35)] hover:border-[#04cbfc]",
           ready ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-4 scale-[0.6] opacity-0"
         )}
       >
+        <GlassLayer depth={12} strength={120} chromaticAberration={2.5} fallbackBlur={10} tint={0.28} />
         <span
           className={cn(
             "transition-all duration-300",

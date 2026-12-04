@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { buttonVariants } from "@/components/ui/button";
+import { GlassLayer } from "@/components/liquid-glass";
 import { HeroDashboard } from "@/components/visuals";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
@@ -14,11 +15,12 @@ const ease = [0.16, 1, 0.3, 1] as const;
 function HeroPill() {
   return (
     <motion.p
-      className="flex w-auto items-center gap-2 whitespace-pre lg lg-sm rounded-full px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
+      className="lg lg-sm lg-liquid relative isolate flex w-auto items-center gap-2 whitespace-pre rounded-full px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease }}
     >
+      <GlassLayer depth={8} chromaticAberration={2} tint={0.4} />
       <span className="inline-block size-2 rounded-full bg-brand" aria-hidden="true" />
       Agence d’automatisation IA
     </motion.p>
@@ -83,9 +85,10 @@ function HeroCTA() {
           href="/#services"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "lg lg-sm h-12 w-full rounded-full px-7 text-base sm:w-auto"
+            "lg lg-sm lg-liquid relative isolate h-12 w-full rounded-full px-7 text-base sm:w-auto"
           )}
         >
+          <GlassLayer depth={12} strength={110} chromaticAberration={2} tint={0.35} />
           Voir nos services
         </Link>
       </motion.div>
