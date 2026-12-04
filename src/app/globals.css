@@ -232,9 +232,9 @@
     outline: none;
   }
 
-  /* Bouton blanc à liseré et écriture en dégradé (Milo : « Réserver un audit », envoyer). */
+  /* Bouton blanc à cadre en dégradé, écriture noire non grasse (Milo : « Réserver un audit », envoyer). */
   .btn-white-brand {
-    border: 1px solid transparent;
+    border: 1.5px solid transparent;
     background:
       linear-gradient(#fff, #fff) padding-box,
       var(--brand-gradient) border-box;

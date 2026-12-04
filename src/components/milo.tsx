@@ -99,12 +99,12 @@ function AuditLink({ label, className }: { label: string; className?: string }) 
       target="_blank"
       rel="noopener"
       className={cn(
-        "btn-white-brand inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold",
+        "btn-white-brand inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-normal text-neutral-900",
         className
       )}
     >
-      <CalendarDays className="size-3.5" color="url(#bridge-ic)" strokeWidth={2.25} aria-hidden="true" />
-      <span className="text-brand">{label}</span>
+      <CalendarDays className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+      <span>{label}</span>
     </a>
   );
 }
@@ -545,7 +545,7 @@ export default function Milo() {
               disabled={busy || !input.trim()}
               className="btn-white-brand grid size-11 shrink-0 place-items-center rounded-xl disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
             >
-              <SendHorizontal className="size-[18px]" color="url(#bridge-ic)" strokeWidth={2.25} />
+              <SendHorizontal className="size-[18px] text-neutral-900" strokeWidth={1.75} />
             </button>
           </form>
           <p className="flex justify-between gap-2.5 px-3.5 pb-2.5 text-[11px] text-neutral-500">
