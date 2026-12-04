@@ -76,7 +76,7 @@ function HeroCTA() {
           rel="noopener"
           className={cn(
             buttonVariants({ variant: "default" }),
-            "btn-brand h-12 w-full rounded-full px-7 text-base font-semibold sm:w-auto"
+            "btn-brand h-12 w-full rounded-full px-7 text-base font-medium sm:w-auto"
           )}
         >
           Réserver mon audit offert

@@ -22,7 +22,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className={cn(buttonVariants({ variant: "default" }), "btn-brand h-12 rounded-full px-7 text-base font-semibold")}
+          className={cn(buttonVariants({ variant: "default" }), "btn-brand h-12 rounded-full px-7 text-base font-medium")}
         >
           Retour à l’accueil
         </Link>
