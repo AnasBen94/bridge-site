@@ -167,40 +167,34 @@
 
 
   /* Bouton principal : dégradé de la marque, texte noir (contraste suffisant). */
-  /* Bouton dégradé en verre liquide : reflet brillant en haut à gauche, brillance sur la
-     moitié haute, arête lumineuse, ombre de lentille en bas, halo cyan / menthe. */
+  /* Bouton dégradé façon Apple (verre teinté, « glassProminent ») : la teinte Bridge,
+     une légère brillance en haut, une arête spéculaire fine et une ombre douce. Au survol
+     le verre gonfle un peu, à l’appui il se tasse. */
   .btn-brand {
     background-image:
-      radial-gradient(120% 150% at 16% -30%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 52%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0) 51%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%),
       var(--brand-gradient);
     color: #0a0a0a;
     box-shadow:
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
-      inset 1px 0 0 rgba(255, 255, 255, 0.25),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 -7px 12px -7px rgba(0, 95, 125, 0.18),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-      0 0 0 1px rgba(4, 160, 200, 0.12),
-      0 8px 22px -12px rgba(4, 203, 252, 0.5),
-      0 12px 26px -18px rgba(134, 251, 166, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -1px 0 rgba(0, 60, 80, 0.08),
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+      0 0 0 0.5px rgba(0, 0, 0, 0.06),
+      0 4px 14px -6px rgba(4, 150, 190, 0.45);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.25s ease;
   }
   .btn-brand:hover {
-    transform: translateY(-1px);
-    filter: saturate(1.1) brightness(1.03);
+    transform: scale(1.03);
+    filter: brightness(1.03);
     box-shadow:
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.8),
-      inset 1px 0 0 rgba(255, 255, 255, 0.3),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.4),
-      inset 0 -7px 12px -7px rgba(0, 95, 125, 0.18),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.24),
-      0 0 0 1px rgba(4, 160, 200, 0.14),
-      0 10px 26px -12px rgba(4, 203, 252, 0.65),
-      0 14px 30px -18px rgba(134, 251, 166, 0.45);
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -1px 0 rgba(0, 60, 80, 0.08),
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.4),
+      0 0 0 0.5px rgba(0, 0, 0, 0.06),
+      0 8px 20px -8px rgba(4, 150, 190, 0.5);
   }
   .btn-brand:active {
-    transform: translateY(0);
+    transform: scale(0.97);
     filter: brightness(0.98);
   }
 
@@ -269,51 +263,41 @@
   50% { box-shadow: 0 0 22px 2px rgba(134, 251, 166, 0.35), 0 12px 34px -10px rgba(4, 203, 252, 0.7); }
 }
 
-/* Verre liquide (cartes, fenêtres, boutons, champs, pastilles) : verre plus transparent,
-   reflet brillant en haut à gauche, arêtes lumineuses, lueur intérieure et légère réfraction
-   cyan / menthe sur les bords, ombre douce. Flou d’arrière-plan fort sur grand écran ; sur
-   téléphone, seulement sur les petits éléments (le fond animé le recalculerait sans cesse). */
+/* Verre liquide façon Apple (iOS 26, verre « regular ») : voile blanc translucide et neutre,
+   fond flouté et un peu plus saturé, arête spéculaire fine (plus vive en haut à gauche),
+   filet sombre très fin pour détacher le verre du fond blanc, ombre douce et neutre.
+   Pas de teinte colorée : la couleur vient de ce qui passe derrière. Flou d’arrière-plan sur
+   grand écran ; sur téléphone, seulement sur les petits éléments (fond animé). */
 .lg {
-  background:
-    radial-gradient(130% 95% at 0% 0%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.38) 55%, rgba(255, 255, 255, 0.5));
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.56));
+  border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.9),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 3px 6px -2px rgba(255, 255, 255, 0.6),
-    inset 0 -3px 6px -3px rgba(4, 150, 200, 0.12),
-    inset 0 0 18px rgba(255, 255, 255, 0.3),
-    inset 0 -22px 34px -24px rgba(4, 170, 215, 0.16),
-    inset 24px 0 36px -30px rgba(134, 251, 166, 0.16),
-    0 0 0 1px rgba(15, 23, 42, 0.05),
-    0 22px 48px -28px rgba(15, 23, 42, 0.26),
-    0 10px 22px -16px rgba(4, 120, 160, 0.12);
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 0.5px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 16px 40px -22px rgba(0, 0, 0, 0.2);
 }
 @media (min-width: 1024px) {
   .lg {
-    -webkit-backdrop-filter: blur(24px) saturate(1.9) brightness(1.04);
-    backdrop-filter: blur(24px) saturate(1.9) brightness(1.04);
+    -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    backdrop-filter: blur(22px) saturate(1.8);
   }
 }
 /* petits éléments (pastilles, boutons) : ombre plus légère, flou partout */
 .lg.lg-sm {
-  -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.04);
-  backdrop-filter: blur(14px) saturate(1.8) brightness(1.04);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.9),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 0 10px rgba(255, 255, 255, 0.28),
-    inset 0 -8px 14px -10px rgba(4, 170, 215, 0.14),
-    0 0 0 1px rgba(15, 23, 42, 0.06),
-    0 8px 18px -10px rgba(15, 23, 42, 0.26);
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 0.5px rgba(0, 0, 0, 0.07),
+    0 4px 12px -6px rgba(0, 0, 0, 0.14);
 }
 a.lg:hover,
 button.lg:hover,
 a:hover > .lg {
-  background:
-    radial-gradient(130% 95% at 0% 0%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.56));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.7));
 }
 .lg:focus-visible {
   outline: 2px solid #04cbfc;
@@ -321,16 +305,12 @@ a:hover > .lg {
 }
 /* éléments en verre à l’intérieur des fenêtres */
 .lg-inner {
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 60%),
-    rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 1),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -8px 16px -12px rgba(4, 170, 215, 0.12),
-    0 0 0 1px rgba(15, 23, 42, 0.05),
-    0 6px 14px -8px rgba(15, 23, 42, 0.2);
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 0.5px rgba(0, 0, 0, 0.05),
+    0 4px 12px -8px rgba(0, 0, 0, 0.14);
 }
 /* survol des fenêtres : on garde le reflet du verre et on ajoute la lueur dégradée */
 @media (hover: hover) {
@@ -357,16 +337,15 @@ a:hover > .lg {
 .lg.chip-brand:focus-visible,
 .lg.chip-brand[data-active="true"] {
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 0 10px rgba(255, 255, 255, 0.5),
-    0 8px 24px -10px rgba(4, 203, 252, 0.55);
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 18px -10px rgba(4, 160, 200, 0.4);
 }
 .lg.ring-brand {
   border-width: 1.5px;
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -20px 32px -24px rgba(4, 170, 215, 0.12),
-    0 22px 56px -30px rgba(4, 203, 252, 0.35);
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 18px 44px -24px rgba(4, 160, 200, 0.3);
 }
 
 /* Fond du site : blanc dominant, touches de dégradé bleu Bridge, vagues translucides. */
@@ -506,12 +485,10 @@ a:hover > .lg {
    L'élément hôte (.lg-liquid) perd son propre voile et son flou, sinon le filtre ne verrait
    que ce voile au lieu de la page. */
 .liquid-glass-sheen {
-  background-image: radial-gradient(130% 95% at 0% 0%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 50%);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 50%);
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.85),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 0 14px rgba(255, 255, 255, 0.2),
-    inset 0 -10px 20px -14px rgba(4, 170, 215, 0.14);
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.5);
 }
 .liquid-glass-sheen[data-color="black"] {
   background-image: none;
