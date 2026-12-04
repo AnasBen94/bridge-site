@@ -9,26 +9,26 @@ import Link from "next/link";
 const data = [
   {
     id: 1,
-    title: "Nouvelle demande",
-    content: "Le formulaire de votre site crée la fiche client dans votre CRM.",
+    title: "La demande est enregistrée",
+    content: "Le client remplit le formulaire. Sa fiche est créée dans votre CRM, sans rien recopier.",
     visual: <StepNewRequest />,
   },
   {
     id: 2,
-    title: "Devis envoyé",
-    content: "L’IA rédige le devis. Vous le validez, il part.",
+    title: "Le devis part",
+    content: "L’IA le rédige à partir de vos tarifs. Vous le validez, il part.",
     visual: <StepQuote />,
   },
   {
     id: 3,
-    title: "Questions des clients",
-    content: "Les questions courantes reçoivent une réponse, même le soir.",
+    title: "Le client a sa réponse",
+    content: "Ses questions reçoivent une réponse tout de suite, même le soir.",
     visual: <StepQuestions />,
   },
   {
     id: 4,
-    title: "Rendez-vous calé",
-    content: "Le créneau est réservé et la confirmation envoyée.",
+    title: "Le rendez-vous est pris",
+    content: "Le créneau est réservé. La confirmation et le rappel partent tout seuls.",
     visual: <StepAppointment />,
   },
 ];
@@ -57,7 +57,9 @@ export default function HowItWorks() {
             <p className="mt-1 text-neutral-600">gagnées par an</p>
           </div>
           <div className="md:border-l md:border-neutral-200 md:pl-8">
-            <p className="text-neutral-600">Exemple : 6 heures par semaine rendues à l’équipe.</p>
+            <p className="text-neutral-600">
+              Exemple : 6 heures par semaine rendues à l’équipe, soit près de 8 semaines de travail par an.
+            </p>
             <p className="mt-4 font-medium">Et pour votre métier&nbsp;?</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {trades.map((t) => (

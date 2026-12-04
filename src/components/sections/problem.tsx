@@ -17,9 +17,10 @@ import { useRef } from "react";
 
 /* Chaque tâche pénible est barrée, puis remplacée par ce que fait l’automatisation. */
 const rows = [
-  { pain: "Relances oubliées", done: "Relance envoyée automatiquement" },
+  { pain: "Messages sans réponse", done: "Chaque client a sa réponse, même le soir" },
+  { pain: "Relances oubliées", done: "Chaque client relancé à temps" },
   { pain: "Devis qui traînent", done: "Devis rédigé, prêt à valider" },
-  { pain: "Infos recopiées partout", done: "Fiche client créée sans ressaisie" },
+  { pain: "Infos recopiées partout", done: "Fiche client créée toute seule" },
 ];
 
 /* Animation liée au défilement : le trait se trace au rythme du scroll (et se défait
@@ -100,7 +101,7 @@ export default function Problem() {
         "Les entreprises qui adoptent l’IA prennent de l’avance.",
         <G key="g">Celles qui attendent prennent du retard.</G>,
       ]}
-      description="Pendant que vous relancez, recopiez et rédigez à la main, d’autres le confient déjà à l’IA. Bridge vous équipe, dans vos outils actuels."
+      description="Chaque message sans réponse, chaque relance oubliée, chaque devis qui traîne vous coûte des clients. Pendant ce temps, d’autres confient déjà ces tâches à l’IA. Bridge vous équipe, dans vos outils actuels."
     >
       <ul className={cn("mx-auto mt-12 max-w-5xl divide-y divide-neutral-200 border-y border-neutral-200")}>
         {rows.map((r) => (
@@ -108,7 +109,8 @@ export default function Problem() {
         ))}
       </ul>
       <p className="mx-auto mt-10 max-w-2xl text-balance text-center text-neutral-600">
-        Du premier appel au suivi, vous parlez à la personne qui construit vos automatisations.{" "}
+        Pas de commercial ni de hotline : du premier appel au suivi, vous parlez à la personne qui construit vos
+        automatisations.{" "}
         <Link href="/#exemple" className="font-medium text-neutral-900 underline underline-offset-4">
           Voir un exemple
         </Link>
