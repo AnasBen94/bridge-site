@@ -10,7 +10,7 @@ export const siteConfig = {
   name: "Bridge",
   title: "Bridge · Agence d’automatisation IA pour TPE, PME et indépendants",
   description:
-    "Votre première automatisation IA en service en 14 jours, dans vos outils. Satisfait ou remboursé. Audit offert, sans engagement.",
+    "Votre première automatisation IA en service sous 7 jours ouvrés, dans vos outils. Satisfait ou remboursé. Audit offert, sans engagement.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://bridge-agency.eu",
   keywords: [
     "agence automatisation IA",
@@ -36,7 +36,7 @@ export const siteConfig = {
 
   // Offre (méthode Hormozi) : garantie et délai réels, à tenir.
   offer: {
-    delayDays: 14,
+    delayDays: 7, // jours ouvrés
   },
 
   // Prix hors taxes, « à partir de ».
@@ -66,10 +66,10 @@ export const siteConfig = {
       period: "HT",
       note: "",
       description:
-        "Une première automatisation opérationnelle en 14 jours, dans vos outils.",
+        "Une première automatisation en service sous 7 jours ouvrés, dans vos outils.",
       features: [
         "Prix inscrit au devis",
-        "En service en 14 jours",
+        "En service sous 7 jours ouvrés",
         "Testée avec vous avant le lancement",
         "Satisfait ou remboursé",
       ],
@@ -125,7 +125,7 @@ export const siteConfig = {
     {
       question: "Quels sont les délais ?",
       answer:
-        "Votre première automatisation est opérationnelle 14 jours après la validation du devis. Pour un projet plus vaste, le calendrier est fixé avec vous, dans le devis.",
+        "Votre première automatisation est mise en service sous 7 jours ouvrés après la validation du devis. Pour un projet plus vaste, le calendrier est fixé avec vous, dans le devis.",
     },
     {
       question: "Faut-il changer d’outils ?",

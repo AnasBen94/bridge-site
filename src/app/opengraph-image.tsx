@@ -40,7 +40,7 @@ export default async function OpengraphImage() {
             L’IA n’est plus une option.
           </div>
           <div style={{ marginTop: 28, fontSize: 30, fontWeight: 400, color: "#5c5c5c" }}>
-            Votre première automatisation en service en 14 jours. Satisfait ou remboursé.
+            Votre première automatisation en service sous 7 jours ouvrés. Satisfait ou remboursé.
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
