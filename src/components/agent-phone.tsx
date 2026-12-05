@@ -41,23 +41,41 @@ function useLockDate() {
 }
 
 function StatusBar() {
-  // Écran verrouillé : pas d’heure à gauche, réseau / Wi-Fi / batterie à droite de la Dynamic Island, petit trait dessous.
+  // Écran verrouillé : pas d’heure à gauche, Wi-Fi et batterie (avec pourcentage) à droite de la Dynamic Island, petit trait dessous.
   return (
     <div className="absolute right-[22px] top-[17px] z-20 flex flex-col items-center text-white" aria-hidden="true">
-      <span className="flex items-center gap-[5px]">
-        <svg width="16" height="11" viewBox="0 0 17 11" fill="currentColor">
-          <rect x="0" y="7" width="3" height="4" rx="1" />
-          <rect x="4.5" y="5" width="3" height="6" rx="1" />
-          <rect x="9" y="2.5" width="3" height="8.5" rx="1" />
-          <rect x="13.5" y="0" width="3" height="11" rx="1" />
+      <span className="flex items-center gap-[6px]">
+        {/* Wi-Fi façon iOS : deux arcs épais et un secteur plein. */}
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M1.6 4.6a9.05 9.05 0 0 1 12.8 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M4.1 7.1a5.5 5.5 0 0 1 7.8 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M8 11.4 5.9 9.3a3 3 0 0 1 4.2 0Z" fill="currentColor" stroke="currentColor" strokeWidth="0.8" strokeLinejoin="round" />
         </svg>
-        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
-          <path d="M7.5 2.2c2.2 0 4.2.9 5.7 2.3l1.1-1.1A9.6 9.6 0 0 0 7.5.6 9.6 9.6 0 0 0 .7 3.4l1.1 1.1a8 8 0 0 1 5.7-2.3Zm0 3.2c1.3 0 2.5.5 3.4 1.4l1.1-1.1a6.4 6.4 0 0 0-9 0l1.1 1.1c.9-.9 2.1-1.4 3.4-1.4Zm0 3.2c-.4 0-.8.2-1.1.5l1.1 1.1 1.1-1.1c-.3-.3-.7-.5-1.1-.5Z" />
+        {/* Batterie iOS 26 avec le pourcentage dans l’icône. */}
+        <svg width="27" height="13" viewBox="0 0 27 13">
+          <defs>
+            <clipPath id="phone-batt">
+              <rect x="0" y="0" width="24" height="13" rx="4.2" />
+            </clipPath>
+          </defs>
+          <g clipPath="url(#phone-batt)">
+            <rect x="0" y="0" width="24" height="13" fill="currentColor" fillOpacity="0.4" />
+            <rect x="0" y="0" width="19" height="13" fill="currentColor" />
+          </g>
+          <path d="M25.3 4.6c.9.3 1.4 1 1.4 1.9s-.5 1.6-1.4 1.9Z" fill="currentColor" fillOpacity="0.4" />
+          <text
+            x="11.2"
+            y="9.9"
+            textAnchor="middle"
+            fontSize="9.6"
+            fontWeight="700"
+            letterSpacing="-0.2"
+            fill="#0b1420"
+            style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" }}
+          >
+            79
+          </text>
         </svg>
-        <span className="relative flex h-[11px] w-[23px] items-center rounded-[3.5px] border border-white/50 p-[1.5px]">
-          <span className="h-full w-full rounded-[2px] bg-white" />
-          <span className="absolute -right-[3px] top-1/2 h-[4px] w-[1.5px] -translate-y-1/2 rounded-r-sm bg-white/50" />
-        </span>
       </span>
       <span className="mt-[5px] h-[3px] w-[34px] rounded-full bg-white/45" />
     </div>
