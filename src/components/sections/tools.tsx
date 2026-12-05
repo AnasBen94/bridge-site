@@ -44,7 +44,7 @@ const tools: Tool[] = [
   { name: "Google Sheets", icon: SiGooglesheets, color: "#34A853" },
   { name: "WhatsApp", icon: SiWhatsapp, color: "#25D366" },
   { name: "Pennylane", image: "/assets/logos/pennylane.png" },
-  { name: "Qonto" },
+  { name: "Qonto", image: "/assets/logos/qonto.png" },
   { name: "Make", icon: SiMake, color: "#6D00CC" },
   { name: "n8n", icon: N8nIcon, color: "#EA4B71" },
   { name: "Zapier", icon: SiZapier, color: "#FF4F00" },
