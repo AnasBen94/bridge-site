@@ -97,7 +97,7 @@ function HeroCTA() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.0, duration: 0.8 }}
       >
-        Audit offert · En service en 14 jours · Satisfait ou remboursé
+        Audit offert · En service sous 7 jours ouvrés · Satisfait ou remboursé
       </motion.p>
     </>
   );

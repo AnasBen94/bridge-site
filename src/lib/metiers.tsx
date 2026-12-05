@@ -46,7 +46,7 @@ export type DetailPage = {
 const projectPrice = {
   amount: `1${nb}500${nb}€ HT`,
   lines: [
-    `Projet sur mesure, opérationnel en 14${nb}jours. Assistant IA dès 2${nb}500${nb}€ HT.`,
+    `Projet sur mesure, en service sous 7${nb}jours ouvrés. Assistant IA dès 2${nb}500${nb}€ HT.`,
     `Satisfait ou remboursé. Suivi mensuel en option, dès 190${nb}€ HT par mois.`,
   ],
 };

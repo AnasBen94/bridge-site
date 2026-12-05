@@ -129,7 +129,7 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
                   </div>
                   <p className="mt-5 text-sm text-neutral-500">
                     {page.group === "Métiers"
-                      ? "Audit offert · En service en 14\u00a0jours · Satisfait ou remboursé"
+                      ? "Audit offert · En service sous 7\u00a0jours ouvrés · Satisfait ou remboursé"
                       : "Audit offert · Satisfait ou remboursé · Prix écrit dans le devis"}
                   </p>
                 </BlurFade>

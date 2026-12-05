@@ -11,8 +11,8 @@ const items = [
   },
   {
     icon: CalendarCheck,
-    title: "En service en 14 jours",
-    text: "Votre première automatisation est opérationnelle 14 jours après la validation du devis.",
+    title: "Mise en service sous 7 jours ouvrés",
+    text: "Votre première automatisation est mise en service sous 7 jours ouvrés après la validation du devis.",
   },
   {
     icon: ReceiptEuro,
