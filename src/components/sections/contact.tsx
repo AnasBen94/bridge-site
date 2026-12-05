@@ -108,7 +108,16 @@ export default function Contact() {
             lines={["Parlons de", <G key="g">votre activité</G>]}
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
-          <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">
+          <div className="mt-6 flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="grid size-11 place-items-center rounded-full bg-neutral-900 text-base font-semibold text-white"
+            >
+              A
+            </span>
+            <p className="text-lg font-semibold">Anas</p>
+          </div>
+          <p className="mt-4 max-w-md text-lg leading-8 text-neutral-600">
             Décrivez-nous ce qui vous prend le plus de temps. Anas vous répond personnellement.
           </p>
           <ul className="mt-10 space-y-5 text-lg">
@@ -140,15 +149,6 @@ export default function Contact() {
 
         <BlurFade inView>
           <div className="lg rounded-3xl p-6 sm:p-8">
-            <div className="mb-6 flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="grid size-11 place-items-center rounded-full bg-neutral-900 text-base font-semibold text-white"
-              >
-                A
-              </span>
-              <p className="text-lg font-semibold">Anas</p>
-            </div>
             <form ref={formRef} noValidate onSubmit={onSubmit} className="grid gap-5">
               <div className="grid gap-2">
                 <Label htmlFor="ct-name">Prénom</Label>
