@@ -1,6 +1,7 @@
 import { N8N_PATH } from "@/components/brand";
 import Marquee from "@/components/magicui/marquee";
 import { Eyebrow } from "@/components/section";
+import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import {
   SiGmail,
@@ -12,26 +13,41 @@ import {
   SiZapier,
 } from "react-icons/si";
 
-function N8nIcon(props: { className?: string }) {
+function N8nIcon(props: { className?: string; style?: CSSProperties }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={props.className}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={props.className}
+      style={props.style}
+    >
       <path d={N8N_PATH} />
     </svg>
   );
 }
 
-const tools: { name: string; icon?: IconType | typeof N8nIcon }[] = [
-  { name: "Gmail", icon: SiGmail },
-  { name: "Outlook" },
-  { name: "HubSpot", icon: SiHubspot },
-  { name: "Notion", icon: SiNotion },
-  { name: "Google Sheets", icon: SiGooglesheets },
-  { name: "WhatsApp", icon: SiWhatsapp },
-  { name: "Pennylane" },
+type Tool = {
+  name: string;
+  icon?: IconType | typeof N8nIcon;
+  /** Logo fourni sous forme d'image (déjà en couleurs). */
+  image?: string;
+  /** Couleur officielle de la marque, appliquée au logo. */
+  color?: string;
+};
+
+const tools: Tool[] = [
+  { name: "Gmail", icon: SiGmail, color: "#EA4335" },
+  { name: "Outlook", image: "/assets/logos/outlook.png" },
+  { name: "HubSpot", icon: SiHubspot, color: "#FF7A59" },
+  { name: "Notion", icon: SiNotion, color: "#000000" },
+  { name: "Google Sheets", icon: SiGooglesheets, color: "#34A853" },
+  { name: "WhatsApp", icon: SiWhatsapp, color: "#25D366" },
+  { name: "Pennylane", image: "/assets/logos/pennylane.png" },
   { name: "Qonto" },
-  { name: "Make", icon: SiMake },
-  { name: "n8n", icon: N8nIcon },
-  { name: "Zapier", icon: SiZapier },
+  { name: "Make", icon: SiMake, color: "#6D00CC" },
+  { name: "n8n", icon: N8nIcon, color: "#EA4B71" },
+  { name: "Zapier", icon: SiZapier, color: "#FF4F00" },
 ];
 
 export default function Tools() {
@@ -46,9 +62,26 @@ export default function Tools() {
             {tools.map((tool) => (
               <span
                 key={tool.name}
-                className="flex items-center gap-2 px-4 text-lg font-semibold text-neutral-400 transition-colors hover:text-neutral-900"
+                className="flex items-center gap-2 px-4 text-lg font-semibold text-neutral-800"
               >
-                {tool.icon ? <tool.icon className="size-5" aria-hidden="true" /> : null}
+                {tool.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={tool.image}
+                    alt=""
+                    aria-hidden="true"
+                    width={21}
+                    height={20}
+                    loading="lazy"
+                    className="h-5 w-auto"
+                  />
+                ) : tool.icon ? (
+                  <tool.icon
+                    className="size-5 shrink-0"
+                    aria-hidden="true"
+                    style={tool.color ? { color: tool.color } : undefined}
+                  />
+                ) : null}
                 {tool.name}
               </span>
             ))}
