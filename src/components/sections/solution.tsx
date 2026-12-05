@@ -18,42 +18,42 @@ const services = [
   {
     tag: "Automatisation",
     title: "Plus rien à recopier",
-    description: "Chaque demande de votre site devient une fiche client complète dans votre CRM.",
+    description: "Chaque demande reçue devient une fiche complète dans votre CRM.",
     className: "",
     content: <MiniCrm />,
   },
   {
     tag: "Agent IA",
     title: "Des devis prêts à envoyer",
-    description: "L’IA rédige le devis à partir de vos tarifs. Vous relisez, vous validez, il part.",
+    description: "Rédigés d’après vos tarifs, ils n’attendent plus que votre validation.",
     className: "",
     content: <MiniQuote />,
   },
   {
     tag: "Assistant IA",
-    title: "Chaque client a sa réponse",
-    description: "Un assistant répond sur votre site, par e-mail ou sur WhatsApp, avec vos règles, même le soir.",
+    title: "Une réponse à chaque client",
+    description: "Un assistant répond sur votre site, par e-mail ou sur WhatsApp, selon vos consignes et à toute heure.",
     className: "md:row-span-2",
     content: <MiniAssistant />,
   },
   {
     tag: "Agenda",
     title: "Des rendez-vous pris sans vous",
-    description: "Le client choisit son créneau. La confirmation et le rappel partent tout seuls.",
+    description: "Le client réserve lui-même son créneau, rappel compris.",
     className: "md:col-span-2",
     content: <MiniAgenda />,
   },
   {
     tag: "Reporting",
-    title: "Vos chiffres prêts le lundi",
-    description: "Demandes, devis, chiffre d’affaires de la semaine : tout est prêt le lundi matin, sans tableur à remplir.",
+    title: "Vos chiffres chaque lundi",
+    description: "Demandes, devis, chiffre d’affaires : le bilan de la semaine, sans tableur à remplir.",
     className: "",
     content: <MiniReport />,
   },
   {
     tag: "Intégrations",
     title: "Vos outils enfin reliés",
-    description: "Gmail, HubSpot, Sheets, Pennylane et bien d’autres : les informations passent d’un outil à l’autre, toutes seules.",
+    description: "Gmail, HubSpot, Sheets, Pennylane… L’information circule d’elle-même d’un outil à l’autre.",
     className: "md:col-span-2",
     content: <MiniScenario />,
   },
@@ -65,7 +65,7 @@ export default function Services() {
       id="services"
       title="Services"
       subtitle={["Ce que l’IA fait", <G key="g">à votre place</G>]}
-      description="Adopter l’IA ne veut pas dire tout changer. Nous commençons par ce qui vous prend le plus de temps, et le reste suit quand vous êtes prêt."
+      description="Adopter l’IA ne signifie pas tout bouleverser : nous commençons par ce qui vous coûte le plus de temps."
     >
       <div className="mx-auto mt-14 grid max-w-sm grid-cols-1 gap-5 md:max-w-6xl md:grid-cols-3">
         {services.map((s, index) => (
@@ -99,7 +99,7 @@ export default function Services() {
         >
           Réserver mon audit offert
         </a>
-        <p className="text-sm text-neutral-600">Nous vous disons ce qui vous fera gagner le plus de temps.</p>
+        <p className="text-sm text-neutral-600">Nous identifions ce qui vous fera gagner le plus de temps.</p>
       </div>
     </Section>
   );

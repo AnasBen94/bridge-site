@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 const steps = [
-  { n: "01", title: "Trouver des clients", text: "Il repère, note, écrit et relance." },
+  { n: "01", title: "Trouver des clients", text: "Repérer, qualifier, écrire, relancer." },
   { n: "02", title: "Rédiger le compte rendu", text: "Décisions, actions, e-mail de suivi." },
-  { n: "03", title: "Préparer le devis", text: "Vos notes, mises à votre modèle." },
+  { n: "03", title: "Préparer le devis", text: "Vos notes, à votre modèle." },
   { n: "04", title: "Facturer", text: "Acompte, solde ou totalité." },
 ];
 
@@ -25,9 +25,7 @@ export default function Agent() {
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">
-            Des clients trouvés, relancés et facturés, sans y passer vos soirées. L’agent cherche des entreprises dans vos
-            secteurs, leur écrit, les relance, puis rédige vos comptes rendus, vos devis et vos factures à partir de vos
-            modèles. Vous validez chaque étape.
+            Des clients trouvés, relancés et facturés, sans y consacrer vos soirées. Vous validez chaque étape.
           </p>
           <p className="mt-6 text-neutral-900">
             Mise en place à partir de <strong className="font-semibold">1&nbsp;900&nbsp;€&nbsp;HT</strong>
@@ -65,7 +63,7 @@ export default function Agent() {
         <BlurFade inView delay={0.2}>
           <AgentPhone />
           <p className="mx-auto mt-6 max-w-sm text-center text-sm leading-6 text-neutral-500">
-            Réponses de prospects, comptes rendus, devis, paiements : vous recevez l’essentiel au bon moment.
+            Réponses, comptes rendus, devis, paiements : l’essentiel vous parvient au bon moment.
           </p>
         </BlurFade>
       </div>

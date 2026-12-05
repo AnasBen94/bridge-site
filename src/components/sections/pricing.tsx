@@ -15,7 +15,7 @@ export default function PricingSection() {
       id="tarifs"
       title="Tarifs"
       subtitle={["Vous connaissez le prix", <G key="g">avant de vous engager</G>]}
-      description="Chaque projet est chiffré après l’audit et le prix est écrit dans le devis. Votre première automatisation tourne en 14 jours. Si elle ne fait pas ce qui est promis, vous êtes remboursé."
+      description="Chaque projet est chiffré après l’audit, et son prix figure noir sur blanc dans le devis."
     >
       <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {siteConfig.pricing.map((plan, index) => {
@@ -85,9 +85,9 @@ export default function PricingSection() {
       </div>
       <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-sm leading-6 text-neutral-600">
         <GIcon icon={ShieldCheck} className="mr-1.5 size-5 -translate-y-px align-middle" />
-        Satisfait ou remboursé&nbsp;: si l’automatisation ne fait pas ce qui est écrit dans le devis, la mise en place
-        vous est remboursée. Prix hors taxes, TVA de 20&nbsp;% en sus. Une nouvelle automatisation est chiffrée à part.
-        Bridge est assurée en RC&nbsp;Pro auprès de Hiscox.
+        Satisfait ou remboursé&nbsp;: si l’automatisation ne tient pas les engagements du devis, la mise en place vous
+        est remboursée. Prix hors taxes, TVA de 20&nbsp;% en sus&nbsp;; toute nouvelle automatisation fait l’objet d’un
+        devis distinct. Bridge est assurée en RC&nbsp;Pro auprès de Hiscox.
       </p>
     </Section>
   );

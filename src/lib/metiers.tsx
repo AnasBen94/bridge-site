@@ -46,14 +46,14 @@ export type DetailPage = {
 const projectPrice = {
   amount: `1${nb}500${nb}€ HT`,
   lines: [
-    `Projet sur mesure, en service en 14${nb}jours. Assistant IA à partir de 2${nb}500${nb}€ HT.`,
-    `Satisfait ou remboursé. Suivi mensuel en option, à partir de 190${nb}€ HT par mois.`,
+    `Projet sur mesure, opérationnel en 14${nb}jours. Assistant IA dès 2${nb}500${nb}€ HT.`,
+    `Satisfait ou remboursé. Suivi mensuel en option, dès 190${nb}€ HT par mois.`,
   ],
 };
 
 const priceAnswer =
-  `Un projet sur mesure démarre à 1${nb}500${nb}€ HT et un assistant IA à 2${nb}500${nb}€ HT` +
-  `. Le prix exact est écrit dans le devis, après l’audit offert. Si l’automatisation ne fait pas ce qui est promis, la mise en place vous est remboursée.`;
+  `Comptez à partir de 1${nb}500${nb}€ HT pour un projet sur mesure et 2${nb}500${nb}€ HT pour un assistant IA` +
+  `. Le prix exact est fixé au devis, après l’audit offert ; la mise en place vous est remboursée si l’automatisation ne tient pas ses engagements.`;
 
 export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
   immobilier: {
@@ -77,7 +77,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     minPrice: 1500,
     eyebrow: "Agences immobilières",
     h1: ["L’automatisation IA", "pour les agences immobilières"],
-    lead: "Les demandes arrivent par les portails, le site et le téléphone, souvent le soir et le week-end. Nous mettons en place des automatisations qui répondent, qualifient et relancent pour vous, dans les outils que vous utilisez déjà.",
+    lead: "Portails, site, téléphone : les demandes affluent, souvent le soir et le week-end. Nos automatisations y répondent, qualifient et relancent à votre place.",
     visual: {
       kind: "trade",
       title: "Agence immobilière",
@@ -93,15 +93,15 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       items: [
         {
           title: "Des demandes qui attendent",
-          text: "Une demande reçue le samedi soir est souvent traitée le lundi. Entre-temps, l’acquéreur a visité ailleurs.",
+          text: "Une demande du samedi soir, traitée le lundi : entre-temps, l’acquéreur a visité ailleurs.",
         },
         {
           title: "Des visites mal ciblées",
-          text: "Sans budget, secteur ni délai notés, vous faites visiter des biens qui ne correspondent pas.",
+          text: "Sans budget, secteur ni délai connus, vous faites visiter des biens qui ne conviennent pas.",
         },
         {
           title: "Des propriétaires sans nouvelles",
-          text: "Un vendeur qui n’entend plus parler de son bien finit par appeler, ou par aller voir une autre agence.",
+          text: "Un vendeur laissé sans nouvelles finit par appeler, ou par confier son bien à une autre agence.",
         },
       ],
     },
@@ -111,32 +111,32 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         {
           icon: Inbox,
           title: "Demandes centralisées",
-          text: "Portails, site, e-mails : chaque demande arrive au même endroit, avec la fiche de l’acquéreur déjà créée.",
+          text: "Portails, site, e-mails : toutes les demandes convergent au même endroit, fiche acquéreur déjà créée.",
         },
         {
           icon: MessageCircle,
           title: "Réponse immédiate",
-          text: "L’assistant répond tout de suite, même le soir, et propose vos créneaux de visite.",
+          text: "L’assistant répond sur-le-champ, même le soir, et propose vos créneaux de visite.",
         },
         {
           icon: UserCheck,
           title: "Acquéreurs qualifiés",
-          text: "Budget, secteur, financement et délai sont notés sur la fiche avant la visite.",
+          text: "Budget, secteur, financement et délai figurent sur la fiche avant la visite.",
         },
         {
           icon: CalendarCheck,
           title: "Visites confirmées",
-          text: "Le créneau est réservé dans l’agenda du négociateur, la confirmation envoyée, le rappel programmé.",
+          text: "Créneau réservé dans l’agenda du négociateur, confirmation envoyée, rappel programmé.",
         },
         {
           icon: FileText,
           title: "Points aux propriétaires",
-          text: "Visites faites, retours des acquéreurs, prochaines étapes : un point régulier, sans le rédiger à la main.",
+          text: "Visites, retours des acquéreurs, prochaines étapes : un point régulier, sans rien rédiger.",
         },
         {
           icon: Bell,
           title: "Acquéreurs prévenus",
-          text: "Quand un nouveau bien correspond à leur recherche, ils reçoivent un message.",
+          text: "Dès qu’un nouveau bien correspond à leur recherche, ils en sont avertis.",
         },
       ],
     },
@@ -145,8 +145,8 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       steps: [
         { title: "La demande arrive", text: "Un acquéreur écrit depuis un portail, un soir, pour un T3." },
         { title: "L’assistant répond", text: "Il pose les bonnes questions : budget, financement, date d’emménagement." },
-        { title: "La visite est calée", text: "Il propose vos créneaux libres. Le rendez-vous s’ajoute à l’agenda du négociateur." },
-        { title: "Vous prenez le relais", text: "La fiche est complète dans votre CRM. Il ne reste qu’à faire visiter." },
+        { title: "La visite est calée", text: "Il propose vos créneaux libres ; le rendez-vous rejoint l’agenda du négociateur." },
+        { title: "Vous prenez le relais", text: "La fiche est complète dans votre CRM : il ne reste qu’à faire visiter." },
       ],
     },
     tools: ["Portails d’annonces", "Logiciel de transaction", "Site de l’agence", "Messagerie", "Agenda", "WhatsApp", "CRM"],
@@ -155,19 +155,19 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       {
         question: "Peut-on récupérer les demandes des portails d’annonces ?",
         answer:
-          "Dans la plupart des cas, oui. Les demandes arrivent par e-mail ou par l’outil du portail, et nous les rangeons dans votre CRM ou votre logiciel de transaction. Nous le vérifions pendant l’audit.",
+          "Dans la plupart des cas, oui : nous les acheminons vers votre CRM ou votre logiciel de transaction. Nous le vérifions lors de l’audit.",
       },
       {
         question: "L’assistant répond-il à la place des négociateurs ?",
         answer:
-          "Il répond aux questions courantes et propose des créneaux, avec vos règles. Dès qu’une demande sort de ce cadre, il la transmet au négociateur concerné.",
+          "Il traite les questions courantes et propose des créneaux, selon vos consignes. Toute demande hors de ce cadre est transmise au négociateur concerné.",
       },
       {
         question: "Faut-il changer de logiciel de transaction ?",
         answer:
-          "Non. Nous partons de vos outils actuels. Si votre logiciel dispose d’une API ou permet des exports, il peut en général être connecté.",
+          "Non. Nous partons de vos outils actuels : tout logiciel doté d’une API ou d’exports peut, en général, être connecté.",
       },
-      { question: "Combien ça coûte pour une agence ?", answer: priceAnswer },
+      { question: "Quel budget prévoir pour une agence ?", answer: priceAnswer },
     ],
   },
 
@@ -192,7 +192,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     minPrice: 1500,
     eyebrow: "Artisans et BTP",
     h1: ["L’automatisation IA", "pour les artisans et le BTP"],
-    lead: "Vous passez vos journées sur les chantiers et vos soirées sur les devis. Nous automatisons la partie administrative : demandes, devis, relances et factures, à partir de vos tarifs et de vos modèles.",
+    lead: "Vos journées appartiennent aux chantiers, vos soirées aux devis. Nous automatisons l’administratif : demandes, devis, relances et factures.",
     visual: {
       kind: "trade",
       title: "Artisan",
@@ -208,15 +208,15 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       items: [
         {
           title: "Les devis du soir",
-          text: "Après la journée de chantier, il reste les devis à rédiger. Plus ils tardent, plus le client compare.",
+          text: "Après le chantier restent les devis. Plus ils tardent, plus le client compare.",
         },
         {
           title: "Des devis sans réponse",
-          text: "Personne n’a le temps de relancer. Des chantiers se perdent faute d’un simple rappel.",
+          text: "Faute de temps pour relancer, des chantiers se perdent pour un simple rappel.",
         },
         {
           title: "Des appels manqués",
-          text: "Sur un toit ou sous un évier, impossible de décrocher. Le client appelle l’entreprise suivante.",
+          text: "Sur un toit ou sous un évier, impossible de décrocher : le client appelle le suivant.",
         },
       ],
     },
@@ -226,32 +226,32 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         {
           icon: Inbox,
           title: "Demandes rangées",
-          text: "Site, e-mail ou message : chaque demande devient une fiche client, avec les photos et les détails du chantier.",
+          text: "Site, e-mail ou message : chaque demande devient une fiche client, photos et détails du chantier compris.",
         },
         {
           icon: FileText,
           title: "Devis préparés",
-          text: "L’IA rédige le devis à partir de la demande et de votre grille de tarifs. Vous relisez, vous validez, il part.",
+          text: "Rédigés d’après la demande et votre grille tarifaire, ils partent dès votre validation.",
         },
         {
           icon: Send,
           title: "Relances automatiques",
-          text: "Quand un client ne répond pas, il est relancé poliment, à la date que vous avez choisie.",
+          text: "Sans réponse du client, une relance courtoise part à la date choisie.",
         },
         {
           icon: CalendarCheck,
           title: "Visites techniques calées",
-          text: "Le client choisit un créneau libre. La confirmation et le rappel partent seuls.",
+          text: "Le client choisit un créneau libre ; confirmation et rappel suivent d’eux-mêmes.",
         },
         {
           icon: ReceiptEuro,
           title: "Factures préparées",
-          text: "Acompte, situation ou solde : la facture est préparée à partir du devis accepté.",
+          text: "Acompte, situation ou solde : chaque facture découle du devis accepté.",
         },
         {
           icon: MessageCircle,
           title: "Réponses pendant le chantier",
-          text: "Un assistant répond aux questions courantes et note les coordonnées quand vous ne pouvez pas décrocher.",
+          text: "Quand vous ne pouvez pas décrocher, un assistant répond aux questions courantes et note les coordonnées.",
         },
       ],
     },
@@ -261,7 +261,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         { title: "La demande arrive", text: "Un client décrit une salle de bains à refaire et joint trois photos." },
         { title: "Le devis est prêt", text: "Il est rédigé à partir de vos tarifs et attend votre validation." },
         { title: "Le client est relancé", text: "S’il ne répond pas, une relance part à la date prévue." },
-        { title: "La facture suit", text: "Devis accepté, chantier terminé : la facture est préparée à partir du devis." },
+        { title: "La facture suit", text: "Chantier terminé : la facture est établie d’après le devis accepté." },
       ],
     },
     tools: ["Logiciel de devis et factures", "Site internet", "Messagerie", "Agenda", "WhatsApp", "Tableurs"],
@@ -270,19 +270,19 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       {
         question: "L’IA envoie-t-elle des devis sans mon accord ?",
         answer:
-          "Non. Par défaut, chaque devis attend votre validation. Vous pouvez ensuite autoriser certains envois automatiques, comme les relances.",
+          "Non. Par défaut, chaque devis attend votre validation ; certains envois, comme les relances, peuvent ensuite être automatisés.",
       },
       {
         question: "Je fais mes devis sur un logiciel. Faut-il en changer ?",
         answer:
-          "Non. Nous partons de votre logiciel actuel. S’il dispose d’une API ou permet des exports, il peut en général être connecté. Sinon, nous partons de vos modèles.",
+          "Non. Si votre logiciel dispose d’une API ou d’exports, il peut en général être connecté ; à défaut, nous travaillons à partir de vos modèles.",
       },
       {
         question: "Est-ce utile quand on travaille seul ?",
         answer:
-          "Oui. Quand on est seul, chaque heure passée sur l’administratif est une heure de moins sur les chantiers. Nous commençons par la tâche qui vous en prend le plus.",
+          "D’autant plus : seul, chaque heure d’administratif est une heure de moins sur les chantiers. Nous commençons par la tâche la plus chronophage.",
       },
-      { question: "Combien ça coûte ?", answer: priceAnswer },
+      { question: "Quel budget prévoir ?", answer: priceAnswer },
     ],
   },
 
@@ -307,7 +307,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     minPrice: 1500,
     eyebrow: "Auto-écoles",
     h1: ["L’automatisation IA", "pour les auto-écoles"],
-    lead: "Entre les leçons, le secrétariat ne s’arrête jamais : inscriptions, dossiers incomplets, annulations de dernière minute. Nous automatisons ces tâches dans vos outils, pour que l’équipe se concentre sur les élèves.",
+    lead: "Inscriptions, dossiers incomplets, annulations de dernière minute : le secrétariat ne s’arrête jamais. Nous l’automatisons, pour que l’équipe se consacre aux élèves.",
     visual: {
       kind: "trade",
       title: "Auto-école",
@@ -323,7 +323,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       items: [
         {
           title: "Des dossiers incomplets",
-          text: "Il manque toujours une pièce. Les relances se font à la main, élève par élève.",
+          text: "Il manque toujours une pièce, et les relances se font à la main, élève par élève.",
         },
         {
           title: "Des leçons annulées au dernier moment",
@@ -331,7 +331,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         },
         {
           title: "Les mêmes questions toute la journée",
-          text: "Tarifs, forfaits, code, financement : le téléphone sonne pendant les leçons.",
+          text: "Tarifs, forfaits, code, financement : le téléphone sonne en pleine leçon.",
         },
       ],
     },
@@ -341,40 +341,40 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         {
           icon: ClipboardCheck,
           title: "Inscriptions traitées",
-          text: "Le dossier est créé, la liste des pièces envoyée à l’élève, et vous êtes prévenu quand tout est reçu.",
+          text: "Dossier créé, liste des pièces envoyée à l’élève : vous êtes prévenu dès que tout est reçu.",
         },
         {
           icon: FileText,
           title: "Pièces manquantes réclamées",
-          text: "L’élève est relancé jusqu’à réception du document, sans que personne n’y pense.",
+          text: "L’élève est relancé jusqu’à réception, sans que personne n’ait à y penser.",
         },
         {
           icon: CalendarClock,
           title: "Leçons reprogrammées",
-          text: "Quand une leçon est annulée, le créneau libéré est proposé aux élèves en attente.",
+          text: "Chaque créneau libéré est aussitôt proposé aux élèves en attente.",
         },
         {
           icon: Bell,
           title: "Rappels de leçons",
-          text: "La veille, chaque élève reçoit un rappel avec l’heure et le lieu de rendez-vous.",
+          text: "La veille, chaque élève reçoit l’heure et le lieu de rendez-vous.",
         },
         {
           icon: MessageCircle,
           title: "Questions courantes",
-          text: "Tarifs, forfaits, financement : l’assistant répond sur votre site et par message, avec vos informations.",
+          text: "Tarifs, forfaits, financement : l’assistant répond sur votre site et par message, d’après vos informations.",
         },
         {
           icon: BarChart3,
           title: "Suivi des élèves",
-          text: "Heures effectuées, examens à venir : un point clair pour l’équipe chaque semaine.",
+          text: "Heures effectuées, examens à venir : un point clair chaque semaine pour l’équipe.",
         },
       ],
     },
     example: {
       subtitle: ["Une leçon annulée,", "un créneau rempli"],
       steps: [
-        { title: "Un élève annule", text: "Il prévient la veille qu’il ne pourra pas venir à sa leçon de 14 h." },
-        { title: "Le créneau est proposé", text: "Les élèves en attente reçoivent un message avec le créneau libre." },
+        { title: "Un élève annule", text: "La veille, il annule sa leçon de 14 h." },
+        { title: "Le créneau est proposé", text: "Les élèves en attente sont avertis du créneau libre." },
         { title: "Un élève le prend", text: "Le planning est mis à jour et le moniteur est prévenu." },
         { title: "Le rappel part", text: "La veille, l’élève reçoit l’heure et le lieu de rendez-vous." },
       ],
@@ -385,19 +385,19 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       {
         question: "Pouvez-vous vous connecter à notre logiciel de planning ?",
         answer:
-          "Souvent, oui, s’il dispose d’une API ou permet des exports. Nous le vérifions pendant l’audit. Sinon, nous travaillons à partir de votre agenda et de vos tableurs.",
+          "Souvent, oui, s’il dispose d’une API ou d’exports ; nous le vérifions lors de l’audit. À défaut, nous travaillons à partir de votre agenda et de vos tableurs.",
       },
       {
         question: "Les élèves savent-ils qu’ils parlent à un assistant ?",
         answer:
-          "Oui. L’assistant se présente comme tel et passe la main à l’équipe dès qu’une question sort de son cadre.",
+          "Oui. L’assistant se présente comme tel et passe la main à l’équipe dès qu’une question dépasse son cadre.",
       },
       {
         question: "Qui a accès aux données des élèves ?",
         answer:
-          "Nous n’accédons qu’à ce dont le projet a besoin, par des accès dédiés que vous contrôlez et pouvez retirer à tout moment. Chaque accès est documenté.",
+          "Nous n’accédons qu’au strict nécessaire, par des accès dédiés, documentés et révocables à tout moment.",
       },
-      { question: "Combien ça coûte ?", answer: priceAnswer },
+      { question: "Quel budget prévoir ?", answer: priceAnswer },
     ],
   },
 
@@ -422,7 +422,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     minPrice: 1500,
     eyebrow: "Cabinets comptables",
     h1: ["L’automatisation IA", "pour les cabinets comptables"],
-    lead: "Une bonne partie de la semaine part dans les relances de pièces, le tri des e-mails et le suivi des échéances. Nous automatisons ces tâches dans vos outils, pour que vos collaborateurs passent plus de temps sur le conseil.",
+    lead: "Relances de pièces, tri des e-mails, suivi des échéances : nous automatisons ces tâches pour rendre à vos collaborateurs le temps du conseil.",
     visual: {
       kind: "trade",
       title: "Cabinet comptable",
@@ -438,11 +438,11 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       items: [
         {
           title: "Des pièces qui n’arrivent pas",
-          text: "Relevés, factures, justificatifs : il faut relancer chaque client, souvent plusieurs fois.",
+          text: "Relevés, factures, justificatifs : chaque client doit être relancé, souvent plusieurs fois.",
         },
         {
           title: "Des boîtes mail qui débordent",
-          text: "Les e-mails des clients arrivent en vrac. Les ranger dans le bon dossier prend du temps à toute l’équipe.",
+          text: "Les e-mails arrivent en vrac, et leur classement mobilise toute l’équipe.",
         },
         {
           title: "Des échéances à surveiller",
@@ -461,17 +461,17 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         {
           icon: Inbox,
           title: "E-mails classés par dossier",
-          text: "Chaque e-mail est rangé dans le bon dossier client, avec un résumé et ses pièces jointes.",
+          text: "Chaque e-mail rejoint le bon dossier client, résumé et pièces jointes compris.",
         },
         {
           icon: CalendarClock,
           title: "Échéances rappelées",
-          text: "Un rappel part avant chaque date clé, au client et au collaborateur en charge.",
+          text: "Un rappel précède chaque date clé, adressé au client comme au collaborateur en charge.",
         },
         {
           icon: MessageCircle,
           title: "Questions courantes",
-          text: "Un assistant répond aux demandes simples des clients et transmet le reste au bon collaborateur.",
+          text: "Un assistant traite les demandes simples et transmet le reste au bon collaborateur.",
         },
         {
           icon: UserPlus,
@@ -490,8 +490,8 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       steps: [
         { title: "La date approche", text: "La déclaration de TVA d’un client est due dans dix jours." },
         { title: "La liste part", text: "Le client reçoit la liste des pièces qu’il reste à envoyer." },
-        { title: "Les pièces arrivent", text: "Elles sont rangées dans son dossier et le collaborateur est prévenu." },
-        { title: "Le dossier est prêt", text: "Personne n’a relancé à la main, aucune pièce ne s’est perdue dans une boîte mail." },
+        { title: "Les pièces arrivent", text: "Rangées dans son dossier, elles sont signalées au collaborateur." },
+        { title: "Le dossier est prêt", text: "Sans relance manuelle, et sans pièce égarée." },
       ],
     },
     tools: ["Logiciel de production", "Outil de collecte de pièces", "Messagerie", "Gestion documentaire", "Agenda", "Tableurs"],
@@ -500,19 +500,19 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       {
         question: "Pouvez-vous vous connecter à notre logiciel comptable ?",
         answer:
-          "Souvent, oui. S’il dispose d’une API ou permet des exports, il peut en général être connecté. Nous le vérifions pendant l’audit.",
+          "Souvent, oui, s’il dispose d’une API ou d’exports. Nous le vérifions lors de l’audit.",
       },
       {
         question: "L’IA touche-t-elle à la comptabilité de nos clients ?",
         answer:
-          "Non. Nous automatisons les tâches autour de la production : collecte des pièces, tri des e-mails, rappels. La production et la validation restent entre les mains de vos collaborateurs.",
+          "Non. Nous automatisons ce qui entoure la production : collecte des pièces, tri des e-mails, rappels. La production et sa validation restent entre les mains de vos collaborateurs.",
       },
       {
         question: "Et pour un cabinet d’avocats ?",
         answer:
-          "Les besoins se ressemblent : pièces à réclamer, e-mails à classer par dossier, échéances à surveiller. Parlons-en pendant l’audit.",
+          "Les besoins sont proches : pièces à réclamer, e-mails à classer, échéances à surveiller. Parlons-en lors de l’audit.",
       },
-      { question: "Combien ça coûte ?", answer: priceAnswer },
+      { question: "Quel budget prévoir ?", answer: priceAnswer },
     ],
   },
 
@@ -536,22 +536,22 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     minPrice: 1900,
     eyebrow: "Agent commercial IA",
     h1: ["Un agent commercial IA,", "du premier e‑mail à la facture"],
-    lead: "Il cherche des entreprises dans vos secteurs, leur écrit, les relance, puis rédige vos comptes rendus, vos devis et vos factures à partir de vos modèles. Vous gardez la main à chaque étape.",
+    lead: "Il prospecte dans vos secteurs, relance, puis rédige comptes rendus, devis et factures d’après vos modèles. Vous gardez la main à chaque étape.",
     visual: { kind: "agent" },
     pains: {
       subtitle: ["Pourquoi la prospection", "passe toujours après"],
       items: [
         {
           title: "Pas le temps de prospecter",
-          text: "Entre les clients en cours et l’administratif, il ne reste plus de temps pour trouver les suivants.",
+          text: "Entre les clients actuels et l’administratif, plus de temps pour trouver les suivants.",
         },
         {
           title: "Des relances oubliées",
-          text: "Un prospect intéressé qui n’est pas relancé finit par signer ailleurs.",
+          text: "Un prospect intéressé, faute de relance, finit par signer ailleurs.",
         },
         {
           title: "Des devis qui traînent",
-          text: "Après le rendez-vous, il faut écrire le compte rendu, puis le devis. Les jours passent.",
+          text: "Après le rendez-vous viennent le compte rendu, puis le devis. Et les jours passent.",
         },
       ],
     },
@@ -561,17 +561,17 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         {
           icon: Search,
           title: "Prospects repérés",
-          text: "Il cherche des entreprises dans les secteurs et la zone que vous choisissez, et note les plus pertinentes.",
+          text: "Il cible les entreprises des secteurs et de la zone que vous choisissez, et retient les plus pertinentes.",
         },
         {
           icon: Send,
           title: "Premiers e-mails et relances",
-          text: "Il écrit un message adapté à chaque entreprise, puis relance avec votre ton et à votre rythme.",
+          text: "Un message adapté à chaque entreprise, puis des relances à votre ton et à votre rythme.",
         },
         {
           icon: FileText,
           title: "Comptes rendus",
-          text: "Après chaque rendez-vous : décisions, actions à mener et e-mail de suivi prêts à relire.",
+          text: "Après chaque rendez-vous, décisions, actions et e-mail de suivi sont prêts à relire.",
         },
         {
           icon: FileCheck,
@@ -581,12 +581,12 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
         {
           icon: ReceiptEuro,
           title: "Factures",
-          text: "Acompte, solde ou totalité : la facture est préparée à partir du devis accepté.",
+          text: "Acompte, solde ou totalité : chaque facture découle du devis accepté.",
         },
         {
           icon: LayoutGrid,
           title: "Suivi dans votre CRM",
-          text: "Chaque prospect avance dans votre CRM : repéré, contacté, rendez-vous, devis.",
+          text: "Chaque prospect progresse dans votre CRM : repéré, contacté, rendez-vous, devis.",
         },
       ],
     },
@@ -594,7 +594,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
       subtitle: ["Du choix de la cible", "au devis envoyé"],
       steps: [
         { title: "Vous choisissez la cible", text: "Par exemple : les agences immobilières de votre région." },
-        { title: "Il écrit et relance", text: "Chaque message attend votre validation, tant que vous n’autorisez pas l’envoi automatique." },
+        { title: "Il écrit et relance", text: "Chaque message attend votre validation, sauf envoi automatique autorisé." },
         { title: "Un prospect répond", text: "Le rendez-vous est calé dans votre agenda." },
         { title: "Le devis suit", text: "Le compte rendu et le devis sont prêts pour votre relecture." },
       ],
@@ -602,29 +602,29 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     tools: ["Votre CRM", "Votre messagerie", "Votre agenda", "Vos modèles de devis", "Vos modèles de factures"],
     price: {
       amount: `1${nb}900${nb}€ HT`,
-      lines: [`Mise en place, puis 290${nb}€ HT par mois.`, "Satisfait ou remboursé. Le prix exact est écrit dans le devis."],
+      lines: [`Mise en place, puis 290${nb}€ HT par mois.`, "Satisfait ou remboursé. Prix exact fixé au devis."],
     },
     faqs: [
       {
         question: "Les e-mails partent-ils sans mon accord ?",
         answer:
-          "Seulement si vous le décidez. Par défaut, chaque message attend votre validation. Vous pouvez ensuite autoriser l’envoi automatique, tâche par tâche.",
+          "Jamais par défaut : chaque message attend votre validation. Vous pouvez ensuite autoriser l’envoi automatique, tâche par tâche.",
       },
       {
         question: "D’où viennent les prospects ?",
         answer:
-          "De sources publiques sur les entreprises, dans les secteurs et la zone que vous choisissez. Chaque prospect est noté avant d’être contacté, pour n’écrire qu’à ceux qui ont un vrai intérêt.",
+          "De sources publiques, dans les secteurs et la zone que vous choisissez. Chaque prospect est évalué avant tout contact, pour n’écrire qu’à ceux qui présentent un réel intérêt.",
       },
       {
         question: "Mon adresse e-mail risque-t-elle d’être pénalisée ?",
         answer:
-          "Nous pouvons envoyer depuis un domaine dédié à la prospection, avec un volume qui augmente progressivement, pour protéger votre adresse principale.",
+          "Nous pouvons envoyer depuis un domaine dédié à la prospection, avec une montée en volume progressive, afin de préserver votre adresse principale.",
       },
       {
-        question: "Combien ça coûte ?",
+        question: "Quel budget prévoir ?",
         answer:
-          `La mise en place démarre à 1${nb}900${nb}€ HT` +
-          `, puis 290${nb}€ HT par mois. Le prix exact est écrit dans le devis, après l’audit offert. Si l’agent ne fait pas ce qui est promis, la mise en place vous est remboursée.`,
+          `Comptez à partir de 1${nb}900${nb}€ HT de mise en place, puis 290${nb}€ HT par mois` +
+          `. Le prix exact est fixé au devis, après l’audit offert ; si l’agent ne tient pas ses engagements, la mise en place vous est remboursée.`,
       },
     ],
   },
