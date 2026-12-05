@@ -109,8 +109,7 @@ export default function Contact() {
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">
-            Dites-nous ce qui vous prend le plus de temps. Anas vous répond personnellement et vous dit ce que l’IA peut
-            faire pour vous.
+            Décrivez-nous ce qui vous prend le plus de temps. Anas vous répond personnellement.
           </p>
           <ul className="mt-10 space-y-5 text-lg">
             <li>

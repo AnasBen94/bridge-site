@@ -10,25 +10,25 @@ const data = [
   {
     id: 1,
     title: "La demande est enregistrée",
-    content: "Le client remplit le formulaire. Sa fiche est créée dans votre CRM, sans rien recopier.",
+    content: "Sitôt le formulaire envoyé, la fiche client s’inscrit dans votre CRM.",
     visual: <StepNewRequest />,
   },
   {
     id: 2,
     title: "Le devis part",
-    content: "L’IA le rédige à partir de vos tarifs. Vous le validez, il part.",
+    content: "Rédigé par l’IA d’après vos tarifs, il part dès votre validation.",
     visual: <StepQuote />,
   },
   {
     id: 3,
-    title: "Le client a sa réponse",
-    content: "Ses questions reçoivent une réponse tout de suite, même le soir.",
+    title: "Le client obtient sa réponse",
+    content: "Ses questions trouvent une réponse immédiate, à toute heure.",
     visual: <StepQuestions />,
   },
   {
     id: 4,
     title: "Le rendez-vous est pris",
-    content: "Le créneau est réservé. La confirmation et le rappel partent tout seuls.",
+    content: "Le créneau est réservé ; confirmation et rappel suivent automatiquement.",
     visual: <StepAppointment />,
   },
 ];
@@ -58,7 +58,7 @@ export default function HowItWorks() {
           </div>
           <div className="md:border-l md:border-neutral-200 md:pl-8">
             <p className="text-neutral-600">
-              Exemple : 6 heures par semaine rendues à l’équipe, soit près de 8 semaines de travail par an.
+              6 heures rendues chaque semaine à l’équipe, soit près de 8 semaines de travail par an.
             </p>
             <p className="mt-4 font-medium">Et pour votre métier&nbsp;?</p>
             <ul className="mt-3 flex flex-wrap gap-2">

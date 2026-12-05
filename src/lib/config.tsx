@@ -48,11 +48,11 @@ export const siteConfig = {
       period: "",
       note: "sans engagement",
       description:
-        "Nous repérons ce qui vous fait perdre le plus de temps et ce que l’IA peut prendre en charge.",
+        "Nous identifions ce que l’IA peut reprendre de votre quotidien.",
       features: [
         "Vos tâches passées en revue",
-        "Ce qui rapporte le plus à automatiser",
-        "Un plan d’action à garder, même sans suite",
+        "Les priorités les plus rentables",
+        "Un plan d’action à conserver, quoi qu’il arrive",
       ],
       buttonText: "Réserver",
       href: AUDIT_URL,
@@ -66,11 +66,11 @@ export const siteConfig = {
       period: "HT",
       note: "",
       description:
-        "Votre première automatisation en service en 14 jours, dans les outils que vous utilisez déjà.",
+        "Une première automatisation opérationnelle en 14 jours, dans vos outils.",
       features: [
-        "Prix écrit dans le devis",
+        "Prix inscrit au devis",
         "En service en 14 jours",
-        "Testée avec vous avant la mise en service",
+        "Testée avec vous avant le lancement",
         "Satisfait ou remboursé",
       ],
       buttonText: "En parler",
@@ -85,10 +85,10 @@ export const siteConfig = {
       period: "HT",
       note: "",
       description:
-        "Il répond à vos clients tout de suite, même le soir, et agit dans votre messagerie et votre CRM.",
+        "Il répond à vos clients à toute heure et agit dans votre messagerie comme dans votre CRM.",
       features: [
         "Sur votre site, par e-mail ou sur WhatsApp",
-        "Il suit vos règles et vous passe la main",
+        "Fidèle à vos consignes, il vous passe la main",
         "Satisfait ou remboursé",
       ],
       buttonText: "Réserver mon audit",
@@ -113,44 +113,44 @@ export const siteConfig = {
 
   faqs: [
     {
-      question: "Et si ça ne marche pas ?",
+      question: "Et si cela ne fonctionne pas ?",
       answer:
-        "Vous êtes remboursé. Si l’automatisation ne fait pas ce qui est écrit dans le devis, nous vous remboursons la mise en place. Les conditions sont précisées dans le devis.",
+        "Vous êtes remboursé : si l’automatisation ne fait pas ce que prévoit le devis, la mise en place vous est remboursée, selon les conditions qui y figurent.",
     },
     {
-      question: "Combien ça coûte ?",
+      question: "Quels sont vos tarifs ?",
       answer:
-        `Un projet sur mesure démarre à 1 500 € HT et un assistant IA à 2 500 € HT. Le prix exact est écrit dans le devis, après l’audit offert, et il ne change pas sans votre accord.`,
+        `Comptez à partir de 1 500 € HT pour un projet sur mesure et 2 500 € HT pour un assistant IA. Le prix exact, fixé au devis après l’audit offert, ne change pas sans votre accord.`,
     },
     {
-      question: "En combien de temps est-ce en place ?",
+      question: "Quels sont les délais ?",
       answer:
-        "Votre première automatisation est en service 14 jours après la validation du devis. Pour un projet plus large, la suite est planifiée avec vous et les délais sont écrits dans le devis.",
+        "Votre première automatisation est opérationnelle 14 jours après la validation du devis. Pour un projet plus vaste, le calendrier est fixé avec vous, dans le devis.",
     },
     {
       question: "Faut-il changer d’outils ?",
       answer:
-        "Non. Nous partons de ce que vous utilisez déjà : messagerie, agenda, CRM, logiciel de devis ou de facturation, tableurs. Si un outil dispose d’une API ou permet des exports, il peut en général être connecté.",
+        "Non. Nous partons de l’existant : messagerie, agenda, CRM, logiciels de devis ou de facturation, tableurs. Tout outil doté d’une API ou d’exports peut, en général, être connecté.",
     },
     {
       question: "Faut-il des compétences techniques ?",
       answer:
-        "Aucune. Nous construisons, testons et mettons en service. Vous n’avez rien à apprendre : à la livraison, nous vous montrons comment tout fonctionne.",
+        "Aucune. Nous concevons, testons et mettons en service ; à la livraison, nous vous montrons simplement comment tout fonctionne.",
     },
     {
       question: "L’agent envoie-t-il des messages sans mon accord ?",
       answer:
-        "Seulement si vous le décidez. Par défaut, chaque message attend votre validation. Vous pouvez ensuite autoriser l’envoi automatique, tâche par tâche.",
+        "Jamais par défaut : chaque message attend votre validation. Vous pouvez ensuite autoriser l’envoi automatique, tâche par tâche.",
     },
     {
       question: "Qui a accès à mes comptes et à mes données ?",
       answer:
-        "Nous n’accédons qu’à ce dont le projet a besoin, par des accès dédiés que vous contrôlez et pouvez retirer à tout moment. Chaque accès est documenté.",
+        "Nous n’accédons qu’au strict nécessaire, par des accès dédiés, documentés et révocables à tout moment.",
     },
     {
       question: "Que se passe-t-il en cas de panne ?",
       answer:
-        "Le suivi mensuel prend le relais si vous l’avez choisi : surveillance, corrections et petits ajustements. Sinon, nous intervenons sur devis.",
+        "Si vous avez choisi le suivi mensuel, il prend le relais : surveillance, corrections, ajustements. À défaut, nous intervenons sur devis.",
     },
   ],
 

@@ -206,8 +206,8 @@ export default function DetailPageView({ page }: { page: DetailPage }) {
                 <Eyebrow>Vos outils</Eyebrow>
                 <h2 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">Pas besoin d’en changer</h2>
                 <p className="mt-3 max-w-xl leading-7 text-neutral-600">
-                  Nous partons de ce que vous utilisez déjà. Si un outil dispose d’une API ou permet des exports, il
-                  peut en général être connecté.
+                  Nous partons de l’existant : tout outil doté d’une API ou d’exports peut, en général, être
+                  connecté.
                 </p>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {page.tools.map((t) => (

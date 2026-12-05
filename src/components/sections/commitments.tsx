@@ -7,32 +7,32 @@ const items = [
   {
     icon: BadgeCheck,
     title: "Satisfait ou remboursé",
-    text: "Si l’automatisation ne fait pas ce qui est écrit dans le devis, nous vous remboursons la mise en place.",
+    text: "Si l’automatisation ne tient pas les engagements du devis, la mise en place vous est remboursée.",
   },
   {
     icon: CalendarCheck,
     title: "En service en 14 jours",
-    text: "Votre première automatisation tourne 14 jours après la validation du devis.",
+    text: "Votre première automatisation est opérationnelle 14 jours après la validation du devis.",
   },
   {
     icon: ReceiptEuro,
     title: "Prix fixé d’avance",
-    text: "Le prix est écrit dans le devis avant de commencer. Il ne change pas sans votre accord.",
+    text: "Inscrit au devis avant tout démarrage, il ne change jamais sans votre accord.",
   },
   {
     icon: UserCheck,
     title: "Rien ne part sans vous",
-    text: "Par défaut, chaque message attend votre validation. Vous autorisez l’envoi automatique tâche par tâche.",
+    text: "Par défaut, chaque envoi attend votre feu vert. L’envoi automatique s’active tâche par tâche.",
   },
   {
     icon: Wrench,
     title: "Vos outils restent les vôtres",
-    text: "Nous partons de ce que vous utilisez déjà, sans migration forcée.",
+    text: "Nous partons de l’existant, sans migration imposée.",
   },
   {
     icon: KeyRound,
     title: "Des accès que vous contrôlez",
-    text: "Nous n’accédons qu’à ce dont le projet a besoin, par des accès dédiés que vous pouvez retirer à tout moment.",
+    text: "Des accès dédiés, limités au strict nécessaire et révocables à tout moment.",
   },
 ];
 
@@ -47,9 +47,8 @@ export default function Commitments() {
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">
-            Vous ne prenez aucun risque : si l’automatisation ne fait pas ce qui est promis, vous êtes remboursé. Bridge
-            est aussi assurée en RC&nbsp;Pro auprès de Hiscox, y compris pour le développement et l’intégration de
-            logiciels.
+            Vous ne prenez aucun risque : chaque engagement est écrit, et Bridge est assurée en RC&nbsp;Pro auprès de
+            Hiscox.
           </p>
         </div>
         <ul className="divide-y divide-neutral-300/70 border-y border-neutral-300/70">

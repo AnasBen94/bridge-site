@@ -42,7 +42,7 @@ export const NAV: NavGroup[] = [
       {
         href: "/#services",
         title: "Automatisations",
-        description: "Vos tâches répétitives, faites toutes seules.",
+        description: "Vos tâches répétitives, prises en charge.",
         icon: Workflow,
       },
       {
@@ -60,7 +60,7 @@ export const NAV: NavGroup[] = [
       {
         href: "/#tarifs",
         title: "Tarifs",
-        description: "Des prix de départ, puis un prix écrit dans le devis.",
+        description: "Des prix de départ, puis un prix fixé au devis.",
         icon: BadgeEuro,
       },
     ],
@@ -106,7 +106,7 @@ export const NAV: NavGroup[] = [
       {
         href: "/#faq",
         title: "FAQ",
-        description: "Les réponses aux questions qu’on nous pose.",
+        description: "Les réponses aux questions fréquentes.",
         icon: MessageCircleQuestion,
       },
       {

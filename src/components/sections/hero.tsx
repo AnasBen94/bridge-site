@@ -54,8 +54,7 @@ function HeroTitles() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.8, ease }}
       >
-        Pour les TPE, PME et indépendants : votre première automatisation IA en service en 14 jours, dans les
-        outils que vous utilisez déjà. Si elle ne fait pas ce que promet le devis, vous êtes remboursé.
+        TPE, PME, indépendants : nous confions à l’IA les tâches qui freinent votre activité, sans rien changer à vos outils.
       </motion.p>
     </div>
   );
