@@ -22,14 +22,26 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// Nom du site dans les résultats Google : « Bridge Agency » (données WebSite de la page d’accueil).
+const website = {
+  "@type": "WebSite",
+  "@id": "https://bridge-agency.eu/#website",
+  name: "Bridge Agency",
+  alternateName: ["Bridge", "Bridge agence IA", "bridge-agency.eu"],
+  url: "https://bridge-agency.eu/",
+  inLanguage: "fr-FR",
+  publisher: { "@id": "https://bridge-agency.eu/#organization" },
+};
+
 const organization = {
-  "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": "https://bridge-agency.eu/#organization",
-  name: "Bridge",
+  name: "Bridge Agency",
+  alternateName: ["Bridge", "Agence Bridge"],
+  legalName: "Bridge SASU",
   logo: "https://bridge-agency.eu/assets/img/icon-w-512.png",
   description:
-    "Agence d'automatisation IA pour TPE, PME et indépendants. Automatisation de processus, agents IA et chatbots, agent commercial IA (prospection, devis, factures, comptes rendus), intégration CRM et reporting automatisé.",
+    "Bridge Agency, agence d'automatisation IA. Automatisation de processus, agents IA et chatbots, agent commercial IA (prospection, devis, factures, comptes rendus), intégration CRM et reporting automatisé.",
   url: "https://bridge-agency.eu",
   image: "https://bridge-agency.eu/opengraph-image",
   email: siteConfig.links.email,
@@ -78,7 +90,9 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [website, organization] }),
+          }}
         />
         <MotionProvider>{children}</MotionProvider>
         <Milo />

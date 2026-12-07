@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Bridge · Agence d’automatisation IA",
+    name: "Bridge Agency · Agence d’automatisation IA",
     short_name: "Bridge",
     start_url: "/",
     display: "browser",

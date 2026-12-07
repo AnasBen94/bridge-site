@@ -61,7 +61,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     short: "Agences immobilières",
     group: "Métiers",
     meta: {
-      title: "Automatisation IA pour agences immobilières · Bridge",
+      title: "Automatisation IA pour agences immobilières · Bridge Agency",
       description:
         "Demandes de visite traitées, acquéreurs qualifiés, propriétaires tenus informés : Bridge automatise le suivi de votre agence immobilière, dans vos outils. Audit offert.",
       keywords: [
@@ -176,7 +176,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     short: "Artisans et BTP",
     group: "Métiers",
     meta: {
-      title: "Automatisation IA pour artisans et entreprises du BTP · Bridge",
+      title: "Automatisation IA pour artisans et entreprises du BTP · Bridge Agency",
       description:
         "Devis préparés à partir de vos tarifs, relances des devis sans réponse, factures de fin de chantier : Bridge automatise l’administratif des artisans. Audit offert.",
       keywords: [
@@ -291,7 +291,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     short: "Auto-écoles",
     group: "Métiers",
     meta: {
-      title: "Automatisation IA pour auto-écoles · Bridge",
+      title: "Automatisation IA pour auto-écoles · Bridge Agency",
       description:
         "Inscriptions traitées, leçons annulées reprogrammées, pièces manquantes réclamées : Bridge automatise le secrétariat de votre auto-école. Audit offert.",
       keywords: [
@@ -406,7 +406,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     short: "Cabinets comptables",
     group: "Métiers",
     meta: {
-      title: "Automatisation IA pour cabinets comptables · Bridge",
+      title: "Automatisation IA pour cabinets comptables · Bridge Agency",
       description:
         "Pièces manquantes réclamées, e-mails classés par dossier, échéances rappelées : Bridge automatise les tâches répétitives de votre cabinet comptable. Audit offert.",
       keywords: [
@@ -521,7 +521,7 @@ export const DETAIL_PAGES: Record<keyof typeof PAGES, DetailPage> = {
     short: "Agent commercial IA",
     group: "Services",
     meta: {
-      title: "Agent commercial IA : prospection, devis et factures · Bridge",
+      title: "Agent commercial IA : prospection, devis et factures · Bridge Agency",
       description: `Un agent IA qui trouve des entreprises dans vos secteurs, leur écrit, les relance, puis prépare vos comptes rendus, devis et factures. À partir de 1${nb}900${nb}€ HT.`,
       keywords: [
         "agent commercial IA",

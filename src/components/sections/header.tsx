@@ -50,7 +50,7 @@ export default function Header() {
           <Link
             href="/"
             onClick={closeMenu}
-            aria-label="Bridge, retour à l’accueil"
+            aria-label="Bridge Agency, retour à l’accueil"
             className="relative mr-6 flex items-center"
           >
             <BridgeLogo className="h-11 md:h-12" gradientId="logo-header" />

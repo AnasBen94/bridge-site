@@ -27,7 +27,7 @@ export function constructMetadata({
       title,
       description,
       url: path,
-      siteName: siteConfig.name,
+      siteName: siteConfig.siteName,
       type: "website",
       locale: "fr_FR",
     },
@@ -51,7 +51,7 @@ export function constructMetadata({
     },
     manifest: "/manifest.webmanifest",
     metadataBase: new URL(siteConfig.url),
-    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    authors: [{ name: siteConfig.siteName, url: siteConfig.url }],
     ...props,
   };
 }

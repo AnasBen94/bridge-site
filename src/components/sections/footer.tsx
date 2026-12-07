@@ -9,11 +9,11 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-5 pb-0 pt-16 sm:px-10">
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" aria-label="Bridge, retour à l’accueil" className="inline-flex">
+            <Link href="/" aria-label="Bridge Agency, retour à l’accueil" className="inline-flex">
               <BridgeLogo className="h-12" gradientId="logo-footer" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-neutral-600">
-              Agence d’automatisation IA pour TPE, PME et indépendants.
+              Bridge Agency, agence d’automatisation IA.
             </p>
             <ul className="mt-4 space-y-1.5 text-sm">
               <li>
