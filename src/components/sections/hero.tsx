@@ -54,7 +54,7 @@ function HeroTitles() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.8, ease }}
       >
-        TPE, PME, indépendants : nous confions à l’IA les tâches qui freinent votre activité, sans rien changer à vos outils.
+        Nous confions à l’IA les tâches qui freinent votre activité, sans rien changer à vos outils.
       </motion.p>
     </div>
   );

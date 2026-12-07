@@ -5,7 +5,7 @@ import { LEGAL_HTML, LEGAL_UPDATED } from "@/lib/legal";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata = constructMetadata({
-  title: "Mentions légales · Bridge",
+  title: "Mentions légales · Bridge Agency",
   description: "Mentions légales, données personnelles et cookies du site bridge-agency.eu.",
   path: "/mentions-legales",
 });

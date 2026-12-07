@@ -8,15 +8,18 @@ export const AUDIT_URL = "https://meetings-eu1.hubspot.com/anas-ben-abdallah";
 
 export const siteConfig = {
   name: "Bridge",
-  title: "Bridge · Agence d’automatisation IA pour TPE, PME et indépendants",
+  siteName: "Bridge Agency",
+  title: "Bridge Agency · Agence d’automatisation IA",
   description:
     "Votre première automatisation IA en service sous 7 jours ouvrés, dans vos outils. Satisfait ou remboursé. Audit offert, sans engagement.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://bridge-agency.eu",
   keywords: [
+    "Bridge Agency",
+    "Bridge agence IA",
     "agence automatisation IA",
     "agent IA",
     "chatbot",
-    "automatisation TPE PME",
+    "automatisation des entreprises",
     "agent commercial IA",
     "intégration CRM",
     "Villejuif",
