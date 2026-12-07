@@ -15,6 +15,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_APP_URL || "https://bridge-agency.eu",
   keywords: [
     "Bridge Agency",
+    "Bridge Agency IA",
     "Bridge agence IA",
     "agence automatisation IA",
     "agent IA",
