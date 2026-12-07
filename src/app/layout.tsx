@@ -27,7 +27,7 @@ const website = {
   "@type": "WebSite",
   "@id": "https://bridge-agency.eu/#website",
   name: "Bridge Agency",
-  alternateName: ["Bridge", "Bridge agence IA", "bridge-agency.eu"],
+  alternateName: ["Bridge Agency IA", "Bridge", "Bridge agence IA", "bridge-agency.eu"],
   url: "https://bridge-agency.eu/",
   inLanguage: "fr-FR",
   publisher: { "@id": "https://bridge-agency.eu/#organization" },
@@ -37,7 +37,7 @@ const organization = {
   "@type": "ProfessionalService",
   "@id": "https://bridge-agency.eu/#organization",
   name: "Bridge Agency",
-  alternateName: ["Bridge", "Agence Bridge"],
+  alternateName: ["Bridge Agency IA", "Bridge", "Agence Bridge"],
   legalName: "Bridge SASU",
   logo: "https://bridge-agency.eu/assets/img/icon-w-512.png",
   description:
