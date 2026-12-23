@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/lang";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
@@ -20,6 +21,7 @@ export type FeaturesProps = {
 };
 
 export default function Features({ collapseDelay = 6000, data = [] }: FeaturesProps) {
+  const { t } = useI18n();
   const [currentIndex, setCurrentIndex] = useState<number>(-1);
   const [paused, setPaused] = useState(false);
   const ref = useRef(null);
@@ -46,7 +48,7 @@ export default function Features({ collapseDelay = 6000, data = [] }: FeaturesPr
 
   return (
     <div ref={ref} className="mx-auto max-w-6xl">
-      <div role="tablist" aria-label="Métiers" className="grid grid-cols-2 gap-x-4 gap-y-6 py-8 md:grid-cols-4 md:gap-x-8">
+      <div role="tablist" aria-label={t("Métiers")} className="grid grid-cols-2 gap-x-4 gap-y-6 py-8 md:grid-cols-4 md:gap-x-8">
         {data.map((item, index) => {
           const selected = Math.max(currentIndex, 0) === index;
           return (

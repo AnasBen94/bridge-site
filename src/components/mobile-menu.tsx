@@ -1,5 +1,7 @@
 "use client";
 
+import { LangSwitch, useI18n } from "@/components/lang";
+import { toFrPath } from "@/lib/i18n";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
 import { NAV } from "@/lib/nav";
@@ -15,13 +17,14 @@ import { useEffect } from "react";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export function MenuButton({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  const { t } = useI18n();
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-expanded={open}
       aria-controls="menu-mobile"
-      aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+      aria-label={t(open ? "Fermer le menu" : "Ouvrir le menu")}
       className="relative grid size-11 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#04cbfc]"
     >
       <span aria-hidden="true" className="relative block h-3 w-[22px]">
@@ -43,7 +46,8 @@ export function MenuButton({ open, onToggle }: { open: boolean; onToggle: () => 
 }
 
 export default function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const pathname = usePathname() || "/";
+  const { t, l } = useI18n();
+  const pathname = toFrPath(usePathname() || "/");
 
   // Page figée derrière le menu, fermeture avec Échap.
   useEffect(() => {
@@ -91,7 +95,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
           className="fixed inset-0 z-[95] overflow-y-auto overscroll-contain bg-white lg:hidden"
         >
           <nav
-            aria-label="Navigation mobile"
+            aria-label={t("Navigation mobile")}
             className="container mx-auto px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[5.25rem]"
           >
             {NAV.map((group) => (
@@ -102,7 +106,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                   transition={{ duration: 0.5, ease, delay: 0.03 * n++ }}
                   className="text-[15px] font-medium text-neutral-400"
                 >
-                  {group.label}
+                  {t(group.label)}
                 </motion.p>
                 <ul className="mt-3">
                   {group.items.map((item) => (
@@ -113,7 +117,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                       transition={{ duration: 0.5, ease, delay: 0.03 * n++ }}
                     >
                       <Link
-                        href={item.href}
+                        href={l(item.href)}
                         onClick={go}
                         aria-current={pathname === item.href ? "page" : undefined}
                         className={cn(
@@ -121,7 +125,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                           pathname === item.href && "text-brand"
                         )}
                       >
-                        {item.title}
+                        {t(item.title)}
                       </Link>
                     </motion.li>
                   ))}
@@ -145,7 +149,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                   "btn-brand h-12 w-full rounded-full text-base font-medium"
                 )}
               >
-                Réserver mon audit offert
+                {t("Réserver mon audit offert")}
               </a>
               <a
                 href={siteConfig.links.phoneHref}
@@ -154,8 +158,9 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                   "h-12 w-full rounded-full border-neutral-200 bg-white text-base"
                 )}
               >
-                {siteConfig.links.phone}
+                {t(siteConfig.links.phone)}
               </a>
+              <LangSwitch full className="mx-auto mt-3 px-4 py-2 text-base" />
             </motion.div>
           </nav>
         </motion.div>

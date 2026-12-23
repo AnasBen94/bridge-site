@@ -14,7 +14,7 @@
 //   LEAD_WEBHOOK_HEADER facultatif — nom de l'en-tête du jeton, « X-Lead-Token » par défaut
 //   ALLOWED_ORIGINS     facultatif — origines autorisées, séparées par des virgules
 //
-// Contrat : POST { name, email, need, message?, website? } → 200 { ok: true } | 4xx/5xx { error: code }
+// Contrat : POST { name, email, need, message?, website?, lang? } → 200 { ok: true } | 4xx/5xx { error: code }
 
 'use strict';
 
@@ -81,7 +81,8 @@ function validate(body) {
   if (!EMAIL_RE.test(email) || email.length > 120) return { error: 'invalid_email' };
   if (!need || need.length > 120) return { error: 'invalid_need' };
   if (message.length > 1500) return { error: 'message_too_long' };
-  return { data: { name, email, need, message }, trap: Boolean(cleanText(body.website)) };
+  const lang = body.lang === 'en' ? 'en' : 'fr';
+  return { data: { name, email, need, message, lang }, trap: Boolean(cleanText(body.website)) };
 }
 
 async function post(url, headers, payload) {
@@ -97,6 +98,11 @@ async function post(url, headers, payload) {
   }
 }
 
+// Demande envoyée depuis la version anglaise : signalée pour répondre dans la bonne langue.
+const EN_NOTE = 'Langue : anglais (version anglaise du site)';
+const summary = (d) => 'Besoin : ' + d.need + (d.lang === 'en' ? '\n' + EN_NOTE : '') + (d.message ? '\n\n' + d.message : '');
+const pageUrl = (d) => 'https://bridge-agency.eu/' + (d.lang === 'en' ? 'en' : '') + '#contact';
+
 function hubspotRequest(d, env) {
   const host = (env.HUBSPOT_REGION || 'eu1') === 'na1' ? 'api.hsforms.com' : 'api-' + (env.HUBSPOT_REGION || 'eu1') + '.hsforms.com';
   return {
@@ -106,9 +112,9 @@ function hubspotRequest(d, env) {
       fields: [
         { objectTypeId: '0-1', name: 'email', value: d.email },
         { objectTypeId: '0-1', name: 'firstname', value: d.name },
-        { objectTypeId: '0-1', name: 'message', value: 'Besoin : ' + d.need + (d.message ? '\n\n' + d.message : '') },
+        { objectTypeId: '0-1', name: 'message', value: summary(d) },
       ],
-      context: { pageUri: 'https://bridge-agency.eu/#contact', pageName: 'Bridge · formulaire de contact' },
+      context: { pageUri: pageUrl(d), pageName: 'Bridge · formulaire de contact' },
     },
   };
 }
@@ -122,13 +128,16 @@ function resendRequest(d, env) {
       to: [env.CONTACT_TO],
       reply_to: d.email,
       subject: 'Demande depuis le site : ' + d.need,
-      text: 'Prénom : ' + d.name + '\nEmail : ' + d.email + '\nBesoin : ' + d.need + '\n\n' + (d.message || '(pas de message)'),
+      text: 'Prénom : ' + d.name + '\nEmail : ' + d.email + '\nBesoin : ' + d.need + (d.lang === 'en' ? '\n' + EN_NOTE : '') + '\n\n' + (d.message || '(pas de message)'),
     },
   };
 }
 
 // Texte affiché sous le formulaire au moment de l'envoi : il sert de preuve de ce qui a été accepté.
-const FORM_NOTICE = 'Vos coordonnées ne servent qu’à vous répondre.';
+const FORM_NOTICES = {
+  fr: 'Vos coordonnées ne servent qu’à vous répondre.',
+  en: 'Your details are only used to reply to you.',
+};
 
 function agencyRequest(d, env) {
   return {
@@ -136,8 +145,8 @@ function agencyRequest(d, env) {
     headers: { [env.LEAD_WEBHOOK_HEADER || 'X-Lead-Token']: env.LEAD_WEBHOOK_TOKEN },
     payload: {
       source: 'website_form', email: d.email, first_name: d.name,
-      message: 'Besoin : ' + d.need + (d.message ? '\n\n' + d.message : ''),
-      consent: true, page_url: 'https://bridge-agency.eu/#contact', form_id: 'contact', consent_text_version: FORM_NOTICE,
+      message: summary(d),
+      consent: true, page_url: pageUrl(d), form_id: 'contact', consent_text_version: FORM_NOTICES[d.lang] || FORM_NOTICES.fr,
     },
   };
 }

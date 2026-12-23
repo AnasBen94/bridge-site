@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n";
+import { getI18n } from "@/lib/i18n-server";
 import { N8N_PATH } from "@/components/brand";
 import Marquee from "@/components/magicui/marquee";
 import { Eyebrow } from "@/components/section";
@@ -50,12 +52,13 @@ const tools: Tool[] = [
   { name: "Zapier", icon: SiZapier, color: "#FF4F00" },
 ];
 
-export default function Tools() {
+export default function Tools({ lang = "fr" }: { lang?: Lang }) {
+  const { t } = getI18n(lang);
   return (
-    <section id="outils" aria-label="Outils reliés">
+    <section id="outils" aria-label={t("Outils reliés")}>
       <div className="container mx-auto px-4 py-12 md:px-8">
         <div className="flex justify-center">
-          <Eyebrow>Fonctionne avec les outils que vous utilisez déjà</Eyebrow>
+          <Eyebrow>{t("Fonctionne avec les outils que vous utilisez déjà")}</Eyebrow>
         </div>
         <div className="relative mt-6 [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]">
           <Marquee className="max-w-full [--duration:45s]" pauseOnHover>

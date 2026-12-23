@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/components/lang";
+import { toFrPath } from "@/lib/i18n";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -26,23 +28,24 @@ const activeLine =
 const sectionOf = (href: string) => (href.includes("#") ? href.split("#")[1] : "");
 
 function Panel({ group, pathname }: { group: NavGroup; pathname: string }) {
+  const { t, l } = useI18n();
   return (
     <div className="w-[560px] p-3">
-      <p className="px-3 pb-2 pt-1 text-xs font-medium text-neutral-400">{group.label}</p>
+      <p className="px-3 pb-2 pt-1 text-xs font-medium text-neutral-400">{t(group.label)}</p>
       <ul className="grid grid-cols-2 gap-1">
         {group.items.map((item) => (
           <li key={item.title}>
             <NavigationMenuLink asChild>
               <Link
-                href={item.href}
+                href={l(item.href)}
                 aria-current={pathname === item.href ? "page" : undefined}
                 className="group/item flex gap-3 rounded-xl p-3 outline-none transition-colors hover:bg-neutral-100/80 focus-visible:bg-neutral-100/80 aria-[current=page]:bg-neutral-100/80"
               >
                 <GIcon icon={item.icon} className="mt-0.5 size-5" strokeWidth={2} />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-neutral-950">{item.title}</span>
+                  <span className="block text-sm font-medium text-neutral-950">{t(item.title)}</span>
                   <span className="mt-0.5 block text-[13px] leading-snug text-neutral-500">
-                    {item.description}
+                    {t(item.description)}
                   </span>
                 </span>
               </Link>
@@ -61,7 +64,8 @@ const direct = [
 ];
 
 export default function DesktopMenu({ active = "" }: { active?: string }) {
-  const pathname = usePathname() || "/";
+  const { t, l } = useI18n();
+  const pathname = toFrPath(usePathname() || "/");
   const onHome = pathname === "/";
   const [services, metiers] = NAV;
 
@@ -77,7 +81,7 @@ export default function DesktopMenu({ active = "" }: { active?: string }) {
         {[services, metiers].map((group) => (
           <NavigationMenuItem key={group.label}>
             <NavigationMenuTrigger data-current={groupCurrent(group)} className={activeLine}>
-              {group.label}
+              {t(group.label)}
             </NavigationMenuTrigger>
             <NavigationMenuContent>
               <Panel group={group} pathname={pathname} />
@@ -92,11 +96,11 @@ export default function DesktopMenu({ active = "" }: { active?: string }) {
             <NavigationMenuItem key={item.href}>
               <NavigationMenuLink asChild>
                 <Link
-                  href={item.href}
+                  href={l(item.href)}
                   data-current={current}
                   className={cn(navigationMenuTriggerStyle(), activeLine)}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               </NavigationMenuLink>
             </NavigationMenuItem>

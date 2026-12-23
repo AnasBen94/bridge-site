@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/lang";
 import Section, { G } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
@@ -10,12 +11,13 @@ import { Check, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 export default function PricingSection() {
+  const { t, l, lang } = useI18n();
   return (
     <Section
       id="tarifs"
-      title="Tarifs"
-      subtitle={["Vous connaissez le prix", <G key="g">avant de vous engager</G>]}
-      description="Chaque projet est chiffré après l’audit, et son prix figure noir sur blanc dans le devis."
+      title={t("Tarifs")}
+      subtitle={[t("Vous connaissez le prix"), <G key="g">{t("avant de vous engager")}</G>]}
+      description={t("Chaque projet est chiffré après l’audit, et son prix figure noir sur blanc dans le devis.")}
     >
       <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {siteConfig.pricing.map((plan, index) => {
@@ -27,7 +29,7 @@ export default function PricingSection() {
                 plan.isPopular ? "btn-brand" : "lg lg-sm"
               )}
             >
-              {plan.buttonText}
+              {t(plan.buttonText)}
             </span>
           );
           return (
@@ -44,28 +46,28 @@ export default function PricingSection() {
             >
               {plan.isPopular && (
                 <div className="absolute right-0 top-0 rounded-bl-xl rounded-tr-2xl bg-brand px-2.5 py-0.5 text-xs font-semibold text-neutral-900">
-                  Le plus demandé
+                  {t("Le plus demandé")}
                 </div>
               )}
-              <p className="text-base font-semibold text-neutral-600">{plan.name}</p>
-              <p className="mt-6 h-5 text-xs text-neutral-500">{plan.prefix}</p>
+              <p className="text-base font-semibold text-neutral-600">{t(plan.name)}</p>
+              <p className="mt-6 h-5 text-xs text-neutral-500">{plan.prefix && t(plan.prefix)}</p>
               <p className="flex items-baseline justify-center gap-x-1.5">
                 <span className="text-4xl font-bold tracking-tight text-foreground xl:text-5xl">
-                  {plan.price}
+                  {t(plan.price)}
                 </span>
                 {plan.period && (
-                  <span className="text-sm font-semibold tracking-wide text-neutral-500">{plan.period}</span>
+                  <span className="text-sm font-semibold tracking-wide text-neutral-500">{t(plan.period)}</span>
                 )}
               </p>
-              <p className="h-5 text-xs leading-5 text-neutral-500">{plan.note}</p>
-              <p className="mt-4 text-sm leading-6 text-neutral-600 lg:min-h-[4.5rem]">{plan.description}</p>
+              <p className="h-5 text-xs leading-5 text-neutral-500">{plan.note && t(plan.note)}</p>
+              <p className="mt-4 text-sm leading-6 text-neutral-600 lg:min-h-[4.5rem]">{t(plan.description)}</p>
 
               <hr className="my-5 w-full" />
               <ul className="mb-6 flex flex-1 flex-col gap-2 text-left text-sm">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start">
                     <GIcon icon={Check} className="mr-2 mt-0.5 size-4" strokeWidth={2.5} />
-                    <span>{feature}</span>
+                    <span>{t(feature)}</span>
                   </li>
                 ))}
               </ul>
@@ -75,7 +77,7 @@ export default function PricingSection() {
                   {button}
                 </a>
               ) : (
-                <Link href={plan.href} className="mt-auto block">
+                <Link href={l(plan.href)} className="mt-auto block">
                   {button}
                 </Link>
               )}
@@ -85,9 +87,19 @@ export default function PricingSection() {
       </div>
       <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-sm leading-6 text-neutral-600">
         <GIcon icon={ShieldCheck} className="mr-1.5 size-5 -translate-y-px align-middle" />
-        Satisfait ou remboursé&nbsp;: si l’automatisation ne tient pas les engagements du devis, la mise en place vous
-        est remboursée. Prix hors taxes, TVA de 20&nbsp;% en sus&nbsp;; toute nouvelle automatisation fait l’objet d’un
-        devis distinct. Bridge est assurée en RC&nbsp;Pro auprès de Hiscox.
+        {lang === "en" ? (
+          <>
+            Money-back guarantee: if the automation doesn’t deliver what the quote promises, your setup fee is refunded.
+            Prices exclude VAT (20%); each new automation is quoted separately. Bridge holds professional liability
+            insurance with Hiscox.
+          </>
+        ) : (
+          <>
+            Satisfait ou remboursé&nbsp;: si l’automatisation ne tient pas les engagements du devis, la mise en place vous
+            est remboursée. Prix hors taxes, TVA de 20&nbsp;% en sus&nbsp;; toute nouvelle automatisation fait l’objet d’un
+            devis distinct. Bridge est assurée en RC&nbsp;Pro auprès de Hiscox.
+          </>
+        )}
       </p>
     </Section>
   );

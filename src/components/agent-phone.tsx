@@ -4,6 +4,7 @@
    affichant l’écran verrouillé d’iOS 26 — fond d’écran bleu à vagues, heure en verre, notifications
    en verre liquide qui arrivent une par une. Exemples de messages, pas des témoignages. */
 
+import { useI18n } from "@/components/lang";
 import { AnimatePresence, motion, useInView, useReducedMotion, type MotionStyle } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -30,13 +31,20 @@ const glass: React.CSSProperties = {
 
 /* Date du jour au format de l’écran verrouillé (« Ven. 4 déc. »), calculée chez le visiteur. */
 function useLockDate() {
+  const { lang } = useI18n();
   const [label, setLabel] = useState("");
   useEffect(() => {
     const d = new Date();
+    if (lang === "en") {
+      // Format anglais de l’écran verrouillé : « Fri Dec 4 ».
+      const part = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", o).format(d);
+      setLabel(`${part({ weekday: "short" })} ${part({ month: "short" })} ${d.getDate()}`);
+      return;
+    }
     const wd = new Intl.DateTimeFormat("fr-FR", { weekday: "short" }).format(d);
     const mo = new Intl.DateTimeFormat("fr-FR", { month: "short" }).format(d);
     setLabel(`${wd.charAt(0).toUpperCase()}${wd.slice(1)} ${d.getDate()} ${mo}`);
-  }, []);
+  }, [lang]);
   return label;
 }
 
@@ -122,6 +130,7 @@ function RoundGlassButton({ children }: { children: React.ReactNode }) {
 }
 
 export default function AgentPhone() {
+  const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { amount: 0.4 });
@@ -182,10 +191,10 @@ export default function AgentPhone() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
-                    <span className="truncate text-[12.5px] font-semibold leading-tight sm:text-[13px]">Agent commercial</span>
-                    <span className="ml-auto shrink-0 text-[10.5px] leading-tight text-white/65 sm:text-[11px]">{m.ago}</span>
+                    <span className="truncate text-[12.5px] font-semibold leading-tight sm:text-[13px]">{t("Agent commercial")}</span>
+                    <span className="ml-auto shrink-0 text-[10.5px] leading-tight text-white/65 sm:text-[11px]">{t(m.ago)}</span>
                   </div>
-                  <p className="mt-px line-clamp-2 text-[12.5px] leading-snug text-white/95">{m.text}</p>
+                  <p className="mt-px line-clamp-2 text-[12.5px] leading-snug text-white/95">{t(m.text)}</p>
                 </div>
               </motion.li>
             ))}

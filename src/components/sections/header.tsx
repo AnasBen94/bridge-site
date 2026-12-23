@@ -1,5 +1,6 @@
 "use client";
 
+import { LangSwitch, useI18n } from "@/components/lang";
 import { BridgeLogo } from "@/components/brand";
 import Menu from "@/components/menu";
 import { GlassLayer } from "@/components/liquid-glass";
@@ -12,6 +13,7 @@ import { useCallback, useEffect, useState } from "react";
 
 /* En-tête : barre pleine largeur en verre (style Apple), collée en haut de la page. */
 export default function Header() {
+  const { t, l } = useI18n();
   const [addBorder, setAddBorder] = useState(false);
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -48,9 +50,9 @@ export default function Header() {
         {!menuOpen && <GlassLayer depth={14} strength={100} chromaticAberration={1.5} blur={10} fallbackBlur={22} tint={0.62} />}
         <div className="container mx-auto flex items-center justify-between">
           <Link
-            href="/"
+            href={l("/")}
             onClick={closeMenu}
-            aria-label="Bridge Agency, retour à l’accueil"
+            aria-label={t("Bridge Agency, retour à l’accueil")}
             className="relative mr-6 flex items-center"
           >
             <BridgeLogo className="h-11 md:h-12" gradientId="logo-header" />
@@ -58,16 +60,17 @@ export default function Header() {
 
           <div className="hidden lg:block">
             <div className="flex items-center">
-              <nav aria-label="Navigation principale" className="mr-8">
+              <nav aria-label={t("Navigation principale")} className="mr-4 xl:mr-8">
                 <Menu active={active} />
               </nav>
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2">
+                <LangSwitch className="px-2 py-2 text-sm font-medium" />
                 <Link
-                  href="/#contact"
+                  href={l("/#contact")}
                   data-active={active === "contact"}
                   className={cn(buttonVariants({ variant: "outline" }), "lg lg-sm chip-brand h-10 rounded-full px-5")}
                 >
-                  Contact
+                  {t("Contact")}
                 </Link>
                 <a
                   href={siteConfig.links.audit}
@@ -78,7 +81,7 @@ export default function Header() {
                     "btn-brand h-10 rounded-full px-5 font-medium"
                   )}
                 >
-                  Réserver un audit
+                  {t("Réserver un audit")}
                 </a>
               </div>
             </div>
@@ -95,7 +98,7 @@ export default function Header() {
                 "btn-brand h-9 rounded-full px-4 text-sm font-medium"
               )}
             >
-              Réserver un audit
+              {t("Réserver un audit")}
             </a>
             <MenuButton open={menuOpen} onToggle={() => setMenuOpen((o) => !o)} />
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/lang";
 import { GIcon } from "@/components/brand";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Rise } from "@/components/motion-bits";
@@ -12,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { Linkedin, Mail, Phone } from "lucide-react";
 import { FormEvent, useRef, useState } from "react";
 
-/* Même texte que FORM_NOTICE dans src/server/contact.js : il sert de preuve de ce qui a été accepté. */
+/* Même texte que FORM_NOTICES dans src/server/contact.js : il sert de preuve de ce qui a été accepté. */
 const FORM_NOTICE = "Vos coordonnées ne servent qu’à vous répondre.";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -22,6 +23,7 @@ const fieldClass =
   "h-12 rounded-xl border-white/90 bg-white/60 px-4 text-base shadow-[inset_0_1px_2px_rgba(15,23,42,0.06),0_0_0_1px_rgba(15,23,42,0.07)] backdrop-blur-md focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10";
 
 export default function Contact() {
+  const { t, lang } = useI18n();
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>({ text: "", tone: "" });
   const [sending, setSending] = useState(false);
@@ -42,7 +44,7 @@ export default function Contact() {
     setInvalid(bad);
     if (first) {
       (first as HTMLElement).focus();
-      setStatus({ text: "Vérifiez les champs en rouge.", tone: "err" });
+      setStatus({ text: t("Vérifiez les champs en rouge."), tone: "err" });
       return;
     }
 
@@ -52,24 +54,25 @@ export default function Contact() {
       need: f.need.value,
       message: f.message.value.trim(),
       website: f.website.value,
+      lang,
     };
     setSending(true);
-    setStatus({ text: "Envoi en cours…", tone: "" });
+    setStatus({ text: t("Envoi en cours…"), tone: "" });
 
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(() => ctrl?.abort(), 15000);
 
     const mailto = () => {
       const body =
-        "Prénom : " + data.name + "\nE-mail : " + data.email + "\nBesoin : " + data.need + (data.message ? "\n\n" + data.message : "");
+        t("Prénom :") + " " + data.name + "\n" + t("E-mail :") + " " + data.email + "\n" + t("Besoin :") + " " + t(data.need) + (data.message ? "\n\n" + data.message : "");
       window.location.href =
         "mailto:" +
         siteConfig.links.email +
         "?subject=" +
-        encodeURIComponent("Demande depuis le site : " + data.need) +
+        encodeURIComponent(t("Demande depuis le site :") + " " + t(data.need)) +
         "&body=" +
         encodeURIComponent(body);
-      setStatus({ text: "Votre messagerie s’ouvre pour envoyer le message.", tone: "ok" });
+      setStatus({ text: t("Votre messagerie s’ouvre pour envoyer le message."), tone: "ok" });
     };
 
     fetch("/api/contact", {
@@ -81,13 +84,13 @@ export default function Contact() {
       .then((r) => {
         if (r.ok) {
           form.reset();
-          setStatus({ text: "Merci, votre message est bien parti. Anas vous répond rapidement.", tone: "ok" });
+          setStatus({ text: t("Merci, votre message est bien parti. Anas vous répond rapidement."), tone: "ok" });
         } else if (r.status === 501) {
           mailto();
         } else if (r.status === 429) {
-          setStatus({ text: "Trop d’envois en peu de temps. Réessayez dans une minute.", tone: "err" });
+          setStatus({ text: t("Trop d’envois en peu de temps. Réessayez dans une minute."), tone: "err" });
         } else {
-          setStatus({ text: "L’envoi n’a pas abouti. Écrivez-nous à " + siteConfig.links.email + ".", tone: "err" });
+          setStatus({ text: t("L’envoi n’a pas abouti. Écrivez-nous à") + " " + siteConfig.links.email + ".", tone: "err" });
         }
       })
       .catch(() => mailto())
@@ -103,9 +106,9 @@ export default function Contact() {
     <Section id="contact" innerClassName="py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
-          <Eyebrow>Contact</Eyebrow>
+          <Eyebrow>{t("Contact")}</Eyebrow>
           <Rise
-            lines={["Parlons de", <G key="g">votre activité</G>]}
+            lines={[t("Parlons de"), <G key="g">{t("votre activité")}</G>]}
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <div className="mt-6 flex items-center gap-3">
@@ -118,7 +121,7 @@ export default function Contact() {
             <p className="text-lg font-semibold">Anas</p>
           </div>
           <p className="mt-4 max-w-md text-lg leading-8 text-neutral-600">
-            Décrivez-nous ce qui vous prend le plus de temps. Anas vous répond personnellement.
+            {t("Décrivez-nous ce qui vous prend le plus de temps. Anas vous répond personnellement.")}
           </p>
           <ul className="mt-10 space-y-5 text-lg">
             <li>
@@ -130,7 +133,7 @@ export default function Contact() {
             <li>
               <a href={siteConfig.links.phoneHref} className="group inline-flex items-center gap-4">
                 <GIcon icon={Phone} className="size-6" />
-                <span className="underline-offset-4 group-hover:underline">{siteConfig.links.phone}</span>
+                <span className="underline-offset-4 group-hover:underline">{t(siteConfig.links.phone)}</span>
               </a>
             </li>
             <li>
@@ -151,7 +154,7 @@ export default function Contact() {
           <div className="lg rounded-3xl p-6 sm:p-8">
             <form ref={formRef} noValidate onSubmit={onSubmit} className="grid gap-5">
               <div className="grid gap-2">
-                <Label htmlFor="ct-name">Prénom</Label>
+                <Label htmlFor="ct-name">{t("Prénom")}</Label>
                 <Input
                   id="ct-name"
                   name="name"
@@ -164,7 +167,7 @@ export default function Contact() {
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="ct-email">E-mail</Label>
+                <Label htmlFor="ct-email">{t("E-mail")}</Label>
                 <Input
                   id="ct-email"
                   name="email"
@@ -179,7 +182,7 @@ export default function Contact() {
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="ct-need">Votre besoin</Label>
+                <Label htmlFor="ct-need">{t("Votre besoin")}</Label>
                 <select
                   id="ct-need"
                   name="need"
@@ -193,18 +196,19 @@ export default function Contact() {
                   )}
                 >
                   <option value="" disabled>
-                    Choisissez une option
+                    {t("Choisissez une option")}
                   </option>
+                  {/* La valeur envoyée reste en français : le CRM reçoit les mêmes choix dans les deux langues. */}
                   {siteConfig.contactNeeds.map((n) => (
                     <option key={n} value={n}>
-                      {n}
+                      {t(n)}
                     </option>
                   ))}
                 </select>
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="ct-message">
-                  Message <span className="font-normal text-neutral-500">(facultatif)</span>
+                  {t("Message")} <span className="font-normal text-neutral-500">{t("(facultatif)")}</span>
                 </Label>
                 <textarea
                   id="ct-message"
@@ -215,7 +219,7 @@ export default function Contact() {
                 />
               </div>
               <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label htmlFor="ct-website">Ne pas remplir</label>
+                <label htmlFor="ct-website">{t("Ne pas remplir")}</label>
                 <input id="ct-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
               <button
@@ -226,7 +230,7 @@ export default function Contact() {
                   "btn-brand h-12 w-full rounded-full text-base font-medium"
                 )}
               >
-                Envoyer le message
+                {t("Envoyer le message")}
               </button>
               <p
                 role="status"
@@ -238,7 +242,7 @@ export default function Contact() {
               >
                 {status.text}
               </p>
-              <p className="-mt-3 text-xs text-neutral-500">{FORM_NOTICE}</p>
+              <p className="-mt-3 text-xs text-neutral-500">{t(FORM_NOTICE)}</p>
             </form>
           </div>
         </BlurFade>

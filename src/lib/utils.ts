@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/config";
+import { localizeHref, type Lang } from "@/lib/i18n";
 import { type ClassValue, clsx } from "clsx";
 import { Metadata } from "next";
 import { twMerge } from "tailwind-merge";
@@ -11,25 +12,33 @@ export function constructMetadata({
   title = siteConfig.title,
   description = siteConfig.description,
   path = "/",
+  lang = "fr",
   ...props
 }: {
   title?: string;
   description?: string;
+  /** Adresse française de la page ; l’adresse anglaise en est déduite. */
   path?: string;
+  lang?: Lang;
   [key: string]: Metadata[keyof Metadata];
 }): Metadata {
+  const url = localizeHref(path, lang);
   return {
     title,
     description,
     keywords: siteConfig.keywords,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: url,
+      languages: { fr: path, en: localizeHref(path, "en"), "x-default": path },
+    },
     openGraph: {
       title,
       description,
-      url: path,
+      url,
       siteName: siteConfig.siteName,
       type: "website",
-      locale: "fr_FR",
+      locale: lang === "en" ? "en_US" : "fr_FR",
+      alternateLocale: lang === "en" ? "fr_FR" : "en_US",
     },
     twitter: {
       card: "summary_large_image",

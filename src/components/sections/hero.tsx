@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/lang";
 import { motion } from "framer-motion";
 
 import { BorderBeam } from "@/components/magicui/border-beam";
@@ -13,6 +14,7 @@ import Link from "next/link";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 function HeroPill() {
+  const { t } = useI18n();
   return (
     <motion.p
       className="lg lg-sm lg-liquid relative isolate flex w-auto items-center gap-2 whitespace-pre rounded-full px-3 py-1 text-xs font-medium text-neutral-700 sm:text-sm"
@@ -22,12 +24,20 @@ function HeroPill() {
     >
       <GlassLayer depth={8} chromaticAberration={2} tint={0.4} />
       <span className="inline-block size-2 rounded-full bg-brand" aria-hidden="true" />
-      Agence d’automatisation IA
+      {t("Agence d’automatisation IA")}
     </motion.p>
   );
 }
 
+/* Titre mot à mot ; les derniers mots (à partir de « from ») sont en dégradé. */
+const TITLE = {
+  fr: { words: ["L’IA", "n’est", "plus", "une", "option."], from: 3 },
+  en: { words: ["AI", "is", "no", "longer", "optional."], from: 4 },
+};
+
 function HeroTitles() {
+  const { t, lang } = useI18n();
+  const title = TITLE[lang];
   return (
     <div className="flex w-full max-w-4xl flex-col space-y-6 overflow-hidden pt-8">
       <motion.h1
@@ -36,10 +46,10 @@ function HeroTitles() {
         animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
         transition={{ duration: 1, ease }}
       >
-        {["L’IA", "n’est", "plus", "une", "option."].map((text, index) => (
+        {title.words.map((text, index) => (
           <motion.span
             key={index}
-            className={cn("inline-block px-1 text-balance md:px-2", index >= 3 && "text-brand")}
+            className={cn("inline-block px-1 text-balance md:px-2", index >= title.from && "text-brand")}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: index * 0.15, ease }}
@@ -54,13 +64,14 @@ function HeroTitles() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.8, ease }}
       >
-        Nous confions à l’IA les tâches qui freinent votre activité, sans rien changer à vos outils.
+        {t("Nous confions à l’IA les tâches qui freinent votre activité, sans rien changer à vos outils.")}
       </motion.p>
     </div>
   );
 }
 
 function HeroCTA() {
+  const { t, l } = useI18n();
   return (
     <>
       <motion.div
@@ -78,26 +89,26 @@ function HeroCTA() {
             "btn-brand h-12 w-full rounded-full px-7 text-base font-medium sm:w-auto"
           )}
         >
-          Réserver mon audit offert
+          {t("Réserver mon audit offert")}
         </a>
         <Link
-          href="/#services"
+          href={l("/#services")}
           className={cn(
             buttonVariants({ variant: "outline" }),
             "lg lg-sm lg-liquid relative isolate h-12 w-full rounded-full px-7 text-base sm:w-auto"
           )}
         >
           <GlassLayer depth={12} strength={110} chromaticAberration={2} tint={0.35} />
-          Voir nos services
+          {t("Voir nos services")}
         </Link>
       </motion.div>
       <motion.p
-        className="mt-5 text-sm text-neutral-500"
+        className="mt-5 text-balance text-center text-sm text-neutral-500"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.0, duration: 0.8 }}
       >
-        Audit offert · En service sous 7 jours ouvrés · Satisfait ou remboursé
+        {t("Audit offert · En service sous 7 jours ouvrés · Satisfait ou remboursé")}
       </motion.p>
     </>
   );
@@ -120,8 +131,9 @@ function HeroImage() {
 }
 
 export default function Hero() {
+  const { t } = useI18n();
   return (
-    <section id="hero" aria-label="Accueil" className="overflow-x-clip">
+    <section id="hero" aria-label={t("Accueil")} className="overflow-x-clip">
       <div className="relative flex w-full flex-col items-center justify-start px-4 pt-16 sm:px-6 sm:pt-20 md:pt-24 lg:px-8">
         <HeroPill />
         <HeroTitles />

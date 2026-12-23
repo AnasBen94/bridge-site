@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n";
+import { getI18n } from "@/lib/i18n-server";
 import { OpenMiloButton } from "@/components/milo";
 import Section, { G } from "@/components/section";
 import {
@@ -8,11 +10,13 @@ import {
 } from "@/components/ui/accordion";
 import { siteConfig } from "@/lib/config";
 
-export default function FAQ() {
+export default function FAQ({ lang = "fr" }: { lang?: Lang }) {
+  const { t } = getI18n(lang);
+  const faqs = siteConfig.faqs.map((f) => ({ question: t(f.question), answer: t(f.answer) }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: siteConfig.faqs.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.question,
       acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -20,7 +24,7 @@ export default function FAQ() {
   };
 
   return (
-    <Section id="faq" title="FAQ" subtitle={["Vos questions,", <G key="g">nos réponses</G>]}>
+    <Section id="faq" title="FAQ" subtitle={[t("Vos questions,"), <G key="g">{t("nos réponses")}</G>]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto my-12 md:max-w-[800px]">
         <Accordion
@@ -28,7 +32,7 @@ export default function FAQ() {
           collapsible
           className="flex w-full flex-col items-center justify-center space-y-2"
         >
-          {siteConfig.faqs.map((faq) => (
+          {faqs.map((faq) => (
             <AccordionItem
               key={faq.question}
               value={faq.question}
@@ -45,8 +49,16 @@ export default function FAQ() {
         </Accordion>
       </div>
       <p className="text-center text-[15px] tracking-tight text-neutral-700">
-        Une autre question&nbsp;? Posez-la à <OpenMiloButton>Milo</OpenMiloButton>, l’assistant du site, ou
-        écrivez-nous à{" "}
+        {lang === "en" ? (
+          <>
+            Another question? Ask <OpenMiloButton>Milo</OpenMiloButton>, the site’s assistant, or email us at{" "}
+          </>
+        ) : (
+          <>
+            Une autre question&nbsp;? Posez-la à <OpenMiloButton>Milo</OpenMiloButton>, l’assistant du site, ou
+            écrivez-nous à{" "}
+          </>
+        )}
         <a href={`mailto:${siteConfig.links.email}`} className="font-medium underline underline-offset-4">
           {siteConfig.links.email}
         </a>

@@ -5,6 +5,7 @@
    → { reply, sig, suggestAudit, suggestions }. Aucune clé côté client,
    aucune conversation conservée dans le navigateur. */
 
+import { useI18n } from "@/components/lang";
 import { MiloFace } from "@/components/brand";
 import { AUDIT_URL } from "@/lib/config";
 import { GlassLayer } from "@/components/liquid-glass";
@@ -110,6 +111,7 @@ function AuditLink({ label, className }: { label: string; className?: string }) 
 }
 
 export default function Milo() {
+  const { t, lang } = useI18n();
   const reduce = useReducedMotion();
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
@@ -167,7 +169,7 @@ export default function Milo() {
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.current.slice(-11), lang: "fr" }),
+      body: JSON.stringify({ messages: history.current.slice(-11), lang }),
       signal: ctrl?.signal,
     })
       .then((r) => {
@@ -203,7 +205,7 @@ export default function Milo() {
               : "other";
         setBubbles((b) => [
           ...b,
-          { id: id(), role: "bot", text: ERRORS[kind] || ERRORS.other, error: { kind, retryText: text, userId } },
+          { id: id(), role: "bot", text: t(ERRORS[kind] || ERRORS.other), error: { kind, retryText: text, userId } },
         ]);
       })
       .finally(() => {
@@ -212,15 +214,15 @@ export default function Milo() {
         setBusy(false);
         if (openRef.current) inputRef.current?.focus({ preventScroll: true });
       });
-  }, []);
+  }, [lang, t]);
 
   /* ---------- Ouverture et fermeture ---------- */
   const start = useCallback(() => {
     if (started.current) return;
     started.current = true;
-    setBubbles([{ id: id(), role: "bot", text: GREETING }]);
-    setChips({ list: SHORTCUTS, audit: true });
-  }, []);
+    setBubbles([{ id: id(), role: "bot", text: t(GREETING) }]);
+    setChips({ list: SHORTCUTS.map(t), audit: true });
+  }, [t]);
 
   const hideNudge = useCallback(() => {
     setNudge(false);
@@ -433,13 +435,13 @@ export default function Milo() {
               </p>
               <p className="flex items-center gap-1.5 text-xs text-neutral-500">
                 <i className="inline-block size-[7px] rounded-full bg-brand" />
-                Assistant IA de Bridge
+                {t("Assistant IA de Bridge")}
               </p>
             </div>
             <button
               type="button"
               onClick={closePanel}
-              aria-label="Fermer la conversation"
+              aria-label={t("Fermer la conversation")}
               className="ml-auto grid size-9 place-items-center rounded-lg border border-neutral-200 text-neutral-500 transition-colors hover:text-neutral-900"
             >
               <X className="size-4" />
@@ -468,7 +470,7 @@ export default function Milo() {
                   <Linkified text={b.text} />
                   {b.audit && (
                     <div className="mt-2.5">
-                      <AuditLink label="Réserver l’audit gratuit" />
+                      <AuditLink label={t("Réserver l’audit gratuit")} />
                     </div>
                   )}
                   {b.error && (
@@ -479,10 +481,10 @@ export default function Milo() {
                           onClick={() => send(b.error!.retryText, [b.id, b.error!.userId])}
                           className="rounded-full border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:border-neutral-900"
                         >
-                          Réessayer
+                          {t("Réessayer")}
                         </button>
                       )}
-                      <AuditLink label="Réserver l’audit gratuit" />
+                      <AuditLink label={t("Réserver l’audit gratuit")} />
                     </div>
                   )}
                 </div>
@@ -492,7 +494,7 @@ export default function Milo() {
               <div className="flex items-end gap-2">
                 <MiloFace className="mb-0.5 size-6 shrink-0" />
                 <div
-                  aria-label="Milo écrit"
+                  aria-label={t("Milo écrit")}
                   className="flex gap-1 rounded-2xl rounded-bl-md border border-neutral-200 bg-white px-3.5 py-3.5"
                 >
                   {[0, 1, 2].map((i) => (
@@ -508,7 +510,7 @@ export default function Milo() {
           </div>
 
           {(chips.list.length > 0 || chips.audit) && (
-            <div aria-label="Raccourcis" className="flex flex-wrap gap-1.5 bg-neutral-50/60 px-3.5 pb-2.5 pt-1">
+            <div aria-label={t("Raccourcis")} className="flex flex-wrap gap-1.5 bg-neutral-50/60 px-3.5 pb-2.5 pt-1">
               {chips.list.map((c) => (
                 <button
                   key={c}
@@ -519,13 +521,13 @@ export default function Milo() {
                   {c}
                 </button>
               ))}
-              {chips.audit && <AuditLink label="Réserver un audit" />}
+              {chips.audit && <AuditLink label={t("Réserver un audit")} />}
             </div>
           )}
 
           <form onSubmit={onSubmit} noValidate className="flex items-end gap-2 border-t border-neutral-100 px-3 py-2.5">
             <label className="sr-only" htmlFor="milo-in">
-              Votre message à Milo
+              {t("Votre message à Milo")}
             </label>
             <textarea
               id="milo-in"
@@ -535,13 +537,13 @@ export default function Milo() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder="Posez votre question…"
+              placeholder={t("Posez votre question…")}
               autoComplete="off"
               className="max-h-[132px] min-h-11 flex-1 resize-none rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-base leading-snug outline-none transition-[border-color,box-shadow] focus:border-neutral-900 focus:ring-[3px] focus:ring-neutral-900/10 min-[720px]:text-[15px]"
             />
             <button
               type="submit"
-              aria-label="Envoyer"
+              aria-label={t("Envoyer")}
               disabled={busy || !input.trim()}
               className="btn-white-brand grid size-11 shrink-0 place-items-center rounded-xl disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
             >
@@ -549,7 +551,7 @@ export default function Milo() {
             </button>
           </form>
           <p className="flex justify-between gap-2.5 px-3.5 pb-2.5 text-[11px] text-neutral-500">
-            <span>Milo est une IA et peut se tromper. Ne partagez pas de données sensibles.</span>
+            <span>{t("Milo est une IA et peut se tromper. Ne partagez pas de données sensibles.")}</span>
             <span aria-live="polite" className="whitespace-nowrap tabular-nums">
               {input.length > MAX - 200 ? `${input.length} / ${MAX}` : ""}
             </span>
@@ -563,11 +565,11 @@ export default function Milo() {
           className="absolute bottom-[76px] right-0 flex w-max max-w-[280px] items-center gap-1.5 lg lg-sm rounded-[14px_14px_6px_14px] py-2.5 pl-3.5 pr-2 shadow-[0_18px_40px_-20px_rgba(10,10,10,0.35)] animate-in fade-in slide-in-from-bottom-2 duration-300"
         >
           <button type="button" onClick={() => openPanel()} className="text-left text-sm text-neutral-600">
-            Une question&nbsp;? <b className="whitespace-nowrap font-medium text-neutral-900">Demandez à Milo.</b>
+            {t("Une question\u00a0?")} <b className="whitespace-nowrap font-medium text-neutral-900">{t("Demandez à Milo.")}</b>
           </button>
           <button
             type="button"
-            aria-label="Masquer"
+            aria-label={t("Masquer")}
             onClick={hideNudge}
             className="grid size-6 place-items-center rounded-md text-neutral-500 hover:text-neutral-900"
           >
@@ -581,7 +583,7 @@ export default function Milo() {
         type="button"
         aria-expanded={open}
         aria-controls="milo-panel"
-        aria-label={open ? "Fermer la conversation avec Milo" : "Ouvrir la conversation avec Milo"}
+        aria-label={t(open ? "Fermer la conversation avec Milo" : "Ouvrir la conversation avec Milo")}
         onClick={() => (open ? closePanel() : openPanel())}
         onMouseEnter={doBlink}
         className={cn(

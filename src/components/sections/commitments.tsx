@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n";
+import { getI18n } from "@/lib/i18n-server";
 import { GIcon } from "@/components/brand";
 import { Rise } from "@/components/motion-bits";
 import { Eyebrow, G } from "@/components/section";
@@ -36,19 +38,29 @@ const items = [
   },
 ];
 
-export default function Commitments() {
+export default function Commitments({ lang = "fr" }: { lang?: Lang }) {
+  const { t } = getI18n(lang);
   return (
     <section id="engagements">
       <div className="container mx-auto grid max-w-7xl gap-12 px-5 py-16 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow>Nos engagements</Eyebrow>
+          <Eyebrow>{t("Nos engagements")}</Eyebrow>
           <Rise
-            lines={["Ce sur quoi", <G key="g">vous pouvez compter</G>]}
+            lines={[t("Ce sur quoi"), <G key="g">{t("vous pouvez compter")}</G>]}
             className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
           />
           <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">
-            Vous ne prenez aucun risque : chaque engagement est écrit, et Bridge est assurée en RC&nbsp;Pro auprès de
-            Hiscox.
+            {lang === "en" ? (
+              <>
+                You take no risk: every commitment is in writing, and Bridge holds professional liability insurance with
+                Hiscox.
+              </>
+            ) : (
+              <>
+                Vous ne prenez aucun risque : chaque engagement est écrit, et Bridge est assurée en RC&nbsp;Pro auprès de
+                Hiscox.
+              </>
+            )}
           </p>
         </div>
         <ul className="divide-y divide-neutral-300/70 border-y border-neutral-300/70">
@@ -56,8 +68,8 @@ export default function Commitments() {
             <li key={item.title} className="grid grid-cols-[auto_1fr] gap-x-5 py-7">
               <GIcon icon={item.icon} className="mt-0.5 size-7" />
               <div>
-                <h3 className="text-xl font-semibold">{item.title}</h3>
-                <p className="mt-2 leading-7 text-neutral-600">{item.text}</p>
+                <h3 className="text-xl font-semibold">{t(item.title)}</h3>
+                <p className="mt-2 leading-7 text-neutral-600">{t(item.text)}</p>
               </div>
             </li>
           ))}

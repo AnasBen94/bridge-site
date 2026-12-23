@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/lang";
 import Section, { G } from "@/components/section";
 import { cn } from "@/lib/utils";
 import {
@@ -93,25 +94,26 @@ function Row({ pain, done }: { pain: string; done: string }) {
 }
 
 export default function Problem() {
+  const { t, l } = useI18n();
   return (
     <Section
       id="pourquoi"
-      title="Pourquoi maintenant"
+      title={t("Pourquoi maintenant")}
       subtitle={[
-        "Les entreprises qui adoptent l’IA prennent de l’avance.",
-        <G key="g">Celles qui attendent prennent du retard.</G>,
+        t("Les entreprises qui adoptent l’IA prennent de l’avance."),
+        <G key="g">{t("Celles qui attendent prennent du retard.")}</G>,
       ]}
-      description="Chaque message laissé sans réponse, chaque devis en souffrance profite à un concurrent déjà équipé."
+      description={t("Chaque message laissé sans réponse, chaque devis en souffrance profite à un concurrent déjà équipé.")}
     >
       <ul className={cn("mx-auto mt-12 max-w-5xl divide-y divide-neutral-200 border-y border-neutral-200")}>
         {rows.map((r) => (
-          <Row key={r.pain} pain={r.pain} done={r.done} />
+          <Row key={r.pain} pain={t(r.pain)} done={t(r.done)} />
         ))}
       </ul>
       <p className="mx-auto mt-10 max-w-2xl text-balance text-center text-neutral-600">
-        Un seul interlocuteur, du premier échange au suivi : celui qui conçoit vos automatisations.{" "}
-        <Link href="/#exemple" className="font-medium text-neutral-900 underline underline-offset-4">
-          Voir un exemple
+        {t("Un seul interlocuteur, du premier échange au suivi : celui qui conçoit vos automatisations.")}{" "}
+        <Link href={l("/#exemple")} className="font-medium text-neutral-900 underline underline-offset-4">
+          {t("Voir un exemple")}
         </Link>
       </p>
     </Section>

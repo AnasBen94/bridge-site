@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/lang";
 import Section, { G } from "@/components/section";
 import {
   MiniAgenda,
@@ -60,12 +61,13 @@ const services = [
 ];
 
 export default function Services() {
+  const { t } = useI18n();
   return (
     <Section
       id="services"
-      title="Services"
-      subtitle={["Ce que l’IA fait", <G key="g">à votre place</G>]}
-      description="Adopter l’IA ne signifie pas tout bouleverser : nous commençons par ce qui vous coûte le plus de temps."
+      title={t("Services")}
+      subtitle={[t("Ce que l’IA fait"), <G key="g">{t("à votre place")}</G>]}
+      description={t("Adopter l’IA ne signifie pas tout bouleverser : nous commençons par ce qui vous coûte le plus de temps.")}
     >
       <div className="mx-auto mt-14 grid max-w-sm grid-cols-1 gap-5 md:max-w-6xl md:grid-cols-3">
         {services.map((s, index) => (
@@ -80,8 +82,8 @@ export default function Services() {
             transition={{ duration: 0.5, type: "spring", stiffness: 100, damping: 30, delay: index * 0.08 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-semibold">{s.title}</h3>
-            <p className="mt-2 leading-7 text-neutral-600">{s.description}</p>
+            <h3 className="text-xl font-semibold">{t(s.title)}</h3>
+            <p className="mt-2 leading-7 text-neutral-600">{t(s.description)}</p>
             <div className="mt-6 flex flex-1 items-end">
               <div className="w-full select-none transition-transform duration-300 group-hover:-translate-y-1.5">
                 {s.content}
@@ -97,9 +99,9 @@ export default function Services() {
           rel="noopener"
           className={cn(buttonVariants({ variant: "default" }), "btn-brand h-12 rounded-full px-7 text-base font-medium")}
         >
-          Réserver mon audit offert
+          {t("Réserver mon audit offert")}
         </a>
-        <p className="text-sm text-neutral-600">Nous identifions ce qui vous fera gagner le plus de temps.</p>
+        <p className="text-sm text-neutral-600">{t("Nous identifions ce qui vous fera gagner le plus de temps.")}</p>
       </div>
     </Section>
   );

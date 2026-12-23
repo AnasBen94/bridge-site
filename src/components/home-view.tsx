@@ -12,26 +12,28 @@ import Pricing from "@/components/sections/pricing";
 import Problem from "@/components/sections/problem";
 import Services from "@/components/sections/solution";
 import Tools from "@/components/sections/tools";
+import type { Lang } from "@/lib/i18n";
 
-export default function Home() {
+/* Page d’accueil, dans la langue demandée. Les sections client lisent la langue du LangProvider. */
+export default function HomeView({ lang = "fr" }: { lang?: Lang }) {
   return (
     <>
       <Header />
       <main id="contenu">
         <Hero />
-        <Tools />
+        <Tools lang={lang} />
         <Problem />
-        <HowItWorks />
+        <HowItWorks lang={lang} />
         <Services />
-        <Metiers />
-        <Agent />
+        <Metiers lang={lang} />
+        <Agent lang={lang} />
         <Pricing />
-        <Commitments />
-        <FAQ />
+        <Commitments lang={lang} />
+        <FAQ lang={lang} />
         <Contact />
         <CTA />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 }

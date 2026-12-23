@@ -1,26 +1,19 @@
+// Mise en page commune aux deux langues : (fr)/layout.tsx et (en)/en/layout.tsx lui donnent la langue.
 import SiteBackground from "@/components/site-background";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
-import "./globals.css";
+import "@/app/globals.css";
 
 import { BrandDefs } from "@/components/brand";
+import { LangProvider } from "@/components/lang";
 import Milo from "@/components/milo";
 import MotionProvider from "@/components/motion-provider";
 import { siteConfig } from "@/lib/config";
-import { constructMetadata } from "@/lib/utils";
-import type { Metadata, Viewport } from "next";
-
-export const metadata: Metadata = constructMetadata({});
-
-export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#ffffff",
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-};
+import { EN_UI } from "@/lib/en";
+import type { Lang } from "@/lib/i18n";
+import { getI18n } from "@/lib/i18n-server";
 
 // Nom du site dans les résultats Google : « Bridge Agency » (données WebSite de la page d’accueil).
 const website = {
@@ -29,7 +22,7 @@ const website = {
   name: "Bridge Agency",
   alternateName: ["Bridge Agency IA", "Bridge", "Bridge agence IA", "bridge-agency.eu"],
   url: "https://bridge-agency.eu/",
-  inLanguage: "fr-FR",
+  inLanguage: ["fr-FR", "en"],
   publisher: { "@id": "https://bridge-agency.eu/#organization" },
 };
 
@@ -72,13 +65,13 @@ const organization = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const NO_DICT = {};
+
+export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  const { t } = getI18n(lang);
+  const graph = [website, { ...organization, description: t(organization.description) }];
   return (
-    <html lang="fr">
+    <html lang={lang}>
       <body className="min-h-screen w-full overflow-x-clip font-sans antialiased">
         <SiteBackground />
         <BrandDefs />
@@ -86,16 +79,18 @@ export default function RootLayout({
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:shadow"
         >
-          Aller au contenu
+          {t("Aller au contenu")}
         </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [website, organization] }),
+            __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }),
           }}
         />
-        <MotionProvider>{children}</MotionProvider>
-        <Milo />
+        <LangProvider lang={lang} dict={lang === "en" ? EN_UI : NO_DICT}>
+          <MotionProvider>{children}</MotionProvider>
+          <Milo />
+        </LangProvider>
       </body>
     </html>
   );

@@ -19,14 +19,22 @@ npm run dev                  # http://localhost:3000
 | Élément | Fichier |
 | --- | --- |
 | Textes communs, liens, prix, FAQ, choix du formulaire | `src/lib/config.tsx` |
-| Ordre des sections | `src/app/page.tsx` |
+| Ordre des sections | `src/components/home-view.tsx` |
+| Traduction anglaise | `src/lib/en.ts` (et `src/lib/legal-en.ts`) |
 | Sections | `src/components/sections/*.tsx` |
 | Aperçus d’interfaces (tableau de bord, devis, agenda…) | `src/components/visuals.tsx` |
 | Logo, icônes en dégradé, Milo, fenêtre macOS | `src/components/brand.tsx` |
 | Widget Milo | `src/components/milo.tsx` |
 | Mentions légales | `src/lib/legal.ts` |
 | Couleurs et styles globaux | `src/app/globals.css` |
-| Image d’aperçu (WhatsApp, LinkedIn) | `src/app/opengraph-image.tsx` |
+| Image d’aperçu (WhatsApp, LinkedIn) | `src/lib/og-image.tsx` |
+
+## Version anglaise (/en)
+
+Les textes sont écrits en français dans les composants ; `t("texte français")` renvoie l’anglais depuis `src/lib/en.ts`.
+Si un texte français change, modifier aussi sa clé dans ce fichier : sinon la page /en affiche le français
+(`npm run dev` signale les textes manquants dans la console, « [i18n] à traduire »).
+Les adresses anglaises sont dans `src/lib/i18n.ts`.
 
 ## Milo et formulaire de contact
 
