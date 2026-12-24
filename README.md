@@ -1,51 +1,66 @@
-# Bridge — bridge-agency.eu (v9)
+# Bridge website
 
-Site de Bridge reconstruit sur le template SaaS de Magic UI (Next.js 15, Tailwind CSS 4, Framer Motion).
-Fond blanc, texte noir, police Poppins, dégradé cyan → menthe réservé au logo, au bouton principal et à quelques accents.
-Aucune photo : les visuels sont des aperçus d’interfaces codés, en fenêtres au style macOS.
+**Source code of [bridge-agency.eu](https://bridge-agency.eu), the bilingual website of Bridge, an AI automation agency based in the Paris area.**
 
-## Lancer en local
+It includes Milo, an AI assistant that answers visitors, helps them describe their needs and suggests booking an audit.
+
+## Highlights
+
+- **French and English** versions, with translated URLs under `/en`
+- **Milo, the AI assistant,** running on the Claude API through a server-side route
+- **Contact form** connected to n8n, HubSpot and Resend
+- **Industry landing pages** for construction, real estate, accounting firms and driving schools
+- **Interface previews built in code,** with no stock photos
+
+## Tech stack
+
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion and Radix UI, deployed on Vercel. The design started from the Magic UI SaaS template.
+
+## How Milo is protected
+
+A public AI endpoint can be abused or become expensive, so `src/server/chat.js` includes:
+
+- **Rate limits** per visitor and a global daily cap, stored in Upstash Redis when configured
+- **Signed replies** (HMAC), so a visitor cannot forge assistant messages in the history
+- **Input limits** on message size, message count and total length
+- **Origin checks** and an upstream timeout
+- **No conversation logging:** only technical event codes are recorded
+
+The API key stays on the server. Security headers, including a Content Security Policy, are set in `next.config.mjs`.
+
+## Getting started
 
 ```bash
 npm install
-cp .env.example .env.local   # facultatif : clés de Milo et du formulaire
+cp .env.example .env.local   # optional: keys for Milo and the contact form
 npm run dev                  # http://localhost:3000
 ```
 
-`npm run build` vérifie les types, le lint et génère le site.
+`npm run build` checks types, runs the linter and builds the site.
 
-## Où modifier quoi
+## Where to change things
 
-| Élément | Fichier |
+| What | File |
 | --- | --- |
-| Textes communs, liens, prix, FAQ, choix du formulaire | `src/lib/config.tsx` |
-| Ordre des sections | `src/components/home-view.tsx` |
-| Traduction anglaise | `src/lib/en.ts` (et `src/lib/legal-en.ts`) |
+| Shared copy, links, prices, FAQ, form options | `src/lib/config.tsx` |
+| Section order | `src/components/home-view.tsx` |
 | Sections | `src/components/sections/*.tsx` |
-| Aperçus d’interfaces (tableau de bord, devis, agenda…) | `src/components/visuals.tsx` |
-| Logo, icônes en dégradé, Milo, fenêtre macOS | `src/components/brand.tsx` |
-| Widget Milo | `src/components/milo.tsx` |
-| Mentions légales | `src/lib/legal.ts` |
-| Couleurs et styles globaux | `src/app/globals.css` |
-| Image d’aperçu (WhatsApp, LinkedIn) | `src/lib/og-image.tsx` |
+| English translations | `src/lib/en.ts`, `src/lib/legal-en.ts` |
+| English URLs | `src/lib/i18n.ts` |
+| Interface previews | `src/components/visuals.tsx` |
+| Logo and brand elements | `src/components/brand.tsx` |
+| Milo widget | `src/components/milo.tsx` |
+| Milo and contact form logic | `src/server/chat.js`, `src/server/contact.js` |
+| Legal notice | `src/lib/legal.ts` |
+| Global styles | `src/app/globals.css` |
+| Social preview image | `src/lib/og-image.tsx` |
 
-## Version anglaise (/en)
+Copy is written in French in the components, and `t("French text")` returns the English version from `src/lib/en.ts`. When a French string changes, update its key there too. Otherwise the English page shows the French text. `npm run dev` logs any missing translation.
 
-Les textes sont écrits en français dans les composants ; `t("texte français")` renvoie l’anglais depuis `src/lib/en.ts`.
-Si un texte français change, modifier aussi sa clé dans ce fichier : sinon la page /en affiche le français
-(`npm run dev` signale les textes manquants dans la console, « [i18n] à traduire »).
-Les adresses anglaises sont dans `src/lib/i18n.ts`.
+## Deployment
 
-## Milo et formulaire de contact
+Pushing a branch creates a Vercel preview without touching the live site. Redirects from old URLs are in `vercel.json`.
 
-La logique serveur de l’ancien site est reprise telle quelle :
-`src/server/chat.js` (Milo) et `src/server/contact.js` (n8n, HubSpot, Resend),
-servies par `src/app/api/chat/route.ts` et `src/app/api/contact/route.ts`.
-Les URL (`/api/chat`, `/api/contact`) et les variables d’environnement ne changent pas :
-rien à reconfigurer sur Vercel (liste dans `.env.example`).
+## Author
 
-## Déploiement (Vercel)
-
-`vercel.json` passe le projet en Next.js (au lieu du site statique) et garde les anciennes redirections
-(`/tarifs`, `/anas`, `/agent-commercial`, `/metiers`…). Les en-têtes de sécurité sont dans `next.config.mjs`.
-Pousser sur une branche crée d’abord un aperçu Vercel, sans toucher au site en ligne.
+Anas Ben Abdallah, founder of Bridge
